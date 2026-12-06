@@ -162,7 +162,7 @@ class PrimarySourceTests(unittest.TestCase):
                     self.assertEqual(next(iter(saved["seen"].values()))["status"], "sent")
                     yield specs[1], (None, RuntimeError("slow source failed"))
                 with patch.object(watcher, "expanded_sources", return_value=specs), patch.object(watcher, "collect_completed", side_effect=completed):
-                    self.assertEqual(watcher.run(CONFIG), 0)
+                    self.assertEqual(watcher.run(dict(CONFIG, ep724_enabled=False, port_operations_enabled=False)), 0)
                 self.assertIn("Gate closes at 5 PM.", publish.call_args.args[1])
 
 

@@ -23,7 +23,7 @@ class FreshnessTests(unittest.TestCase):
                 watcher.atomic_save(state_file, {"version": 2, "seen": seen, "sources": {"test": {"seeded": True, "failures": 0}}})
                 source = ("test", old["source"], False)
                 with patch.object(watcher, "STATE_FILE", state_file), patch.object(watcher, "HEALTH_FILE", Path(directory, "health.json")), patch.object(watcher, "LOG_FILE", Path(directory, "alerts.jsonl")), patch.object(watcher, "expanded_sources", return_value=[source]), patch.object(watcher, "collect_completed", return_value=iter([(source, ([old], None))])), patch.object(watcher, "publish") as publish:
-                    self.assertEqual(watcher.run(config), 0)
+                    self.assertEqual(watcher.run(dict(config, ep724_enabled=False, port_operations_enabled=False)), 0)
                     publish.assert_not_called()
                     health = json.loads(watcher.HEALTH_FILE.read_text())
                     self.assertGreaterEqual(health["freshness_holds"]["stale"], 1)

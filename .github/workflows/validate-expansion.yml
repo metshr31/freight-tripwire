@@ -1,0 +1,35 @@
+name: Validate Tripwire source expansion
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [tripwire-health-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python watcher.py --check-config
+      - run: python -m unittest discover -s tests -v
+      - run: node --test scheduler/worker.test.mjs
+      - name: Probe new public sources without notifications or state writes
+        run: python probe_discovery.py
+
+      - name: Probe public port data
+        run: python probe_ports.py
+
+      - name: Validate live operational data parser
+        run: |
+          python -c 'import port_operations as p; from watcher import fetch; import json; print(json.dumps({k: {"observation_dates": len(o), "through": d, "source": s} for k,u in p.SOURCES.items() for o,d,s in [p.parse(k,fetch(u,timeout=15,attempts=1))]}, indent=2))'
+
+      - name: Validate live STB EP724 data and weekly analysis
+        run: |
+          python -c 'import ep724_monitor as e; from watcher import fetch; from datetime import timedelta; d=e.latest(fetch); h={x.isoformat():e.week(fetch,x) for x in (d-timedelta(days=7),d)}; print("EP724 observations:", {k:len(v) for k,v in h.items()}); print("EP724 signals:",e.analyze(h,d))'

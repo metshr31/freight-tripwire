@@ -25,6 +25,10 @@ from primary import html_items as primary_html_items, decorate as decorate_prima
 
 from freshness import verdict as freshness_verdict, timestamp as publication_timestamp, resolve as resolve_publication_time
 
+import quarantine
+import port_operations
+import ep724_monitor
+
 BASE = Path(__file__).resolve().parent
 STATE_FILE = BASE / "seen_items.json"
 HEALTH_FILE = BASE / "health.json"
@@ -295,6 +299,23 @@ def official_stb_items(payload, source):
 
 def label_item(item, config):
     searchable = " ".join((item.get("title", ""), item.get("summary", ""), item.get("link", "")))
+    discovery = item.get("discovery_category")
+    if discovery:
+        headline = item.get("title", "")
+        evidence = headline + " " + item.get("summary", "")
+        urgent = matcher(config["priority_keywords"]).search(evidence)
+        event = matcher(config["material_event_keywords"]).search(evidence)
+        freight = matcher(config.get("freight_context_keywords", [])).search(evidence)
+        company = matcher(config["companies"]).search(evidence)
+        if not (freight or company) or not (urgent or event):
+            return None
+        name = company.group(0) if company else item.get("discovery_name", "Freight")
+        if discovery == "community":
+            if not urgent or not item.get("summary") or not item.get("link"):
+                return None
+            return ("TIP", name, "UNCONFIRMED LEAD — " + item["discovery_name"])
+        labels = {"reported": "REPORTED NEWS", "official": "PRIMARY SOURCE", "market": "MARKET INTELLIGENCE"}
+        return ("P1" if urgent else "P2", name, labels[discovery] + " — " + item["discovery_name"])
     if matcher(config["exclude_terms"]).search(searchable):
         return None
     if item.get("stb_kind"):
@@ -412,11 +433,16 @@ def expanded_sources(cfg):
         for spec in registry["sources"]:
             if spec.get("enabled", True):
                 sources.append(("primary:" + spec["id"], spec["url"], spec))
+    for spec in cfg.get("discovery_sources", []):
+        if spec.get("enabled", True):
+            sources.append(("discovery:" + spec["id"], spec["url"], spec))
     if len({s[0] for s in sources}) != len(sources):
         raise ValueError("Source IDs must be unique")
     def priority(source):
         sid, _, spec = source
         if isinstance(spec, dict):
+            if spec.get("discovery_category"):
+                return 4
             return 0 if spec["role"] == "service" else 1
         if sid.startswith(("docket:", "official:")):
             return 2
@@ -438,7 +464,13 @@ def collect_source(source):
             parsers = {"rss": lambda raw, spec: rss_items(raw, spec["url"]), "html": primary_html_items,
                        "inline": inline_items, "documents": document_items, "central": central_items, "notices": notice_items, "lazaro": lazaro_items}
             items = parsers[spec["kind"]](raw, spec)
-            entries = decorate_primary(items, spec)
+            if spec.get("discovery_category"):
+                entries = items
+                for item in entries:
+                    item.update(discovery_category=spec["discovery_category"], discovery_name=spec["company"],
+                                community=spec["discovery_category"] == "community")
+            else:
+                entries = decorate_primary(items, spec)
         elif is_html:
             entries = load_official_stb(url)
         elif "businesswire.com/newsroom/" in url:
@@ -489,9 +521,14 @@ def run(cfg, dry_run=False):
     if not os.environ.get("SEC_USER_AGENT", "").strip():
         LOG.info("SEC_USER_AGENT not configured; skipping sec:* EDGAR checks")
         source_specs = [s for s in source_specs if not s[0].startswith("sec:")]
+    quarantine_registry = load_json(BASE / "source_quarantine.json", {}).get("sources", {})
     for sid, url, spec in source_specs:
-        sources.setdefault(sid, {"seeded": False, "failures": 0})
-    due_specs = [s for s in source_specs if sources[s[0]].get("next_check_epoch", 0) <= time.time()]
+        h = sources.setdefault(sid, {"seeded": False, "failures": 0})
+        quarantine.initialize(h, quarantine_registry.get(sid), url, time.time())
+        if isinstance(spec, dict):
+            h.update({"company": spec["company"], "role": spec["role"], "url": url,
+                      "kind": spec["kind"], "country": spec.get("country"), "modes": spec.get("modes", [])})
+    due_specs = [s for s in source_specs if quarantine.due(sources[s[0]], time.time())]
     delivered = 0
     push_failed = False
     for (source_id, url, is_html), (entries, error) in collect_completed(due_specs):
@@ -501,6 +538,9 @@ def run(cfg, dry_run=False):
                 raise error
             if not entries and not is_html:
                 raise ValueError("No parseable entries (feed may have been retired or blocked)")
+            if not quarantine.recovered(health, entries, publication_timestamp, time.time()):
+                health["last_recovery_probe"] = now()
+                continue
             source_count += 1
             health.update({"last_success": now(), "last_count": len(entries), "failures": 0, "error": "", "next_check_epoch": 0})
             if isinstance(is_html, dict):
@@ -515,7 +555,7 @@ def run(cfg, dry_run=False):
                 hold_reason = None
                 if health["seeded"] and label:
                     reason = freshness_verdict(item, max_age)
-                    if reason == "unverified_publication_time" and item.get("primary_company") and timestamp_lookups < 10:
+                    if reason == "unverified_publication_time" and (item.get("primary_company") or (item.get("discovery_category") and item["discovery_category"] != "community")) and timestamp_lookups < 10:
                         timestamp_lookups += 1
                         hosts = {urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.")}
                         if isinstance(is_html, dict):
@@ -557,11 +597,7 @@ def run(cfg, dry_run=False):
             health["failures"] = health.get("failures", 0) + 1
             health["error"] = str(exc)[:260]
             health["last_error"] = now()
-            # Public access restrictions are reported, never retried every five minutes.
-            if isinstance(exc, urllib.error.HTTPError) and exc.code in (403, 429):
-                health["next_check_epoch"] = time.time() + 1800
-            elif isinstance(is_html, dict) and health["failures"] >= 3:
-                health["next_check_epoch"] = time.time() + 900
+            quarantine.failure(health, exc, time.time())
             errors.append((source_id, str(exc)))
             LOG.warning("Source failed: %s: %s", source_id, exc)
     # Recover notification attempts from previous runs. Failures stay pending.
@@ -616,20 +652,29 @@ def run(cfg, dry_run=False):
             LOG.error("Alert failed (will retry): %s", exc)
             break  # don't overwhelm a failing notification endpoint
 
-    # Health check: one consolidated alert every 12h when any source fails 3+ times.
+    # Notify once per persistent failure episode, and once when it recovers.
     active_sources = {sid: sources[sid] for sid, _, _ in source_specs}
-    failing = [(sid, h) for sid, h in active_sources.items() if h.get("failures", 0) >= 3]
-    if failing and not dry_run:
-        last = state.get("last_health_alert_epoch", 0)
-        if time.time() - last >= 43200:
-            msg = "Some sources failed repeatedly; coverage may be incomplete:\n" + "\n".join(
-                f"• {sid[:75]}: {h['error'][:95]}" for sid, h in failing[:8])
-            try:
-                publish(f"Tripwire health: {len(failing)} sources failing", msg,
-                        "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "metshr31/freight-tripwire") + "/actions", priority=4)
-                state["last_health_alert_epoch"] = time.time()
-            except RuntimeError as exc:
-                errors.append(("health push", str(exc)))
+    failing = {sid for sid, h in active_sources.items() if h.get("failures", 0) >= 3}
+    critical_companies = {"Canadian National", "CSX", "Manitoulin", "Port of Montreal",
+                          "Port of Vancouver Canada", "Nolan Transportation"}
+    critical = {sid for sid in failing if sid.startswith(("official:", "docket:"))
+                or active_sources[sid].get("company") in critical_companies}
+    reported = set(state.get("reported_critical_failures", []))
+    newly_failing = critical - reported
+    recovered = {sid for sid in reported if sid in active_sources
+                 and active_sources[sid].get("failures", 0) == 0}
+    if (newly_failing or recovered) and not dry_run:
+        lines = [f"Failure: {sid}: {active_sources[sid].get('error', '')[:95]}"
+                 for sid in sorted(newly_failing)]
+        lines += [f"Recovered: {sid}" for sid in sorted(recovered)]
+        try:
+            publish("Tripwire: critical source status changed",
+                    "\n".join(lines),
+                    "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "metshr31/freight-tripwire") + "/blob/main/health.json",
+                    priority=4 if newly_failing else 3)
+            state["reported_critical_failures"] = sorted(((reported | newly_failing) - recovered) & set(active_sources))
+        except RuntimeError as exc:
+            errors.append(("health push", str(exc)))
 
     if len(seen) > MAX_SEEN:
         # Preserve every undelivered alert; prune only old processed records.
@@ -641,13 +686,13 @@ def run(cfg, dry_run=False):
     covered_names = set()
     for sid, _, spec in source_specs:
         h = sources[sid]
-        if isinstance(spec, dict) and h.get("seeded") and h.get("failures", 0) == 0:
+        if isinstance(spec, dict) and not spec.get("discovery_category") and h.get("seeded") and h.get("failures", 0) == 0 and not h.get("quarantined"):
             covered_names.update(spec.get("aliases", [spec["company"]]))
     regional = {}
     for sid, _, spec in source_specs:
         if not isinstance(spec, dict) or not (spec.get("country") or spec.get("countries")):
             continue
-        operational = sources[sid].get("seeded") and sources[sid].get("failures", 0) == 0
+        operational = sources[sid].get("seeded") and sources[sid].get("failures", 0) == 0 and not sources[sid].get("quarantined")
         for country_code in spec.get("countries", [spec.get("country")]):
             country = regional.setdefault(country_code, {})
             for mode in spec.get("modes", []):
@@ -659,14 +704,20 @@ def run(cfg, dry_run=False):
                                 "operational_entities": sorted(b["operational"]),
                                 "entities_without_working_reader": sorted(b["registered"] - b["operational"])}
                          for mode, b in modes.items()} for country, modes in regional.items()}
+    port_health = port_operations.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("port_operations_enabled", False) else {}
+    ep724_health = ep724_monitor.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("ep724_enabled", False) else {}
     health_doc = {"last_run_utc": now(), "regional_coverage": regional,
+                  "ep724": ep724_health,
+                  "port_operations": port_health,
                   "freshness_holds": freshness_holds, "max_alert_age_minutes": max_age, "successful_sources": source_count,
                   "source_count": len(active_sources), "queued_alerts": sum(r.get("status") == "pending" for r in seen.values()),
                   "notification_batches_sent": delivered, "source_errors": len(errors), "sources": active_sources,
+                  "quarantined_sources": sum(bool(h.get("quarantined")) for h in active_sources.values()),
+                  "manual_repair_sources": sum(h.get("retry_policy") == "manual" for h in active_sources.values()),
                   "checked_sources": len(due_specs), "backoff_sources": len(source_specs) - len(due_specs),
                   "elapsed_seconds": round(time.monotonic() - started, 2),
-                  "primary_sources": sum(isinstance(s[2], dict) for s in source_specs),
-                  "primary_sources_successful": sum(sid.startswith("primary:") and h.get("failures") == 0 and h.get("seeded") for sid, h in active_sources.items()),
+                  "primary_sources": sum(s[0].startswith("primary:") for s in source_specs),
+                  "primary_sources_successful": sum(sid.startswith("primary:") and h.get("failures") == 0 and h.get("seeded") and not h.get("quarantined") for sid, h in active_sources.items()),
                   "direct_company_names_covered": len(covered_names),
                   "company_names_without_live_primary": sorted(set(cfg["companies"]) - covered_names) if cfg.get("primary_sources_file") else []}
     if not dry_run:
@@ -692,7 +743,7 @@ def main():
         print(json.dumps({"company_alias_entries": len(cfg["companies"]),
                           "rss_feeds": len(cfg["rss_feeds"]),
                           "html_feeds": len(cfg.get("html_feeds", [])),
-                          "primary_sources": sum(isinstance(s[2], dict) for s in expanded_sources(cfg)),
+                          "primary_sources": sum(s[0].startswith("primary:") for s in expanded_sources(cfg)),
                           "stb_pages": len(cfg["stb_official_pages"]),
                           "docket_feed": cfg["stb_docket_feed"]}, indent=2))
         return 0
