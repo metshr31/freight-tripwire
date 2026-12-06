@@ -1945,11 +1945,13 @@
       "role": "news",
       "discovery_category": "official",
       "enabled": true,
-      "allow_headline_links": true,
+      "allow_headline_links": false,
       "timeout": 12,
       "attempts": 1,
       "verification_status": "candidate_pending_runtime",
-      "link_pattern": "/news-release/"
+      "link_pattern": "/news-release/\\d{4}/\\d{2}/\\d{2}/\\d+/\\d+/en/",
+      "require_freight_context": false,
+      "dedicated_company_release": true
     },
     {
       "id": "csx-press-releases-alt",
@@ -1959,10 +1961,12 @@
       "role": "news",
       "discovery_category": "official",
       "enabled": true,
-      "allow_headline_links": true,
+      "allow_headline_links": false,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "candidate_pending_runtime",
+      "link_pattern": "/press-releases/[^/]+$",
+      "dedicated_company_release": true
     },
     {
       "id": "la-release-archive",
@@ -1971,11 +1975,11 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "failed_runtime_503"
     },
     {
       "id": "uscg-la-lb",
@@ -1998,10 +2002,11 @@
       "role": "news",
       "discovery_category": "official",
       "enabled": true,
-      "allow_headline_links": true,
+      "allow_headline_links": false,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "candidate_pending_runtime",
+      "link_pattern": "/article/"
     },
     {
       "id": "nmfta-press",
@@ -2011,10 +2016,11 @@
       "role": "news",
       "discovery_category": "official",
       "enabled": true,
-      "allow_headline_links": true,
+      "allow_headline_links": false,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "candidate_pending_runtime",
+      "link_pattern": "/news/[^/]+$"
     },
     {
       "id": "nmfta-classification",
