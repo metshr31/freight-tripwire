@@ -295,6 +295,23 @@ def official_stb_items(payload, source):
 
 def label_item(item, config):
     searchable = " ".join((item.get("title", ""), item.get("summary", ""), item.get("link", "")))
+    discovery = item.get("discovery_category")
+    if discovery:
+        headline = item.get("title", "")
+        evidence = headline + " " + item.get("summary", "")
+        urgent = matcher(config["priority_keywords"]).search(evidence)
+        event = matcher(config["material_event_keywords"]).search(evidence)
+        freight = matcher(config.get("freight_context_keywords", [])).search(evidence)
+        company = matcher(config["companies"]).search(evidence)
+        if not (freight or company) or not (urgent or event):
+            return None
+        name = company.group(0) if company else item.get("discovery_name", "Freight")
+        if discovery == "community":
+            if not urgent or not item.get("summary") or not item.get("link"):
+                return None
+            return ("TIP", name, "UNCONFIRMED LEAD — " + item["discovery_name"])
+        labels = {"reported": "REPORTED NEWS", "official": "PRIMARY SOURCE", "market": "MARKET INTELLIGENCE"}
+        return ("P1" if urgent else "P2", name, labels[discovery] + " — " + item["discovery_name"])
     if matcher(config["exclude_terms"]).search(searchable):
         return None
     if item.get("stb_kind"):
@@ -412,11 +429,16 @@ def expanded_sources(cfg):
         for spec in registry["sources"]:
             if spec.get("enabled", True):
                 sources.append(("primary:" + spec["id"], spec["url"], spec))
+    for spec in cfg.get("discovery_sources", []):
+        if spec.get("enabled", True):
+            sources.append(("discovery:" + spec["id"], spec["url"], spec))
     if len({s[0] for s in sources}) != len(sources):
         raise ValueError("Source IDs must be unique")
     def priority(source):
         sid, _, spec = source
         if isinstance(spec, dict):
+            if spec.get("discovery_category"):
+                return 4
             return 0 if spec["role"] == "service" else 1
         if sid.startswith(("docket:", "official:")):
             return 2
@@ -438,7 +460,13 @@ def collect_source(source):
             parsers = {"rss": lambda raw, spec: rss_items(raw, spec["url"]), "html": primary_html_items,
                        "inline": inline_items, "documents": document_items, "central": central_items, "notices": notice_items, "lazaro": lazaro_items}
             items = parsers[spec["kind"]](raw, spec)
-            entries = decorate_primary(items, spec)
+            if spec.get("discovery_category"):
+                entries = items
+                for item in entries:
+                    item.update(discovery_category=spec["discovery_category"], discovery_name=spec["company"],
+                                community=spec["discovery_category"] == "community")
+            else:
+                entries = decorate_primary(items, spec)
         elif is_html:
             entries = load_official_stb(url)
         elif "businesswire.com/newsroom/" in url:
@@ -518,7 +546,7 @@ def run(cfg, dry_run=False):
                 hold_reason = None
                 if health["seeded"] and label:
                     reason = freshness_verdict(item, max_age)
-                    if reason == "unverified_publication_time" and item.get("primary_company") and timestamp_lookups < 10:
+                    if reason == "unverified_publication_time" and (item.get("primary_company") or (item.get("discovery_category") and item["discovery_category"] != "community")) and timestamp_lookups < 10:
                         timestamp_lookups += 1
                         hosts = {urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.")}
                         if isinstance(is_html, dict):
@@ -653,7 +681,7 @@ def run(cfg, dry_run=False):
     covered_names = set()
     for sid, _, spec in source_specs:
         h = sources[sid]
-        if isinstance(spec, dict) and h.get("seeded") and h.get("failures", 0) == 0:
+        if isinstance(spec, dict) and not spec.get("discovery_category") and h.get("seeded") and h.get("failures", 0) == 0:
             covered_names.update(spec.get("aliases", [spec["company"]]))
     regional = {}
     for sid, _, spec in source_specs:
@@ -677,7 +705,7 @@ def run(cfg, dry_run=False):
                   "notification_batches_sent": delivered, "source_errors": len(errors), "sources": active_sources,
                   "checked_sources": len(due_specs), "backoff_sources": len(source_specs) - len(due_specs),
                   "elapsed_seconds": round(time.monotonic() - started, 2),
-                  "primary_sources": sum(isinstance(s[2], dict) for s in source_specs),
+                  "primary_sources": sum(s[0].startswith("primary:") for s in source_specs),
                   "primary_sources_successful": sum(sid.startswith("primary:") and h.get("failures") == 0 and h.get("seeded") for sid, h in active_sources.items()),
                   "direct_company_names_covered": len(covered_names),
                   "company_names_without_live_primary": sorted(set(cfg["companies"]) - covered_names) if cfg.get("primary_sources_file") else []}
@@ -704,7 +732,7 @@ def main():
         print(json.dumps({"company_alias_entries": len(cfg["companies"]),
                           "rss_feeds": len(cfg["rss_feeds"]),
                           "html_feeds": len(cfg.get("html_feeds", [])),
-                          "primary_sources": sum(isinstance(s[2], dict) for s in expanded_sources(cfg)),
+                          "primary_sources": sum(s[0].startswith("primary:") for s in expanded_sources(cfg)),
                           "stb_pages": len(cfg["stb_official_pages"]),
                           "docket_feed": cfg["stb_docket_feed"]}, indent=2))
         return 0
