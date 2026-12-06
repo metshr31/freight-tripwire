@@ -22,3 +22,6 @@ jobs:
       - run: node --test scheduler/worker.test.mjs
       - name: Probe new public sources without notifications or state writes
         run: python probe_discovery.py
+
+      - name: Probe public port data
+        run: python probe_ports.py
