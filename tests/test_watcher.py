@@ -154,7 +154,7 @@ class WatcherSecAndConfigTests(unittest.TestCase):
                     )
                 ],
             ), self.assertLogs("freight-tripwire", level=logging.INFO) as logs:
-                rc = watcher.run(cfg, dry_run=True)
+                rc = watcher.run(dict(cfg, ep724_enabled=False, port_operations_enabled=False), dry_run=True)
 
         self.assertEqual(rc, 0)
         sec_info = [m for m in logs.output if "SEC_USER_AGENT" in m]
