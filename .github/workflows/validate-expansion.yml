@@ -29,3 +29,7 @@ jobs:
       - name: Validate live operational data parser
         run: |
           python -c 'import port_operations as p; from watcher import fetch; import json; print(json.dumps({k: {"observation_dates": len(o), "through": d, "source": s} for k,u in p.SOURCES.items() for o,d,s in [p.parse(k,fetch(u,timeout=15,attempts=1))]}, indent=2))'
+
+      - name: Validate live STB EP724 data and weekly analysis
+        run: |
+          python -c 'import ep724_monitor as e; from watcher import fetch; from datetime import timedelta; d=e.latest(fetch); h={x.isoformat():e.week(fetch,x) for x in (d-timedelta(days=7),d)}; print("EP724 observations:", {k:len(v) for k,v in h.items()}); print("EP724 signals:",e.analyze(h,d))'
