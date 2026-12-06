@@ -25,6 +25,8 @@ from primary import html_items as primary_html_items, decorate as decorate_prima
 
 from freshness import verdict as freshness_verdict, timestamp as publication_timestamp, resolve as resolve_publication_time
 
+import quarantine
+
 BASE = Path(__file__).resolve().parent
 STATE_FILE = BASE / "seen_items.json"
 HEALTH_FILE = BASE / "health.json"
@@ -517,12 +519,14 @@ def run(cfg, dry_run=False):
     if not os.environ.get("SEC_USER_AGENT", "").strip():
         LOG.info("SEC_USER_AGENT not configured; skipping sec:* EDGAR checks")
         source_specs = [s for s in source_specs if not s[0].startswith("sec:")]
+    quarantine_registry = load_json(BASE / "source_quarantine.json", {}).get("sources", {})
     for sid, url, spec in source_specs:
         h = sources.setdefault(sid, {"seeded": False, "failures": 0})
+        quarantine.initialize(h, quarantine_registry.get(sid), url, time.time())
         if isinstance(spec, dict):
             h.update({"company": spec["company"], "role": spec["role"], "url": url,
                       "kind": spec["kind"], "country": spec.get("country"), "modes": spec.get("modes", [])})
-    due_specs = [s for s in source_specs if sources[s[0]].get("next_check_epoch", 0) <= time.time()]
+    due_specs = [s for s in source_specs if quarantine.due(sources[s[0]], time.time())]
     delivered = 0
     push_failed = False
     for (source_id, url, is_html), (entries, error) in collect_completed(due_specs):
@@ -532,6 +536,9 @@ def run(cfg, dry_run=False):
                 raise error
             if not entries and not is_html:
                 raise ValueError("No parseable entries (feed may have been retired or blocked)")
+            if not quarantine.recovered(health, entries, publication_timestamp, time.time()):
+                health["last_recovery_probe"] = now()
+                continue
             source_count += 1
             health.update({"last_success": now(), "last_count": len(entries), "failures": 0, "error": "", "next_check_epoch": 0})
             if isinstance(is_html, dict):
@@ -588,11 +595,7 @@ def run(cfg, dry_run=False):
             health["failures"] = health.get("failures", 0) + 1
             health["error"] = str(exc)[:260]
             health["last_error"] = now()
-            # Public access restrictions are reported, never retried every five minutes.
-            if isinstance(exc, urllib.error.HTTPError) and exc.code in (403, 429):
-                health["next_check_epoch"] = time.time() + 1800
-            elif isinstance(is_html, dict) and health["failures"] >= 3:
-                health["next_check_epoch"] = time.time() + 900
+            quarantine.failure(health, exc, time.time())
             errors.append((source_id, str(exc)))
             LOG.warning("Source failed: %s: %s", source_id, exc)
     # Recover notification attempts from previous runs. Failures stay pending.
@@ -681,13 +684,13 @@ def run(cfg, dry_run=False):
     covered_names = set()
     for sid, _, spec in source_specs:
         h = sources[sid]
-        if isinstance(spec, dict) and not spec.get("discovery_category") and h.get("seeded") and h.get("failures", 0) == 0:
+        if isinstance(spec, dict) and not spec.get("discovery_category") and h.get("seeded") and h.get("failures", 0) == 0 and not h.get("quarantined"):
             covered_names.update(spec.get("aliases", [spec["company"]]))
     regional = {}
     for sid, _, spec in source_specs:
         if not isinstance(spec, dict) or not (spec.get("country") or spec.get("countries")):
             continue
-        operational = sources[sid].get("seeded") and sources[sid].get("failures", 0) == 0
+        operational = sources[sid].get("seeded") and sources[sid].get("failures", 0) == 0 and not sources[sid].get("quarantined")
         for country_code in spec.get("countries", [spec.get("country")]):
             country = regional.setdefault(country_code, {})
             for mode in spec.get("modes", []):
@@ -703,10 +706,12 @@ def run(cfg, dry_run=False):
                   "freshness_holds": freshness_holds, "max_alert_age_minutes": max_age, "successful_sources": source_count,
                   "source_count": len(active_sources), "queued_alerts": sum(r.get("status") == "pending" for r in seen.values()),
                   "notification_batches_sent": delivered, "source_errors": len(errors), "sources": active_sources,
+                  "quarantined_sources": sum(bool(h.get("quarantined")) for h in active_sources.values()),
+                  "manual_repair_sources": sum(h.get("retry_policy") == "manual" for h in active_sources.values()),
                   "checked_sources": len(due_specs), "backoff_sources": len(source_specs) - len(due_specs),
                   "elapsed_seconds": round(time.monotonic() - started, 2),
                   "primary_sources": sum(s[0].startswith("primary:") for s in source_specs),
-                  "primary_sources_successful": sum(sid.startswith("primary:") and h.get("failures") == 0 and h.get("seeded") for sid, h in active_sources.items()),
+                  "primary_sources_successful": sum(sid.startswith("primary:") and h.get("failures") == 0 and h.get("seeded") and not h.get("quarantined") for sid, h in active_sources.items()),
                   "direct_company_names_covered": len(covered_names),
                   "company_names_without_live_primary": sorted(set(cfg["companies"]) - covered_names) if cfg.get("primary_sources_file") else []}
     if not dry_run:
