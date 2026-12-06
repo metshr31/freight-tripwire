@@ -307,7 +307,7 @@ def label_item(item, config):
         event = matcher(config["material_event_keywords"]).search(evidence)
         freight = matcher(config.get("freight_context_keywords", [])).search(evidence)
         company = matcher(config["companies"]).search(evidence)
-        if not (freight or company) or not (urgent or event):
+        if not (freight or company or item.get("dedicated_company_release")) or not (urgent or event):
             return None
         name = company.group(0) if company else item.get("discovery_name", "Freight")
         if discovery == "community":
@@ -468,7 +468,8 @@ def collect_source(source):
                 entries = items
                 for item in entries:
                     item.update(discovery_category=spec["discovery_category"], discovery_name=spec["company"],
-                                community=spec["discovery_category"] == "community")
+                                community=spec["discovery_category"] == "community",
+                                dedicated_company_release=spec.get("dedicated_company_release", False))
             else:
                 entries = decorate_primary(items, spec)
         elif is_html:
