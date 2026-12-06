@@ -616,20 +616,29 @@ def run(cfg, dry_run=False):
             LOG.error("Alert failed (will retry): %s", exc)
             break  # don't overwhelm a failing notification endpoint
 
-    # Health check: one consolidated alert every 12h when any source fails 3+ times.
+    # Notify once per persistent failure episode, and once when it recovers.
     active_sources = {sid: sources[sid] for sid, _, _ in source_specs}
-    failing = [(sid, h) for sid, h in active_sources.items() if h.get("failures", 0) >= 3]
-    if failing and not dry_run:
-        last = state.get("last_health_alert_epoch", 0)
-        if time.time() - last >= 43200:
-            msg = "Some sources failed repeatedly; coverage may be incomplete:\n" + "\n".join(
-                f"• {sid[:75]}: {h['error'][:95]}" for sid, h in failing[:8])
-            try:
-                publish(f"Tripwire health: {len(failing)} sources failing", msg,
-                        "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "metshr31/freight-tripwire") + "/actions", priority=4)
-                state["last_health_alert_epoch"] = time.time()
-            except RuntimeError as exc:
-                errors.append(("health push", str(exc)))
+    failing = {sid for sid, h in active_sources.items() if h.get("failures", 0) >= 3}
+    critical_companies = {"Canadian National", "CSX", "Manitoulin", "Port of Montreal",
+                          "Port of Vancouver Canada", "Nolan Transportation"}
+    critical = {sid for sid in failing if sid.startswith(("official:", "docket:"))
+                or active_sources[sid].get("company") in critical_companies}
+    reported = set(state.get("reported_critical_failures", []))
+    newly_failing = critical - reported
+    recovered = {sid for sid in reported if sid in active_sources
+                 and active_sources[sid].get("failures", 0) == 0}
+    if (newly_failing or recovered) and not dry_run:
+        lines = [f"Failure: {sid}: {active_sources[sid].get('error', '')[:95]}"
+                 for sid in sorted(newly_failing)]
+        lines += [f"Recovered: {sid}" for sid in sorted(recovered)]
+        try:
+            publish("Tripwire: critical source status changed",
+                    "\n".join(lines),
+                    "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "metshr31/freight-tripwire") + "/blob/main/health.json",
+                    priority=4 if newly_failing else 3)
+            state["reported_critical_failures"] = sorted(((reported | newly_failing) - recovered) & set(active_sources))
+        except RuntimeError as exc:
+            errors.append(("health push", str(exc)))
 
     if len(seen) > MAX_SEEN:
         # Preserve every undelivered alert; prune only old processed records.
