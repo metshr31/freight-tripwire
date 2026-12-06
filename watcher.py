@@ -490,7 +490,10 @@ def run(cfg, dry_run=False):
         LOG.info("SEC_USER_AGENT not configured; skipping sec:* EDGAR checks")
         source_specs = [s for s in source_specs if not s[0].startswith("sec:")]
     for sid, url, spec in source_specs:
-        sources.setdefault(sid, {"seeded": False, "failures": 0})
+        h = sources.setdefault(sid, {"seeded": False, "failures": 0})
+        if isinstance(spec, dict):
+            h.update({"company": spec["company"], "role": spec["role"], "url": url,
+                      "kind": spec["kind"], "country": spec.get("country"), "modes": spec.get("modes", [])})
     due_specs = [s for s in source_specs if sources[s[0]].get("next_check_epoch", 0) <= time.time()]
     delivered = 0
     push_failed = False
