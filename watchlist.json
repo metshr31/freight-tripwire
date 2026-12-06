@@ -1938,5 +1938,6 @@
       "verification_status": "candidate_pending_runtime"
     }
   ],
-  "port_operations_enabled": true
+  "port_operations_enabled": true,
+  "ep724_enabled": true
 }
