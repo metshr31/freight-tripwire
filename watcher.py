@@ -503,6 +503,35 @@ def deliver_record(record):
     record["entry"] = None
 
 
+CRITICAL_COMPANIES = {"Canadian National", "CSX", "Manitoulin", "Port of Montreal",
+                      "Port of Vancouver Canada", "Nolan Transportation", "BNSF", "Union Pacific",
+                      "Norfolk Southern", "CPKC", "Port of Los Angeles", "Port of Long Beach"}
+
+def critical_coverage(source_specs, health):
+    """A healthy redundant endpoint preserves entity coverage; untested readers do not."""
+    groups = {}
+    for sid, url, spec in source_specs:
+        if sid.startswith("official:"):
+            # Filings, decisions and environmental comments are distinct coverage types.
+            name = "STB decisions" if "/decisions/" in url else "STB environmental comments" if "environmental-comments" in url else "STB filings"
+        elif sid.startswith("docket:"):
+            name = "STB docket discovery"
+        elif isinstance(spec, dict) and spec.get("company") in CRITICAL_COMPANIES and (
+                sid.startswith("primary:") or spec.get("discovery_category") == "official"):
+            name = spec["company"]
+        else:
+            continue
+        h = health.get(sid, {})
+        working = bool(h.get("seeded") and not h.get("failures", 0) and not h.get("quarantined"))
+        failed = bool(h.get("failures", 0) >= 3 or h.get("quarantined"))
+        g = groups.setdefault(name, {"working": 0, "failed": 0, "total": 0})
+        g["total"] += 1
+        g["working"] += int(working)
+        g["failed"] += int(failed)
+    for g in groups.values():
+        g["status"] = "working" if g["working"] else "lost" if g["failed"] == g["total"] else "unverified"
+    return groups
+
 def run(cfg, dry_run=False):
     started = time.monotonic()
     state = load_json(STATE_FILE, {"version": 2, "seen": {}, "sources": {}})
@@ -652,27 +681,24 @@ def run(cfg, dry_run=False):
             LOG.error("Alert failed (will retry): %s", exc)
             break  # don't overwhelm a failing notification endpoint
 
-    # Notify once per persistent failure episode, and once when it recovers.
+    # Notify once per actual critical coverage loss, not per redundant reader.
     active_sources = {sid: sources[sid] for sid, _, _ in source_specs}
-    failing = {sid for sid, h in active_sources.items() if h.get("failures", 0) >= 3}
-    critical_companies = {"Canadian National", "CSX", "Manitoulin", "Port of Montreal",
-                          "Port of Vancouver Canada", "Nolan Transportation"}
-    critical = {sid for sid in failing if sid.startswith(("official:", "docket:"))
-                or active_sources[sid].get("company") in critical_companies}
-    reported = set(state.get("reported_critical_failures", []))
-    newly_failing = critical - reported
-    recovered = {sid for sid in reported if sid in active_sources
-                 and active_sources[sid].get("failures", 0) == 0}
-    if (newly_failing or recovered) and not dry_run:
-        lines = [f"Failure: {sid}: {active_sources[sid].get('error', '')[:95]}"
-                 for sid in sorted(newly_failing)]
-        lines += [f"Recovered: {sid}" for sid in sorted(recovered)]
+    coverage = critical_coverage(source_specs, active_sources)
+    lost = {name for name, status in coverage.items() if status["status"] == "lost"}
+    reported = set(state.get("reported_critical_coverage_losses", []))
+    newly_lost = lost - reported
+    recovered = {name for name in reported if coverage.get(name, {}).get("status") == "working"}
+    if (newly_lost or recovered) and not dry_run:
+        lines = [f"Coverage lost: {name} — no working official reader. "
+                 f"{coverage[name]['failed']} failed/held, {coverage[name]['total']} registered."
+                 for name in sorted(newly_lost)]
+        lines += [f"Coverage restored: {name} — {coverage[name]['working']} working reader(s)."
+                  for name in sorted(recovered)]
         try:
-            publish("Tripwire: critical source status changed",
-                    "\n".join(lines),
+            publish("Tripwire: critical coverage changed", "\n".join(lines),
                     "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "metshr31/freight-tripwire") + "/blob/main/health.json",
-                    priority=4 if newly_failing else 3)
-            state["reported_critical_failures"] = sorted(((reported | newly_failing) - recovered) & set(active_sources))
+                    priority=4 if newly_lost else 3)
+            state["reported_critical_coverage_losses"] = sorted((reported | newly_lost) - recovered)
         except RuntimeError as exc:
             errors.append(("health push", str(exc)))
 
@@ -708,6 +734,7 @@ def run(cfg, dry_run=False):
     ep724_health = ep724_monitor.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("ep724_enabled", False) else {}
     health_doc = {"last_run_utc": now(), "regional_coverage": regional,
                   "ep724": ep724_health,
+                  "critical_coverage": coverage,
                   "port_operations": port_health,
                   "freshness_holds": freshness_holds, "max_alert_age_minutes": max_age, "successful_sources": source_count,
                   "source_count": len(active_sources), "queued_alerts": sum(r.get("status") == "pending" for r in seen.values()),
