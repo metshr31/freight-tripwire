@@ -24,7 +24,7 @@ def week(fetch, day):
     return parse(rows,day)
 
 def policy(measure, sub):
-    im=sub.casefold()=="intermodal"
+    im=sub.casefold() in ("intermodal","containers","trailers")
     if measure=="average_train_speed":
         return (im,5 if im else 10,1.0,"mph")
     if measure=="average_terminal_dwell_time":
@@ -94,13 +94,21 @@ def run(state,fetch,publish,log,dry_run=False,at=None):
         hist=h["history"]
         for d in (day-timedelta(days=7),day):
             if d.isoformat() not in hist: hist[d.isoformat()]=week(fetch,d)
+        initial = not h.get("last_week")
         for rail,group in sorted(analyze(hist,day).items()):
+            if initial: continue
             ident=key+"|"+rail
             if ident in h["delivered"]: continue
             direct=[v for _,v in sorted(group["direct"],reverse=True)]
             context=[v for _,v in sorted(group["context"],reverse=True)]
             # Context alone must contain at least two independent measures; avoid duplicate volume alarms.
-            measures={x.split(" / ",1)[-1].split(":")[0] for x in context}
+            measures=set()
+            for line in context:
+                measure=line.split(" / ",1)[-1].split(":")[0]
+                if measure.startswith("trains holding"): measure="trains holding"
+                if measure.startswith("carloads "): measure="carloads"
+                if "cars not moved" in measure: measure="stationary cars"
+                measures.add(measure)
             if not direct and len(measures)<2: continue
             title="DATA ALERT | EP724 "+rail+(" intermodal" if direct else " network watch")
             message=f"Reporting period ended {key}. Railroad-reported STB data.\n"
