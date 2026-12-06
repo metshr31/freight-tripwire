@@ -25,3 +25,7 @@ jobs:
 
       - name: Probe public port data
         run: python probe_ports.py
+
+      - name: Validate live operational data parser
+        run: |
+          python -c 'import port_operations as p; from watcher import fetch; import json; print(json.dumps({k: {"observation_dates": len(o), "through": d, "source": s} for k,u in p.SOURCES.items() for o,d,s in [p.parse(k,fetch(u,timeout=15,attempts=1))]}, indent=2))'
