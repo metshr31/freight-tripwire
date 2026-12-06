@@ -27,6 +27,7 @@ from freshness import verdict as freshness_verdict, timestamp as publication_tim
 
 import quarantine
 import port_operations
+import ep724_monitor
 
 BASE = Path(__file__).resolve().parent
 STATE_FILE = BASE / "seen_items.json"
@@ -704,7 +705,9 @@ def run(cfg, dry_run=False):
                                 "entities_without_working_reader": sorted(b["registered"] - b["operational"])}
                          for mode, b in modes.items()} for country, modes in regional.items()}
     port_health = port_operations.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("port_operations_enabled", False) else {}
+    ep724_health = ep724_monitor.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("ep724_enabled", False) else {}
     health_doc = {"last_run_utc": now(), "regional_coverage": regional,
+                  "ep724": ep724_health,
                   "port_operations": port_health,
                   "freshness_holds": freshness_holds, "max_alert_age_minutes": max_age, "successful_sources": source_count,
                   "source_count": len(active_sources), "queued_alerts": sum(r.get("status") == "pending" for r in seen.values()),
