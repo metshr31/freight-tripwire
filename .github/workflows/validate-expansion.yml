@@ -1,0 +1,24 @@
+name: Validate Tripwire source expansion
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [tripwire-health-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python watcher.py --check-config
+      - run: python -m unittest discover -s tests -v
+      - run: node --test scheduler/worker.test.mjs
+      - name: Probe new public sources without notifications or state writes
+        run: python probe_discovery.py
