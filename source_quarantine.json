@@ -1,0 +1,1633 @@
+{
+  "version": 1,
+  "probe_run": "https://github.com/metshr31/freight-tripwire/actions/runs/47691008797",
+  "sources": {
+    "discovery:supply-chain-dive": {
+      "url": "https://www.supplychaindive.com/feeds/news/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Shippers aim to scale transport provider networks in 2027",
+          "link": "https://www.supplychaindive.com/news/shippers-aim-to-scale-transport-provider-networks-in-2027/876180/",
+          "published": "Fri, 04 Dec 2026 10:51:00 -0500"
+        },
+        {
+          "title": "How B2B payments are evolving",
+          "link": "https://www.supplychaindive.com/news/how-b2b-payments-are-evolving/876420/",
+          "published": "Fri, 04 Dec 2026 10:24:00 -0500"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:freightwaves": {
+      "url": "https://www.freightwaves.com/feed",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 50,
+      "sample": [
+        {
+          "title": "Borderlands Mexico: Breaking the border’s ‘digital wall’ could transform trucking gateways",
+          "link": "https://www.freightwaves.com/news/borderlands-mexico-breaking-the-borders-digital-wall-could-transform-trucking-gateways",
+          "published": "Sun, 06 Dec 2026 12:00:00 +0000"
+        },
+        {
+          "title": "Spot and rejection rate separation suggests shipper strategy shift",
+          "link": "https://www.freightwaves.com/news/spot-and-rejection-rate-separation-suggests-shipper-strategy-shift",
+          "published": "Sun, 06 Dec 2026 01:30:00 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:gcaptain": {
+      "url": "https://gcaptain.com/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 12,
+      "sample": [
+        {
+          "title": "Adani Ports Wins Approval to Buy Shipping Terminal Near Mumbai",
+          "link": "https://gcaptain.com/adani-ports-wins-approval-to-buy-shipping-terminal-near-mumbai/",
+          "published": "Sun, 06 Dec 2026 16:47:48 +0000"
+        },
+        {
+          "title": "As Crisis Bites, Cuba`s Endangered Sea Turtles Fend For Themselves",
+          "link": "https://gcaptain.com/as-crisis-bites-cubas-endangered-sea-turtles-fend-for-themselves/",
+          "published": "Sun, 06 Dec 2026 16:32:43 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:railway-age": {
+      "url": "https://www.railwayage.com/feed/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 403: HTTP 403",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:truck-news": {
+      "url": "https://www.trucknews.com/feed/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 403: HTTP 403",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:joc": {
+      "url": "https://www.joc.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 13,
+      "sample": [
+        {
+          "title": "Panama Canal again cutting draft limit as reservoir levels sink anew Michael Angell, Senior Editor, East Coast Ports | The Panama Canal Authority said November rainfall was below average, while current water level projections point to a further reduction by February.",
+          "link": "https://www.joc.com/article/panama-canal-again-cutting-draft-limit-as-reservoir-levels-sink-anew-6335138",
+          "published": ""
+        },
+        {
+          "title": "Tesla’s Houston project cargo now causing delays on domestic intermodal",
+          "link": "https://www.joc.com/article/teslas-houston-project-cargo-now-causing-delays-on-domestic-intermodal-6335123",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "primary:nolan-parent-news": {
+      "url": "https://www.gobeon.com/news/category/news/",
+      "status": "quality_hold",
+      "retry": "daily",
+      "reason": "Sample is navigation or insufficient article evidence",
+      "entries": 3,
+      "sample": [
+        {
+          "title": "About Transportation Insight Holdings",
+          "link": "https://www.gobeon.com/news/tihc-ceo-mark-vale-delivered-industry-keynote-at-freightwaves-f3-future-of-freight-festival",
+          "published": ""
+        },
+        {
+          "title": "About Mark Vale",
+          "link": "https://www.gobeon.com/news/ti-topco-holdings-llc-announces-ceo-transition",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:loadstar": {
+      "url": "https://theloadstar.com/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "News in Brief Podcast | Week 48 | MEPC 85, rising BAFs and airfreight predictions",
+          "link": "https://theloadstar.com/news-in-brief-podcast-week-48-mepc-85-rising-bafs-and-airfreight-predictions/",
+          "published": "Sun, 06 Dec 2026 17:00:51 +0000"
+        },
+        {
+          "title": "Nvidia delays quarterly filing; identifies ‘material weaknesses in internal control’; re-evaluates ‘certain shipments of controlled products’",
+          "link": "https://theloadstar.com/nvidia-delays-quarterly-filing-identifies-material-weaknesses-in-internal-control-and-re-evaluates-certain-shipments-of-controlled-products/",
+          "published": "Fri, 04 Dec 2026 23:42:23 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:ccj": {
+      "url": "https://www.ccjdigital.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 403: HTTP 403",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:overdrive": {
+      "url": "https://www.overdriveonline.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 403: HTTP 403",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:truckingboards": {
+      "url": "https://www.truckingboards.com/bb/forums/-/index.rss",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "no element found: line 1, column 0",
+      "entries": 0,
+      "sample": [],
+      "priority": "critical"
+    },
+    "primary:csx-investor-news-v2": {
+      "url": "https://investors.csx.com/news-and-events/news/",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: HTTP 404",
+      "entries": 0,
+      "sample": [],
+      "priority": "critical"
+    },
+    "discovery:reddit-truckers": {
+      "url": "https://www.reddit.com/r/Truckers/new/.rss",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: Not Found",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:fleetowner": {
+      "url": "https://www.fleetowner.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 48,
+      "sample": [
+        {
+          "title": "Class 8 truck orders soar after October swoon",
+          "link": "https://www.fleetowner.com/equipment/news/55423023/class-8-truck-orders-surge-in-november-as-fleets-prepare-for-2027-and-beyond",
+          "published": ""
+        },
+        {
+          "title": "Image of Homeland Security Secretary Markwayne Mullin joined by acting ICE Director David Venturella and Libby Carter",
+          "link": "https://www.fleetowner.com/news/podcast/55422955/this-week-in-trucking-gas-market-lawsuit-tariffs-cdl-arrests",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:hdt": {
+      "url": "https://www.truckinginfo.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 23,
+      "sample": [
+        {
+          "title": "Class 8 Truck Orders Roar Back in November After Week Start to Order Season",
+          "link": "https://www.truckinginfo.com/news/class-8-truck-orders-roar-back-in-november-after-week-start-to-order-season",
+          "published": ""
+        },
+        {
+          "title": "Old Dominion Freight Line Launches Service for Demanding, Time-Sensitive Loads",
+          "link": "https://www.truckinginfo.com/news/old-dominion-freight-line-launches-service-for-demanding-time-sensitive-loads",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:progressive-rail": {
+      "url": "https://www.progressiverailroading.com/news/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Railroad Innovator Of 2026: G&W's Mike Miller",
+          "link": "https://www.progressiverailroading.com/short_lines_regionals/article/A-champion-of-what-could-be-GW-CEO-Michael-Miller-is-the-2026-recipient-of-the-Railroad-Innovator-Award--78092",
+          "published": ""
+        },
+        {
+          "title": "Intermodal Traffic Still Ticking Up",
+          "link": "https://www.progressiverailroading.com/intermodal/article/Intermodal-The-positives-keep-coming-for-container-traffic--78099",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:air-cargo-news": {
+      "url": "https://www.aircargonews.net/feed/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 403: HTTP 403",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:trainorders": {
+      "url": "https://www.trainorders.com/discussion/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "critical"
+    },
+    "discovery:truckers-report": {
+      "url": "https://www.thetruckersreport.com/truckingindustryforum/forums/-/index.rss",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 20,
+      "sample": [
+        {
+          "title": "What if it Snows?",
+          "link": "https://www.thetruckersreport.com/truckingindustryforum/threads/what-if-it-snows.798509/",
+          "published": "Sun, 06 Dec 2026 19:22:02 +0000"
+        },
+        {
+          "title": "Introduction — Gary, owner-operator out of Stockbridge, Georgia",
+          "link": "https://www.thetruckersreport.com/truckingindustryforum/threads/introduction-%E2%80%94-gary-owner-operator-out-of-stockbridge-georgia.2548316/",
+          "published": "Sun, 06 Dec 2026 19:15:29 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:maritime-executive": {
+      "url": "https://maritime-executive.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 54,
+      "sample": [
+        {
+          "title": "Court Dismisses US Forfeiture Claim for Oil Tanker Seized off Venezuela",
+          "link": "https://maritime-executive.com/article/court-dismisses-us-forfeiture-claim-for-oil-tanker-seized-off-venezuela",
+          "published": ""
+        },
+        {
+          "title": "IMO Defers Decarbonization Adoption With More Discussions Set for 2027",
+          "link": "https://maritime-executive.com/article/imo-defers-decarbonization-adoption-with-more-discussions-set-for-2027",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:reddit-supplychain": {
+      "url": "https://www.reddit.com/r/supplychain/new/.rss",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 429: HTTP 429",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:teamsters": {
+      "url": "https://teamster.org/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 12,
+      "sample": [
+        {
+          "title": "Archaeologists in California Join Teamsters",
+          "link": "https://teamster.org/2026/12/archaeologists-in-california-join-teamsters/",
+          "published": "Fri, 04 Dec 2026 17:55:33 +0000"
+        },
+        {
+          "title": "‘They Want Us To Be Silent:’ Teamsters Protest Amazon in Chicago",
+          "link": "https://teamster.org/2026/12/they-want-us-to-be-silent-teamsters-protest-amazon-in-chicago/",
+          "published": "Thu, 03 Dec 2026 19:20:46 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:reddit-trains": {
+      "url": "https://www.reddit.com/r/trains/new/.rss",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 429: HTTP 429",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:stat-trade": {
+      "url": "https://www.stattimes.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 40,
+      "sample": [
+        {
+          "title": "Lufthansa Cargo expands Rome hub with 4,000 sqm warehouse",
+          "link": "https://www.stattimes.com/air-cargo/lufthansa-cargo-expands-rome-hub-with-4000-sqm-warehouse-12868220",
+          "published": ""
+        },
+        {
+          "title": "DHL Supply Chain India unveils EV and battery logistics centres",
+          "link": "https://www.stattimes.com/supply-chain/dhl-supply-chain-india-unveils-ev-and-battery-logistics-centres-12865769",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "primary:manitoulin-group-news": {
+      "url": "https://manitoulingroup.com/category/news/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Manitoulin Transport Opens New Geraldton Terminal to Support Ring of Fire",
+          "link": "https://manitoulingroup.com/manitoulin-transport-opens-new-geraldton-terminal-to-support-ring-of-fire",
+          "published": ""
+        },
+        {
+          "title": "Manitoulin’s 18th Annual Charity Golf Classic Raises $150,000 to Support Community",
+          "link": "https://manitoulingroup.com/manitoulins-18th-annual-charity-golf-classic-raises-150000-to-support-community",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:usmx": {
+      "url": "https://www.usmx.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 6,
+      "sample": [
+        {
+          "title": "USMX & ILA Sign Historic Agreement",
+          "link": "https://usmx.com/news/1477",
+          "published": ""
+        },
+        {
+          "title": "Current Master Contract",
+          "link": "https://usmx.com/wp-content/uploads/2026/08/2024-2030_USMX-ILA_Master_Contract.pdf",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:inside-transport": {
+      "url": "https://insidetransport.com/forums/-/index.rss",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 20,
+      "sample": [
+        {
+          "title": "9603735 CANADA INC (XFactor Logistics)",
+          "link": "https://insidetransport.com/threads/9603735-canada-inc-xfactor-logistics.28979/",
+          "published": "Sun, 06 Dec 2026 19:10:00 +0000"
+        },
+        {
+          "title": "Is Highway good for vetting carriers?",
+          "link": "https://insidetransport.com/threads/is-highway-good-for-vetting-carriers.35273/",
+          "published": "Sun, 06 Dec 2026 18:53:13 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:trains": {
+      "url": "https://www.trains.com/trn/news-reviews/news-wire/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 3,
+      "sample": [
+        {
+          "title": "News photos: Amtrak previews Airo trainset for Northeast",
+          "link": "https://www.trains.com/pro/mechanical/passenger-cars/news-photos-amtrak-previews-airo-trainset-for-northeast",
+          "published": ""
+        },
+        {
+          "title": "Maintenance of Way",
+          "link": "https://www.trains.com/pro/maintenance-of-way",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:smart-td": {
+      "url": "https://www.smart-union.org/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "CSX’s Latest Bargaining Publication: Same Narrative, Same Excuses, Still No Agreement",
+          "link": "https://www.smart-union.org/csxs-latest-bargaining-publication-same-narrative-same-excuses-still-no-agreement/",
+          "published": "Fri, 04 Dec 2026 21:47:28 +0000"
+        },
+        {
+          "title": "SMART Local 83 builds momentum, secures the future for sheet metal workers in Upstate New York",
+          "link": "https://www.smart-union.org/smart-local-83-builds-momentum-secures-the-future-for-sheet-metal-workers-in-upstate-new-york/",
+          "published": "Fri, 04 Dec 2026 18:01:33 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:blet": {
+      "url": "https://ble-t.org/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Union Pacific: A track record of broken promises",
+          "link": "https://blet.org/news/union-pacific-a-track-record-of-broken-promises/",
+          "published": "Sat, 05 Dec 2026 03:03:07 +0000"
+        },
+        {
+          "title": "Division 781 member K.C. Peterson at the throttle for 84th annual Santa Train",
+          "link": "https://blet.org/news/division-781-member-k-c-peterson-at-the-throttle-for-84th-annual-santa-train/",
+          "published": "Wed, 02 Dec 2026 23:21:27 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:ila": {
+      "url": "https://ilaunion.org/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Happy Thanksgiving!",
+          "link": "https://ilaunion.org/happy-thanksgiving/",
+          "published": "Wed, 25 Nov 2026 13:00:30 +0000"
+        },
+        {
+          "title": "SCOUTS HONOR: ILA’S Brandon Garcia, and PNCT’s James Pelliccio Honored With 2026 Maritime Industry Good Scout Award",
+          "link": "https://ilaunion.org/scouts-honor-ilas-brandon-garcia-and-pncts-james-pelliccio-honored-with-2026-maritime-industry-good-scout-award/",
+          "published": "Tue, 24 Nov 2026 13:00:29 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:tcu": {
+      "url": "https://www.goiam.org/news/territories/tcu-union/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "IAM Rail Division’s Brian Shanahan Appointed Metra Board of Directors Vice Chair",
+          "link": "https://www.goiam.org/news/departments/hq/rail-division/iam-rail-divisions-brian-shanahan-appointed-metra-board-of-directors-vice-chair/",
+          "published": "Wed, 23 Sep 2026 11:37:11 +0000"
+        },
+        {
+          "title": "TCU/IAM and IAM District 19 Join Stop the Rail Merger Coalition",
+          "link": "https://www.goiam.org/news/imail/tcu-iam-and-iam-district-19-join-stop-the-rail-merger-coalition/",
+          "published": "Thu, 03 Sep 2026 14:31:36 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:ustr": {
+      "url": "https://ustr.gov/about-us/policy-offices/press-office/press-releases",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 36,
+      "sample": [
+        {
+          "title": "Reports and Publications",
+          "link": "https://ustr.gov/about-us/policy-offices/press-office/reports-and-publications",
+          "published": ""
+        },
+        {
+          "title": "Speeches and Remarks",
+          "link": "https://ustr.gov/about/policy-offices/press-office/speeches-and-remarks",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:fmcsa": {
+      "url": "https://www.fmcsa.dot.gov/newsroom/press-releases",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Trump’s Transportation Department Announces Winners of National Road Safety Student Art Contest",
+          "link": "https://www.fmcsa.dot.gov/newsroom/trumps-transportation-department-announces-winners-national-road-safety-student-art",
+          "published": ""
+        },
+        {
+          "title": "Trump’s Transportation Secretary Sean P. Duffy Yanks 133 Illegal Electronic Logging Devices from Trucking Registry to Protect American Truckers, Fight Fraud",
+          "link": "https://www.fmcsa.dot.gov/newsroom/trumps-transportation-secretary-sean-p-duffy-yanks-133-illegal-electronic-logging-devices",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:fmc": {
+      "url": "https://www.fmc.gov/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 3,
+      "sample": [
+        {
+          "title": "Reminder: The 9/21/22 FMC Meeting will begin at 1 pm in the STB Hearing Room",
+          "link": "https://www.fmc.gov/reminder-the-9-21-22-fmc-meeting-will-begin-at-1-pm-in-the-stb-hearing-room/",
+          "published": "Fri, 10 May 2024 01:57:41 +0000"
+        },
+        {
+          "title": "FMC Meeting Focuses on OSRA Implementation & Data Initiative",
+          "link": "https://www.fmc.gov/fmc-meeting-focuses-on-osra-implementation-data-initiative/",
+          "published": "Fri, 10 May 2024 01:56:47 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:bmwed": {
+      "url": "https://www.bmwe.org/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:pma": {
+      "url": "https://www.pmanet.org/",
+      "status": "quality_hold",
+      "retry": "daily",
+      "reason": "Sample is navigation or insufficient article evidence",
+      "entries": 1,
+      "sample": [
+        {
+          "title": "Browse the PMA News Archive",
+          "link": "https://www.pmanet.org/news-and-numbers",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:ntsb": {
+      "url": "https://www.ntsb.gov/news/press-releases/Pages/default.aspx",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Official Testimony",
+          "link": "https://www.ntsb.gov/news/Testimony/Pages/testimony.aspx",
+          "published": ""
+        },
+        {
+          "title": "NTSB to Hold Philadelphia News Conference on SEPTA Fire Investigation",
+          "link": "https://www.ntsb.gov/news/press-releases/Pages/ma-20261203.aspx",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:mexico-dof": {
+      "url": "https://www.dof.gob.mx/",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.dof.gob.mx'. (_ssl.c:1035)>",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:smc3": {
+      "url": "https://www.smc3.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:aar": {
+      "url": "https://www.aar.org/news/",
+      "status": "quality_hold",
+      "retry": "daily",
+      "reason": "Sample is navigation or insufficient article evidence",
+      "entries": 1,
+      "sample": [
+        {
+          "title": "Weekly Rail Traffic Data",
+          "link": "https://www.aar.org/aar_news/weekly-rail-traffic-data",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:truckstop": {
+      "url": "https://truckstop.com/blog/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 18,
+      "sample": [
+        {
+          "title": "Carriers Produce season trucking guide: How to prepare, find loads, and maximize profits",
+          "link": "https://truckstop.com/blog/produce-logistics",
+          "published": ""
+        },
+        {
+          "title": "Carriers The complete guide to fuel management for trucking",
+          "link": "https://truckstop.com/blog/fuel-management-for-trucking",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:cbp": {
+      "url": "https://www.cbp.gov/trade/automated/cargo-systems-messaging-service",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:ilwu": {
+      "url": "https://www.ilwu.org/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "From the Embarcadero to the Rock: Local 10’s Joe Morris and the Pan-Indian Occupation of Alcatraz Island",
+          "link": "https://www.ilwu.org/joemorris/",
+          "published": "Fri, 20 Nov 2026 07:27:12 +0000"
+        },
+        {
+          "title": "Vote Your Job, Vote your Future: Why Your Vote Matters",
+          "link": "https://www.ilwu.org/vote-your-job-vote-your-future-why-your-vote-matters/",
+          "published": "Wed, 28 Oct 2026 19:34:01 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:ooida": {
+      "url": "https://landline.media/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Cybersecurity concerns fuel OOIDA’s support for Connected Vehicle bill",
+          "link": "https://landline.media/cybersecurity-concerns-fuel-ooidas-support-for-connected-vehicle-bill/",
+          "published": "Fri, 04 Dec 2026 19:04:50 +0000"
+        },
+        {
+          "title": "Overpay to get paid? California accuses Pilot of juicing gas prices",
+          "link": "https://landline.media/overpay-to-get-paid-california-accuses-pilot-of-juicing-gas-prices/",
+          "published": "Fri, 04 Dec 2026 19:31:19 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:cirb": {
+      "url": "https://www.cirb-ccri.gc.ca/en",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 7,
+      "sample": [
+        {
+          "title": "Labour Relations",
+          "link": "https://www.cirb-ccri.gc.ca/en/about-appeals-applications-complaints/labour-relations",
+          "published": ""
+        },
+        {
+          "title": "Health and Safety",
+          "link": "https://www.cirb-ccri.gc.ca/en/about-appeals-applications-complaints/health-safety",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:iana": {
+      "url": "https://www.intermodal.org/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:dat": {
+      "url": "https://www.dat.com/blog",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 16,
+      "sample": [
+        {
+          "title": "DAT + The Convoy Platform: A new chapter in our marketplace evolution",
+          "link": "https://www.dat.com/blog/dat-the-convoy-platform-a-new-chapter-in-our-marketplace-evolution",
+          "published": ""
+        },
+        {
+          "title": "DAT + The Convoy Platform: A new chapter in our marketplace evolution",
+          "link": "https://www.dat.com/blog/reefer-report-produce-comes-off-the-peak-but-last-years-floor-stays-out-of-reach",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:tia": {
+      "url": "https://www.tianet.org/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 5,
+      "sample": [
+        {
+          "title": "The Load Is Real but the Carrier Is Not",
+          "link": "https://www.tianet.org/TIAnetOrg/News/3PL-Perspectives/2026/The-Load-Is-Real-but-the-Carrier-Is-Not.aspx",
+          "published": ""
+        },
+        {
+          "title": "When Normal Changes on Purpose",
+          "link": "https://www.tianet.org/TIAnetOrg/News/TIA-Blog/2026-Blogs/When-Normal-Changes-on-Purpose.aspx",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "primary:canadian-national-newsroom-v2": {
+      "url": "https://www.cn.ca/en/newsroom/news",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 429: HTTP 429",
+      "entries": 0,
+      "sample": [],
+      "priority": "critical"
+    },
+    "discovery:cass": {
+      "url": "https://www.cassinfo.com/freight-audit-payment/cass-transportation-indexes",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 1,
+      "sample": [
+        {
+          "title": "Cass Truckload Linehaul Index ®",
+          "link": "https://www.cassinfo.com/freight-audit-payment/cass-transportation-indexes/october-2026",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:descartes": {
+      "url": "https://www.descartes.com/resources/news",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 2,
+      "sample": [
+        {
+          "title": "ロジスティクスとサプライチェーンの生産性、パフォーマンス、セキュリティを改善する",
+          "link": "https://www.descartes.com/resources/news/fairmount-tire-rubber-increases-distribution-efficiency-and-delivery-capacity",
+          "published": ""
+        },
+        {
+          "title": "Visit the Newsroom",
+          "link": "https://www.descartes.com/who-we-are/news-events",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:act": {
+      "url": "https://www.actresearch.net/news",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:xeneta": {
+      "url": "https://www.xeneta.com/news",
+      "status": "quality_hold",
+      "retry": "daily",
+      "reason": "Sample is navigation or insufficient article evidence",
+      "entries": 76,
+      "sample": [
+        {
+          "title": "Read news arrow_forward",
+          "link": "https://www.xeneta.com/news/ocean-freight-market-update-2026-12-04",
+          "published": ""
+        },
+        {
+          "title": "Read news arrow_forward",
+          "link": "https://www.xeneta.com/news/is-lower-global-airfreight-growth-in-november-the-first-sign-of-a-weakening-market",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:ata": {
+      "url": "https://www.trucking.org/news-insights",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "ATA Names Mark Colson as Next President & CEO",
+          "link": "https://www.trucking.org/news-insights/ata-names-mark-colson-next-president-ceo",
+          "published": ""
+        },
+        {
+          "title": "ATA to Congress: Reject PRO Act, Protect Worker Freedom and Choice Dec 04, 2026 | Press Release In advance of a hearing held this week examining the negative impacts of the Richard L. Trumka Protecting the Right to Organize Act (PRO Act), the American Trucking Associations sent a letter to the",
+          "link": "https://www.trucking.org/news-insights/ata-congress-reject-pro-act-protect-worker-freedom-and-choice",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:ftr": {
+      "url": "https://www.ftrintel.com/news",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:port-ny-nj": {
+      "url": "https://www.panynj.gov/port/en/index.html",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:atri": {
+      "url": "https://truckingresearch.org/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Protected: 2026 Cost of Congestion Report Requests",
+          "link": "https://truckingresearch.org/2026/11/2026-cost-of-congestion-report-requests/#utm_source=rss&utm_medium=rss&utm_campaign=2026-cost-of-congestion-report-requests",
+          "published": "Wed, 18 Nov 2026 16:04:40 +0000"
+        },
+        {
+          "title": "Trucking’s Annual Congestion Costs Reach $128.2 Billion",
+          "link": "https://truckingresearch.org/2026/11/truckings-annual-congestion-costs-reach-128-2-billion/#utm_source=rss&utm_medium=rss&utm_campaign=truckings-annual-congestion-costs-reach-128-2-billion",
+          "published": "Wed, 18 Nov 2026 14:54:27 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:nlrb": {
+      "url": "https://www.nlrb.gov/news-outreach/news-story",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: Not Found",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:port-virginia": {
+      "url": "https://www.portofvirginia.com/news/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:nmfta": {
+      "url": "https://nmfta.org/feed/",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 410: Gone",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:worldacd": {
+      "url": "https://www.worldacd.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:port-la": {
+      "url": "https://www.portoflosangeles.org/references/news-and-media/news-releases",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 503: Service Unavailable",
+      "entries": 0,
+      "sample": [],
+      "priority": "critical"
+    },
+    "discovery:port-oakland": {
+      "url": "https://www.portofoakland.com/press-releases/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 15,
+      "sample": [
+        {
+          "title": "Port of Oakland Opens First Heavy-Duty Electric Truck Charging Depot",
+          "link": "https://www.portofoakland.com/port-of-oakland-opens-first-heavy-duty-electric-truck-charging-depot",
+          "published": ""
+        },
+        {
+          "title": "Port of Oakland Appoints Colleen Liang as Chief Operating Officer",
+          "link": "https://www.portofoakland.com/port-of-oakland-appoints-colleen-liang-as-chief-operating-officer",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:drewry": {
+      "url": "https://www.drewry.co.uk/news",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 21,
+      "sample": [
+        {
+          "title": "Quick Tour Drewry OnDemand",
+          "link": "https://www.drewry.co.uk/news-events",
+          "published": ""
+        },
+        {
+          "title": "Logistics Executive Briefings",
+          "link": "https://www.drewry.co.uk/logistics-executive-briefing-article-browser",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:port-lb": {
+      "url": "https://polb.com/port-info/news-and-press/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "critical"
+    },
+    "discovery:port-baltimore": {
+      "url": "https://mpa.maryland.gov/Pages/press-releases.aspx",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: Not Found",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:port-nwsa": {
+      "url": "https://www.nwseaportalliance.com/newsroom",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 9,
+      "sample": [
+        {
+          "title": "AgTC Annual Meeting Returning to Tacoma and The Northwest Seaport Alliance Gateway",
+          "link": "https://www.nwseaportalliance.com/newsroom/2027-agtc-annual-meeting-tacoma-Agriculture-Transportation-Coalition",
+          "published": ""
+        },
+        {
+          "title": "NWSA Chief Commercial and Strategy Officer recognized for leadership in trade, maritime and economic development",
+          "link": "https://www.nwseaportalliance.com/newsroom/nwsa-chief-commercial-and-strategy-officer-recognized-leadership-trade-maritime-and",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:port-miami": {
+      "url": "https://www.miamidade.gov/global/portmiami/home.page",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: Not Found",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:motive": {
+      "url": "https://gomotive.com/blog/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:tti": {
+      "url": "https://www.ttilgb.com/",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "<urlopen error [Errno -5] No address associated with hostname>",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:ssa": {
+      "url": "https://www.ssamarine.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 6,
+      "sample": [
+        {
+          "title": "Growth Through Partnership: SSA Marine’s Track Record in Cruise Terminal Operations",
+          "link": "https://www.ssamarine.com/news-articles/growth-through-partnership-ssa-marines-track-record-in-cruise-terminal-operations",
+          "published": ""
+        },
+        {
+          "title": "Building the Future of the Los Angeles Waterfront, Together with AltaSea",
+          "link": "https://www.ssamarine.com/news-articles/building-the-future-of-the-los-angeles-waterfront-together-with-altasea",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:port-houston": {
+      "url": "https://porthouston.com/news/",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: Not Found",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:freightos": {
+      "url": "https://www.freightos.com/feed/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "New tariffs could spur more frontloading – December 1, 2026 Update",
+          "link": "https://www.freightos.com/freight-resources/new-tariffs-could-spur-more-frontloading-december-1-2026-update/",
+          "published": "Tue, 01 Dec 2026 14:55:22 +0000"
+        },
+        {
+          "title": "2027 Ocean & Air Freight Forecast",
+          "link": "https://www.freightos.com/freight-resources/2027-ocean-air-freight-forecast/",
+          "published": "Tue, 01 Dec 2026 13:28:15 +0000"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:its-terminal": {
+      "url": "https://www.itslb.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 2,
+      "sample": [
+        {
+          "title": "Empty Receiving Updates",
+          "link": "https://www.itslb.com/empty-receiving-updates",
+          "published": ""
+        },
+        {
+          "title": "VIEW THE REPORT - CLICK HERE",
+          "link": "https://www.itslb.com/itslb/empty-receiving-updates",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:sea-intelligence": {
+      "url": "https://www.sea-intelligence.com/press-room",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 100,
+      "sample": [
+        {
+          "title": "Q3 Carrier Financials: Rate Driven Earnings",
+          "link": "https://www.sea-intelligence.com/press-room/426-q3-carrier-financials-rate-driven-earnings",
+          "published": "2026-12-01T13:53:51+00:00"
+        },
+        {
+          "title": "Global Schedule Reliability Drops -3.7 PP M/M in October 2026",
+          "link": "https://www.sea-intelligence.com/press-room/425-global-schedule-reliability-drops-3-7-pp-m-m-in-october-2026",
+          "published": "2026-11-27T10:24:00+00:00"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:apm": {
+      "url": "https://www.apmterminals.com/en/news",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: Not Found",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:ports-america": {
+      "url": "https://www.portsamerica.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 4,
+      "sample": [
+        {
+          "title": "Ports America Appoints Craig Mygatt as Next Chief Executive Officer",
+          "link": "https://www.portsamerica.com/who-we-are/news/ports-america-appoints-craig-mygatt-as-next-chief-executive-officer",
+          "published": "November 20, 2026"
+        },
+        {
+          "title": "Trailer Bridge, Ports America Announce 10-Year Partnership to Enhance Operations and Customer Experience",
+          "link": "https://www.portsamerica.com/who-we-are/news/trailer-bridge-ports-america-announce-10-year-partnership",
+          "published": "August 31, 2026"
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:yusen": {
+      "url": "https://www.yti.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 3,
+      "sample": [
+        {
+          "title": "VTB Closure Details",
+          "link": "https://yti.com/vincent-thomas-bridge-update",
+          "published": ""
+        },
+        {
+          "title": "YTI Safety Training User Manual",
+          "link": "https://yti.com/wp-content/uploads/2024/08/LMS_Manual_v1.6.pdf",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:iata": {
+      "url": "https://www.iata.org/en/pressroom/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 23,
+      "sample": [
+        {
+          "title": "Air Passenger Demand Falls 0.3% in October",
+          "link": "https://www.iata.org/en/pressroom/2026-releases/11-30-air-passenger-falls-october",
+          "published": ""
+        },
+        {
+          "title": "Air Cargo Demand Up 4.6% in October",
+          "link": "https://www.iata.org/en/pressroom/2026-releases/11-30-air-cargo-demand-up-in-october",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:fenix": {
+      "url": "https://fenixmarineservices.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:trapac": {
+      "url": "https://www.trapac.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Transition to PayCargo for Terminal Fees & Port Demurrage Payments",
+          "link": "https://www.trapac.com/news/transition-to-paycargo-for-terminal-fees-port-demurrage-payments",
+          "published": ""
+        },
+        {
+          "title": "New Oakland Liebherr Cranes",
+          "link": "https://www.trapac.com/news/new-oakland-liebherr-cranes",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:port-jax": {
+      "url": "https://www.jaxport.com/news/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 20,
+      "sample": [
+        {
+          "title": "JAXPORT awarded $40 million federal grant to modernize Berth 32 at Blount Island",
+          "link": "https://www.jaxport.com/jaxport-awarded-40-million-federal-grant-to-modernize-berth-32-at-blount-island",
+          "published": ""
+        },
+        {
+          "title": "JAXPORT Board honors late chief operating officer, names new Blount Island roadway ‘James Bennett Way’",
+          "link": "https://www.jaxport.com/jaxport-board-honors-late-chief-operating-officer-names-new-blount-island-roadway-james-bennett-way",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:everport": {
+      "url": "https://www.everport-terminals.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:port-charleston": {
+      "url": "https://scspa.com/news/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 7,
+      "sample": [
+        {
+          "title": "SC Ports and maritime partners call for holiday donations for SC foster children",
+          "link": "https://scspa.com/news/sc-ports-and-maritime-partners-call-for-holiday-donations-for-sc-foster-children",
+          "published": ""
+        },
+        {
+          "title": "SC Ports CEO Address: Port team advances growth strategy",
+          "link": "https://scspa.com/news/sc-ports-ceo-address-port-team-advances-growth-strategy",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:port-savannah": {
+      "url": "https://gaports.com/news/",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: Not Found",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:dp-world": {
+      "url": "https://www.dpworld.com/news",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:cma-cgm": {
+      "url": "https://www.cma-cgm.com/news",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "HTTP Error 403: HTTP 403",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:maersk-advisories": {
+      "url": "https://www.maersk.com/news/category/advisories",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 13,
+      "sample": [
+        {
+          "title": "Switch Bill of Lading Requirements",
+          "link": "https://www.maersk.com/news/articles/2026/12/04/switch-bill-of-lading-requirements",
+          "published": ""
+        },
+        {
+          "title": "Improved Cargo Flow via Indjija and Leget inland terminals",
+          "link": "https://www.maersk.com/news/articles/2026/12/03/improved-cargo-flow-via-indjija-and-leget-inland-terminals",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:zim": {
+      "url": "https://www.zim.com/news",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 11,
+      "sample": [
+        {
+          "title": "Customer Updates",
+          "link": "https://www.zim.com/customer-updates",
+          "published": ""
+        },
+        {
+          "title": "Media Relations",
+          "link": "https://www.zim.com/news/media-relations",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:atsg": {
+      "url": "https://www.atsginc.com/news",
+      "status": "quarantined",
+      "retry": "manual",
+      "reason": "HTTP Error 404: Not Found",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:gct": {
+      "url": "https://globalterminals.com/news/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:atlas-air": {
+      "url": "https://www.atlasairworldwide.com/news/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 10,
+      "sample": [
+        {
+          "title": "Titan Aircraft Investments Completes Sale of Boeing 767-300ERF to Cargo Aircraft Management, Inc.",
+          "link": "https://www.atlasairworldwide.com/2026/05/titan-aircraft-investments-completes-sale-of-boeing-767-300erf-to-cargo-aircraft-management-inc",
+          "published": ""
+        },
+        {
+          "title": "Titan Aviation Leasing Acquires Boeing 777-300ER to Support China Airlines’ Long-Haul Growth",
+          "link": "https://www.atlasairworldwide.com/2026/01/titan-aviation-leasing-acquires-boeing-777-300er-to-support-china-airlines-long-haul-growth",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:hapag-lloyd": {
+      "url": "https://www.hapag-lloyd.com/en/services-information/news.html",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:kalitta": {
+      "url": "https://www.kalittaair.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 3,
+      "sample": [
+        {
+          "title": "Kalitta Air and Air Atlanta Icelandic leverage CHAMP's Cargospot Weight & Balance solution to streamline load planning for new Boeing 777-300ERSF freighter aircraft",
+          "link": "https://www.kalittaair.com/post/kalitta-air-and-air-atlanta-icelandic-leverage-champs-cargospot-weight-balance-solution-to-streamline-load-planning-for-new-boeing-777-300ersf-freighter-aircraft",
+          "published": ""
+        },
+        {
+          "title": "Kalitta Air examines growth, workforce needs and defense partnerships at Summit",
+          "link": "https://www.kalittaair.com/post/kalitta-air-examines-growth-workforce-needs-and-defense-partnerships-at-summit",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:msc": {
+      "url": "https://www.msc.com/en/newsroom",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:cosco": {
+      "url": "https://lines.coscoshipping.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:one": {
+      "url": "https://www.one-line.com/en/news",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 1,
+      "sample": [
+        {
+          "title": "November 04, 2026 Ocean Network Express Reports Financial Results For Q2 FY2026 Press Releases",
+          "link": "https://www.one-line.com/newsroom/financial-results-fy2026-2nd-quarter",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:yang-ming": {
+      "url": "https://www.yangming.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:cathay-cargo": {
+      "url": "https://www.cathaycargo.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 9,
+      "sample": [
+        {
+          "title": "Service Disruption on 3 Dec 2026",
+          "link": "https://www.cathaycargo.com/en-us/alert/service_disruption_031226.html",
+          "published": ""
+        },
+        {
+          "title": "From the Main Deck: peak-season capacity tightens as demand for shipment solutions rises",
+          "link": "https://www.cathaycargo.com/en-us/stories/news-analysis/from-main-deck-peak-season-capacity-tightens-as-demand-for-shipment-solutions.html",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "official:https://www.stb.gov/proceedings-actions/filings/?action=stb_hook_table_filings&current-page=1&per-page=50&sort-by=&sort-order=": {
+      "url": "https://www.stb.gov/proceedings-actions/filings/?action=stb_hook_table_filings&current-page=1&per-page=50&sort-by=&sort-order=",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 438,
+      "sample": [
+        {
+          "title": "STB FD 36873 filing 313269: 12/4/2026 FD_36873 313269 Philadelphia Belt Line Railroad Company Motion/Petition/Request UNION PACIFIC CORPORATION AND UNION PACIFIC RAILROAD COMPANY—CONTROL—NORFOLK SOUTHERN CORPORATION AND ",
+          "link": "https://dcms-external.s3.amazonaws.com/DCMS_External_PROD/1796420130383/313269.pdf",
+          "published": "12/4/2026"
+        },
+        {
+          "title": "STB FD 36873 filing 313270: 12/4/2026 FD_36873 313270 Philadelphia Belt Line Railroad Company Reply UNION PACIFIC CORPORATION AND UNION PACIFIC RAILROAD COMPANY—CONTROL—NORFOLK SOUTHERN CORPORATION AND NORFOLK SOUTHERN R",
+          "link": "https://dcms-external.s3.amazonaws.com/DCMS_External_PROD/1796420375836/313270.pdf",
+          "published": "12/4/2026"
+        }
+      ],
+      "priority": "critical"
+    },
+    "discovery:cargolux": {
+      "url": "https://www.cargolux.com/media/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:qatar-cargo": {
+      "url": "https://www.qrcargo.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:emirates-cargo": {
+      "url": "https://www.skycargo.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "No article/advisory links parsed; source is not verified operational",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:evergreen": {
+      "url": "https://www.evergreen-marine.com/",
+      "status": "quality_hold",
+      "retry": "daily",
+      "reason": "Sample is navigation or insufficient article evidence",
+      "entries": 1,
+      "sample": [
+        {
+          "title": "Notices and News",
+          "link": "https://www.evergreen-marine.com/emc/latestnews/jsp/EMC_NoticesAndNews.jsp?lang=en",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:lufthansa-cargo": {
+      "url": "https://lufthansa-cargo.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 2,
+      "sample": [
+        {
+          "title": "Guaranteed uplift for your most critical shipments",
+          "link": "https://lufthansa-cargo.com/notification-overview",
+          "published": ""
+        },
+        {
+          "title": "Transport stories",
+          "link": "https://www.lufthansa-cargo.com/en/ci/transport-stories",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:korean-air-cargo": {
+      "url": "https://cargo.koreanair.com/",
+      "status": "candidate_pass",
+      "retry": "normal",
+      "reason": null,
+      "entries": 4,
+      "sample": [
+        {
+          "title": "[Notice] Revision of FSC Scheme due to Middle East conflict",
+          "link": "https://cargo.koreanair.com/en/cargo-news/notice-revision-fsc-scheme-due-middle-east-conflict",
+          "published": ""
+        },
+        {
+          "title": "Increase in Dry Ice Refill Charges for ICN Transshipment Cargo",
+          "link": "https://cargo.koreanair.com/en/cargo-news/increase-dry-ice-refill-charges-icn-transshipment-cargo",
+          "published": ""
+        }
+      ],
+      "priority": "normal"
+    },
+    "discovery:transport-canada": {
+      "url": "https://www.canada.ca/en/transport-canada/news.html",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "The read operation timed out",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    },
+    "discovery:hmm": {
+      "url": "https://www.hmm21.com/",
+      "status": "quarantined",
+      "retry": "daily",
+      "reason": "The read operation timed out",
+      "entries": 0,
+      "sample": [],
+      "priority": "normal"
+    }
+  }
+}
