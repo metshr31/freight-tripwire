@@ -5605,6 +5605,76 @@
       "verification_entry_count": 7,
       "verification_sample_title": "U.S. Modifies Section 338 Tariffs on Canadian Products Effective October 30, 2026",
       "runtime_error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "canadian-national-newsroom-v2",
+      "company": "Canadian National",
+      "url": "https://www.cn.ca/en/newsroom/news",
+      "kind": "html",
+      "role": "news",
+      "enabled": true,
+      "aliases": [
+        "Canadian National"
+      ],
+      "track_updates": false,
+      "allow_headline_links": true,
+      "require_freight_context": false,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "country": "CA",
+      "modes": [
+        "rail",
+        "intermodal"
+      ]
+    },
+    {
+      "id": "csx-investor-news-v2",
+      "company": "CSX",
+      "url": "https://investors.csx.com/news-and-events/news/",
+      "kind": "html",
+      "role": "news",
+      "enabled": true,
+      "aliases": [
+        "CSX"
+      ],
+      "track_updates": false,
+      "allow_headline_links": true,
+      "require_freight_context": false,
+      "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "id": "nolan-parent-news",
+      "company": "Nolan Transportation",
+      "url": "https://www.gobeon.com/news/category/news/",
+      "kind": "html",
+      "role": "news",
+      "enabled": true,
+      "aliases": [
+        "Nolan Transportation"
+      ],
+      "track_updates": false,
+      "allow_headline_links": true,
+      "require_freight_context": true,
+      "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "id": "manitoulin-group-news",
+      "company": "Manitoulin",
+      "url": "https://manitoulingroup.com/category/news/",
+      "kind": "html",
+      "role": "news",
+      "enabled": true,
+      "aliases": [
+        "Manitoulin"
+      ],
+      "track_updates": false,
+      "allow_headline_links": true,
+      "require_freight_context": false,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "country": "CA",
+      "modes": [
+        "truckload",
+        "LTL"
+      ]
     }
   ],
   "coverage": [
@@ -5636,7 +5706,8 @@
         "csx-01c0a656",
         "csx-beee7146",
         "csx-3964eb71",
-        "csx-2b244dcc"
+        "csx-2b244dcc",
+        "csx-investor-news-v2"
       ],
       "status": "direct_sources_verified",
       "note": "",
@@ -5675,7 +5746,8 @@
       "company": "Canadian National",
       "source_ids": [
         "canadian-national-6a37d191",
-        "canadian-national-689a453f"
+        "canadian-national-689a453f",
+        "canadian-national-newsroom-v2"
       ],
       "status": "direct_sources_verified",
       "note": "",
@@ -6247,7 +6319,8 @@
       "source_ids": [
         "manitoulin-01d65954",
         "manitoulin-1b9c564b",
-        "manitoulin-homepage"
+        "manitoulin-homepage",
+        "manitoulin-group-news"
       ],
       "status": "direct_sources_verified",
       "note": "",
@@ -6823,7 +6896,8 @@
       "company": "Nolan Transportation",
       "source_ids": [
         "nolan-transportation-f18e2566",
-        "nolan-transportation-999f2552"
+        "nolan-transportation-999f2552",
+        "nolan-parent-news"
       ],
       "status": "direct_sources_verified",
       "note": "",
