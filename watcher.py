@@ -26,6 +26,7 @@ from primary import html_items as primary_html_items, decorate as decorate_prima
 from freshness import verdict as freshness_verdict, timestamp as publication_timestamp, resolve as resolve_publication_time
 
 import quarantine
+import port_operations
 
 BASE = Path(__file__).resolve().parent
 STATE_FILE = BASE / "seen_items.json"
@@ -702,7 +703,9 @@ def run(cfg, dry_run=False):
                                 "operational_entities": sorted(b["operational"]),
                                 "entities_without_working_reader": sorted(b["registered"] - b["operational"])}
                          for mode, b in modes.items()} for country, modes in regional.items()}
+    port_health = port_operations.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("port_operations_enabled", False) else {}
     health_doc = {"last_run_utc": now(), "regional_coverage": regional,
+                  "port_operations": port_health,
                   "freshness_holds": freshness_holds, "max_alert_age_minutes": max_age, "successful_sources": source_count,
                   "source_count": len(active_sources), "queued_alerts": sum(r.get("status") == "pending" for r in seen.values()),
                   "notification_batches_sent": delivered, "source_errors": len(errors), "sources": active_sources,
