@@ -19,7 +19,8 @@
     "https://www.ttnews.com/rss.xml",
     "https://www.reddit.com/r/FreightBrokers/new/.rss",
     "https://www.reddit.com/r/railroading/new/.rss",
-    "https://www.reddit.com/r/logistics/new/.rss"
+    "https://www.reddit.com/r/logistics/new/.rss",
+    "https://www.federalreserve.gov/feeds/press_all.xml"
   ],
   "priority_keywords": [
     "WARN Act",
@@ -71,7 +72,20 @@
     "port fermé",
     "suspension des opérations",
     "interruption de service",
-    "faillite"
+    "faillite",
+    "notice of dispute",
+    "conciliation",
+    "strike vote",
+    "72-hour notice",
+    "lockout",
+    "collective agreement",
+    "ingate",
+    "empty suspension",
+    "gate curfew",
+    "gate cutoff",
+    "ramp dwell",
+    "chassis shortage",
+    "chassis"
   ],
   "material_event_keywords": [
     "launches",
@@ -241,7 +255,15 @@
     "reporte",
     "comunicado",
     "avis de révision tarifaire",
-    "nouveau quai"
+    "nouveau quai",
+    "NMFC",
+    "freight classification",
+    "accessorial",
+    "minimum charge",
+    "fuel surcharge",
+    "Beige Book",
+    "on-highway diesel",
+    "retail diesel"
   ],
   "exclude_terms": [
     "freightwaves",
@@ -495,7 +517,10 @@
     "Canadian Trucking Alliance",
     "Ferrosur",
     "TRAXION",
-    "GMXT"
+    "GMXT",
+    "TCRC",
+    "Teamsters Canada Rail Conference",
+    "CN"
   ],
   "freight_context_keywords": [
     "truck",
@@ -576,7 +601,8 @@
     "Spot Inc",
     "Prime Inc",
     "Mode Global",
-    "Watco"
+    "Watco",
+    "CN"
   ],
   "html_feeds": [
     "https://www.businesswire.com/newsroom/industry/transport"
@@ -1917,6 +1943,32 @@
       "url": "https://www.skycargo.com/",
       "kind": "html",
       "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_runtime"
+    },
+    {
+      "id": "dcli",
+      "company": "DCLI",
+      "url": "https://dcli.com/resource-listing/",
+      "kind": "html",
+      "role": "service",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_runtime"
+    },
+    {
+      "id": "trac-intermodal",
+      "company": "TRAC Intermodal",
+      "url": "https://www.tracintermodal.com/blog/corporate-news",
+      "kind": "html",
+      "role": "service",
       "discovery_category": "official",
       "enabled": true,
       "allow_headline_links": true,

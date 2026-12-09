@@ -439,7 +439,11 @@ def label_item(item, config):
             return ("TIP", company.group(0), "UNVERIFIED community report")
         return None
     if is_sec:
-        return ("P2", company.group(0), "SEC filing — review contents") if company else None
+        if company:
+            return ("P2", company.group(0), "SEC filing — review contents")
+        if re.search(r"\b(?:distribution center|plant closure|facility closure|WARN Act|warehouse|fulfillment center)\b", searchable, re.I) and SHIPPER_MODE_RE.search(searchable):
+            return ("P2", "SEC Shipper 8-K", "SEC filing — shipper freight impact")
+        return None
     if company and urgent:
         return ("P1", company.group(0), "Source document — verify")
     if company and event:
@@ -449,6 +453,11 @@ def label_item(item, config):
     if is_reg and (urgent or event or REGULATORY_EVENT_RE.search(searchable)):
         level = "P1" if (urgent or HIGH_IMPACT_RULE_RE.search(searchable)) else "P2"
         return (level, "Federal Register", "PRIMARY SOURCE — Federal Register")
+    src_lower = item.get("source", "").lower()
+    if "federalreserve.gov" in src_lower and re.search(r"\b(?:Beige Book|Industrial Production|G\.17|manufacturing|freight|transportation)\b", searchable, re.I):
+        return ("P2", "Federal Reserve", "PRIMARY SOURCE — Federal Reserve")
+    if "eia.gov" in src_lower and re.search(r"\b(?:diesel|on-highway|distillate|freight|trucking)\b", searchable, re.I):
+        return ("P2", "EIA Fuel", "PRIMARY SOURCE — U.S. EIA")
     return None
 
 
@@ -582,6 +591,46 @@ def deliver_record(record):
     log_delivery(entry, label)
     record["status"] = "sent"
     record["entry"] = None
+
+
+
+AAR_METRIC_PAGES = [
+    ("CSX", "https://investors.csx.com/metrics/default.aspx", r"Historical_Data_Week_[^\s<>\"']+\.xlsx"),
+    ("CN", "https://www.cn.ca/en/investors/key-weekly-metrics/", r"perf_measures_en\.xlsx[^\s<>\"']*"),
+    ("CPKC", "https://investor.cpkcr.com/key-metrics/default.aspx?section=Weekly", r"CPKC-Weekly-Operating-Metrics-[^\s<>\"']+\.xlsx"),
+]
+
+
+def check_aar_releases(state, dry_run=False):
+    seen_aar = state.setdefault("aar_releases", {})
+    results = {}
+    for carrier, page_url, pattern in AAR_METRIC_PAGES:
+        try:
+            html = fetch(page_url, timeout=15, attempts=1)
+            m = re.search(pattern, html, re.I)
+            if not m:
+                results[carrier] = "no_match"
+                continue
+            xlsx_url = urllib.parse.urljoin(page_url, m.group(0))
+            if seen_aar.get(carrier) == xlsx_url:
+                results[carrier] = "unchanged"
+                continue
+            # First run seeds silently; subsequent changes push a DATA alert
+            if carrier in seen_aar and not dry_run:
+                entry = {
+                    "title": f"AAR Weekly Rail Metrics updated: {carrier}",
+                    "link": xlsx_url,
+                    "source": page_url,
+                    "published": now(),
+                    "summary": f"{carrier} posted a new weekly AAR operating metrics workbook: {xlsx_url}",
+                }
+                publish(f"DATA | {carrier} AAR Metrics", entry["summary"], xlsx_url, priority=3)
+                log_delivery(entry, ("DATA", carrier, "PRIMARY SOURCE — AAR Weekly Metrics"))
+            seen_aar[carrier] = xlsx_url
+            results[carrier] = "updated" if carrier in seen_aar else "seeded"
+        except Exception as exc:
+            results[carrier] = f"error:{str(exc)[:80]}"
+    return results
 
 
 def run(cfg, dry_run=False):
@@ -785,10 +834,12 @@ def run(cfg, dry_run=False):
                                 "operational_entities": sorted(b["operational"]),
                                 "entities_without_working_reader": sorted(b["registered"] - b["operational"])}
                          for mode, b in modes.items()} for country, modes in regional.items()}
+    aar_health = check_aar_releases(state, dry_run=dry_run) if cfg.get('aar_release_alerts_enabled', True) else {}
     port_health = port_operations.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("port_operations_enabled", False) else {}
     ep724_health = ep724_monitor.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("ep724_enabled", False) else {}
     health_doc = {"last_run_utc": now(), "regional_coverage": regional,
                   "ep724": ep724_health,
+                  "aar_releases": aar_health,
                   "port_operations": port_health,
                   "freshness_holds": freshness_holds, "max_alert_age_minutes": max_age, "successful_sources": source_count,
                   "source_count": len(active_sources), "queued_alerts": sum(r.get("status") == "pending" for r in seen.values()),
