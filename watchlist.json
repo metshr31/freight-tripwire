@@ -585,19 +585,6 @@
   "max_alert_age_minutes": 120,
   "discovery_sources": [
     {
-      "id": "freightwaves",
-      "company": "FreightWaves",
-      "url": "https://www.freightwaves.com/feed",
-      "kind": "rss",
-      "role": "news",
-      "discovery_category": "reported",
-      "enabled": true,
-      "allow_headline_links": true,
-      "timeout": 12,
-      "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
-    },
-    {
       "id": "joc",
       "company": "Journal of Commerce",
       "url": "https://www.joc.com/",
