@@ -1,6 +1,6 @@
 {
   "ep724": {
-    "checked_day": "2026-12-08",
+    "checked_day": "2026-12-09",
     "delivered": {},
     "error": "",
     "history": {
@@ -1539,7 +1539,7 @@
     "retry_after": 0
   },
   "last_health_alert_epoch": 1796419650.033864,
-  "last_run_utc": "2026-12-09T00:01:10+00:00",
+  "last_run_utc": "2026-12-09T13:01:24+00:00",
   "port_operations": {
     "imports": {
       "alerted": {
@@ -1633,11 +1633,6 @@
       "data_through": "2026-12-04",
       "error": "",
       "history": {
-        "2026-08-10": {
-          "Los Angeles / all imports": {
-            "share": 13.887763
-          }
-        },
         "2026-08-11": {
           "Los Angeles / all imports": {
             "share": 14.29792
@@ -2017,8 +2012,8 @@
           }
         }
       },
-      "last_attempt_day": "2026-12-08",
-      "last_success": "2026-12-08T05:00:51.221227-08:00",
+      "last_attempt_day": "2026-12-09",
+      "last_success": "2026-12-09T05:01:24.357588-08:00",
       "retry_after": 0
     },
     "rail": {
@@ -2028,11 +2023,13 @@
         "Long Beach / BNSF|2026-11-25": "2026-12-06",
         "Long Beach / BNSF|2026-12-04": "2026-12-06",
         "Long Beach / BNSF|2026-12-07": "2026-12-08",
+        "Long Beach / BNSF|2026-12-08": "2026-12-09",
         "Long Beach / Union Pacific|2026-11-13": "2026-12-06",
         "Long Beach / Union Pacific|2026-11-20": "2026-12-06",
         "Long Beach / Union Pacific|2026-11-25": "2026-12-06",
         "Long Beach / Union Pacific|2026-12-04": "2026-12-06",
         "Long Beach / Union Pacific|2026-12-07": "2026-12-08",
+        "Long Beach / Union Pacific|2026-12-08": "2026-12-09",
         "Long Beach / terminal ITS|2026-12-04": "2026-12-06",
         "Long Beach / terminal LBCT|2026-12-04": "2026-12-06",
         "Long Beach / terminal PCT|2026-12-04": "2026-12-06",
@@ -2152,7 +2149,7 @@
         "Los Angeles|2026-12-03": "2026-12-06",
         "Los Angeles|2026-12-04": "2026-12-06"
       },
-      "data_through": "2026-12-07",
+      "data_through": "2026-12-08",
       "error": "",
       "history": {
         "2026-08-17": {
@@ -2471,7 +2468,7 @@
         "2026-11-16": {
           "Long Beach": {
             "aged": 3669,
-            "share": 17.046880081772986,
+            "share": 17.04688,
             "waiting": 21523
           },
           "Long Beach / BNSF": {
@@ -2488,7 +2485,17 @@
         },
         "2026-11-17": {
           "Long Beach": {
-            "share": 19.200888
+            "aged": 3979,
+            "share": 19.200887902330745,
+            "waiting": 20723
+          },
+          "Long Beach / BNSF": {
+            "aged": 3241,
+            "share": 18.5
+          },
+          "Long Beach / Union Pacific": {
+            "aged": 738,
+            "share": 23.3
           },
           "Los Angeles": {
             "share": 45.267785
@@ -2538,7 +2545,7 @@
         "2026-11-23": {
           "Long Beach": {
             "aged": 6545,
-            "share": 26.6837899543379,
+            "share": 26.68379,
             "waiting": 24528
           },
           "Long Beach / BNSF": {
@@ -2555,7 +2562,17 @@
         },
         "2026-11-24": {
           "Long Beach": {
-            "share": 30.613412
+            "aged": 7496,
+            "share": 30.613411745487216,
+            "waiting": 24486
+          },
+          "Long Beach / BNSF": {
+            "aged": 6240,
+            "share": 31.6
+          },
+          "Long Beach / Union Pacific": {
+            "aged": 1256,
+            "share": 26.6
           },
           "Los Angeles": {
             "share": 42.671365
@@ -2592,7 +2609,7 @@
         "2026-11-30": {
           "Long Beach": {
             "aged": 8378,
-            "share": 33.68852788612329,
+            "share": 33.688528,
             "waiting": 24869
           },
           "Long Beach / BNSF": {
@@ -2609,7 +2626,17 @@
         },
         "2026-12-01": {
           "Long Beach": {
-            "share": 35.915606
+            "aged": 8971,
+            "share": 35.915605733045076,
+            "waiting": 24978
+          },
+          "Long Beach / BNSF": {
+            "aged": 7120,
+            "share": 35.4
+          },
+          "Long Beach / Union Pacific": {
+            "aged": 1851,
+            "share": 38.2
           },
           "Los Angeles": {
             "share": 40.266778
@@ -2717,7 +2744,7 @@
         "2026-12-07": {
           "Long Beach": {
             "aged": 9138,
-            "share": 33.64135036630711,
+            "share": 33.64135,
             "waiting": 27163
           },
           "Long Beach / BNSF": {
@@ -2753,10 +2780,50 @@
             "share": 29.631164525486945,
             "waiting": 12065
           }
+        },
+        "2026-12-08": {
+          "Long Beach": {
+            "aged": 8581,
+            "share": 31.452972655963638,
+            "waiting": 27282
+          },
+          "Long Beach / BNSF": {
+            "aged": 6044,
+            "share": 27.6
+          },
+          "Long Beach / Union Pacific": {
+            "aged": 2537,
+            "share": 47.0
+          },
+          "Long Beach / terminal ITS": {
+            "aged": 3303,
+            "share": 55.428763215304585,
+            "waiting": 5959
+          },
+          "Long Beach / terminal LBCT": {
+            "aged": 638,
+            "share": 12.50735149970594,
+            "waiting": 5101
+          },
+          "Long Beach / terminal PCT": {
+            "aged": 1199,
+            "share": 34.986868981616574,
+            "waiting": 3427
+          },
+          "Long Beach / terminal Pier A": {
+            "aged": 223,
+            "share": 25.226244343891402,
+            "waiting": 884
+          },
+          "Long Beach / terminal TTI": {
+            "aged": 3218,
+            "share": 27.01704306943162,
+            "waiting": 11911
+          }
         }
       },
-      "last_attempt_day": "2026-12-08",
-      "last_success": "2026-12-08T05:00:51.221227-08:00",
+      "last_attempt_day": "2026-12-09",
+      "last_success": "2026-12-09T05:01:24.357588-08:00",
       "retry_after": 0
     }
   },
@@ -3875,6 +3942,13 @@
       "status": "ignored",
       "title": "Realta Named Start Up of the Year at 2026 US FinTech Awards"
     },
+    "05ac719c719b7b5a2f9a6754": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Thermo King Tripac Evo question: Current Charge"
+    },
     "05acf25e811209fcb5e8ddc7": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:00+00:00",
@@ -4168,6 +4242,13 @@
       "label": null,
       "status": "baseline",
       "title": "Food Chain Digest Named Penske Logistics a 2024 Top Food Chain Provider"
+    },
+    "070808746277dc4dcafebcb2": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:53+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "From Hanoi’s coffee streets to Hong Kong’s runways: Hacis opens a new trade corridor"
     },
     "070b915fbfb5bba383fb3989": {
       "entry": null,
@@ -5527,6 +5608,13 @@
       "status": "baseline",
       "title": "CJ Logistics America CIO Sean Moore to discuss cybersecurity at Northwestern University this week"
     },
+    "0d9e47f8158ba4908e9e3f5e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Yamal LNG Delivers 200th Cargo to EU as Import Ban Approaches"
+    },
     "0d9eca5c81d438c6d12749a0": {
       "entry": null,
       "first_seen": "2026-12-07T23:00:38+00:00",
@@ -6354,6 +6442,17 @@
       "status": "baseline",
       "title": "Watch the teaser trailer for ‘Beast Games’ Season 3, coming to Prime Video December 16"
     },
+    "119d80115f1dc5d243e7e7f0": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:44+00:00",
+      "label": [
+        "P2",
+        "Trinity Logistics",
+        "Official company source"
+      ],
+      "status": "sent",
+      "title": "Trinity Logistics Launches New Auto Transport Service"
+    },
     "11a0f6e1828635b0face4a01": {
       "entry": null,
       "first_seen": "2026-12-08T18:20:42+00:00",
@@ -6480,6 +6579,13 @@
       "label": null,
       "status": "baseline",
       "title": "MegaCorp Logistics Named As A Top Freight Brokerage Com"
+    },
+    "1220734e6bd2e1b89cd82293": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "SSA Marine MIT Reaches 3 Million TEU Milestone in 2026"
     },
     "122244ef5e8e1b0eab7017ca": {
       "entry": null,
@@ -7090,6 +7196,13 @@
       "status": "ignored",
       "title": "How Amazon cools data centers without water 90% of the year"
     },
+    "14cc00a8939697295a8d710d": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "2004 Kenworth T800 – 565HP Cat C15 ACERT (9,064 ECM Hrs) Odometer reads about 135000miles, 14k Front"
+    },
     "14ce05017ebf69fb4099a34e": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:32+00:00",
@@ -7594,6 +7707,13 @@
       "status": "baseline",
       "title": "C.H. Robinson Debuts Lean AI for Ocean Shipping, Air Freight and Customs"
     },
+    "171c7cdd84bf7e7fafb6ad9f": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Miter Launches Miter Intelligence, AI That Does Real Work for Construction Back Offices"
+    },
     "171fd4455b780a251003617a": {
       "entry": null,
       "first_seen": "2026-12-07T16:20:42+00:00",
@@ -7981,6 +8101,13 @@
       "label": null,
       "status": "ignored",
       "title": "Ocean Infinity Resumes Search for Missing Malaysia Airlines Flight MH370"
+    },
+    "1920835a8d978b69ee2ddec3": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "HAFNIA LIMITED: Information Statement Relating to Dividend for the Third and Fourth Quarter 2026"
     },
     "192515ec2748e69aa94079a3": {
       "entry": null,
@@ -8853,6 +8980,17 @@
       "label": null,
       "status": "baseline",
       "title": "Seaspan Shipyards Acquires Ontario Shipyards to Expand in Great Lakes"
+    },
+    "1e2cc0053403d58d1fdddaac": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:53+00:00",
+      "label": [
+        "P2",
+        "STAT Trade Times",
+        "REPORTED NEWS — STAT Trade Times"
+      ],
+      "status": "sent",
+      "title": "ClearJet names Jan Krems to Board"
     },
     "1e401a9e5cb4fc06a2f818c6": {
       "entry": null,
@@ -10903,6 +11041,13 @@
       "status": "baseline",
       "title": "TFI International Declares Quarterly Dividend"
     },
+    "2955e795c7b6c707c3efee81": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:44+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Case Building two air bridges to Station Nord in the High Arctic 1700 km north of the Arctic Circle lies Station Nord – the Danish Defence’s northernmost duty station. When Joint M"
+    },
     "295d71bafe2f16ba88fcbc24": {
       "entry": null,
       "first_seen": "2026-12-07T13:00:45+00:00",
@@ -11208,6 +11353,13 @@
       "status": "ignored",
       "title": "Commercial Driver's License Standards: Application for Renewal of Exemption; National School Transportation Association"
     },
+    "2ac97a60bfa747f39168d507": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "El Museo de Historia Natural de Abu Dabi anuncia su nueva exposición"
+    },
     "2ad867d3ac6840a6311e021f": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:00+00:00",
@@ -11403,6 +11555,13 @@
       "label": null,
       "status": "baseline",
       "title": "News and Insights"
+    },
+    "2c385438c6260764bb2958e8": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Container Shipping Windfall Year Set to Give Way to Vessel Glut"
     },
     "2c3f3d3db8d5d3357c33cf02": {
       "entry": null,
@@ -12221,6 +12380,13 @@
       "status": "baseline",
       "title": "MegaCorp Logistics Named An Armstrong & Associates"
     },
+    "302ec628e561eb46306632dc": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Ransomware Attacks on Ships Soar as Cyber Threat Goes from IT to Ops"
+    },
     "303134f1f43fef738f6a66da": {
       "entry": null,
       "first_seen": "2026-11-25T13:22:37+00:00",
@@ -12508,6 +12674,13 @@
       "label": null,
       "status": "ignored",
       "title": "GUGGENHEIM BROTHERS MEDIA ÉTABLIT SON SIÈGE SOCIAL MONDIAL À L'ADGM AVEC LE SOUTIEN DE LA GUGGENHEIM FAMILY, D'EIH et de YAS HOLDING"
+    },
+    "316b0046a39d32e82030b7b1": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "FRC Highlights AtScale's Industry-Leading AI Accuracy Results and Introduction of AtScale Canary"
     },
     "316e4f179b85864212cb7f77": {
       "entry": null,
@@ -14252,6 +14425,13 @@
       "status": "baseline",
       "title": "Shipping an RV to or From Canada: Title, Customs, and Cross-Border Timing"
     },
+    "39b6d841353110d19201a70d": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "HAFNIA LIMITED: Updated Key Information Relating to Dividend for the Third Quarter 2026"
+    },
     "39bcb406d9bdc8274bbd5cdd": {
       "entry": null,
       "first_seen": "2026-11-22T21:26:23+00:00",
@@ -14398,6 +14578,13 @@
       "label": null,
       "status": "baseline",
       "title": "United States Seeks Mexico’s Review of Alleged Denial of Workers’ Rights at Polygroup Industrias México"
+    },
+    "3a7745daf6466dd4bfaa5975": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Artprice by Artmarket.com launches Artprice Visual Search: the proprietary AI freeing collectors from the keyword barrier across 24 centuries of art history"
     },
     "3a77fb4db168c5c799d4a106": {
       "entry": null,
@@ -14795,6 +14982,13 @@
       "label": null,
       "status": "baseline",
       "title": "CDL arrests top 5,100 as feds ramp up trucking enforcement"
+    },
+    "3c3c4fa4b10160beb0db894a": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Ken Freirich and His Music Group Random Acts of Kindness Release \"I Wish,\" Featuring the Children of Ukraine"
     },
     "3c43717b1f5fe263e5495546": {
       "entry": null,
@@ -15525,6 +15719,13 @@
       "status": "baseline",
       "title": "Uber Freight takes innovative approach to drop and hook with Powerloop"
     },
+    "3f994a521323b94f34b7a26a": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Artprice by Artmarket.com launches Artprice Visual Search: the proprietary AI freeing collectors from the keyword barrier across 24 centuries of art history"
+    },
     "3fa29519def7fcd6bb91881f": {
       "entry": null,
       "first_seen": "2026-12-02T20:43:53+00:00",
@@ -15650,6 +15851,13 @@
       "label": null,
       "status": "baseline",
       "title": "Estes Opens New Honolulu Terminal The new 29-door facility is the largest of its kind in Hawaii."
+    },
+    "405b1d6b755621bf301a525d": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Bison Digitizes Container Data With New Bison Link App and Web Portal"
     },
     "405cb43fdcedaf79c2a9eb3a": {
       "entry": null,
@@ -15981,6 +16189,13 @@
       "status": "baseline",
       "title": "ArcBest Announces Third Quarter 2026 Earnings Conference Call"
     },
+    "42426a8e52e785e6e3e7e8e6": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Until the wheels come off: record fleet size prioritises capital allocation"
+    },
     "42483fca03ea9133f7b1b819": {
       "entry": null,
       "first_seen": "2026-11-22T21:26:21+00:00",
@@ -16281,6 +16496,13 @@
       "label": null,
       "status": "baseline",
       "title": "A record year at the Grand Quay"
+    },
+    "43c230f6e96815bb5ef7dd87": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Apica Joins Check Point Technology Alliance Program to Unify Security and Observability Telemetry"
     },
     "43c345316a7a0e59fe4c2dc0": {
       "entry": null,
@@ -16709,6 +16931,13 @@
       "status": "baseline",
       "title": "Scotlynn Supports Lifesaving Mission with Lee Health Blood Center"
     },
+    "45dc3df08066e8b4dc7c9c4b": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "TuHURA Biosciences Initiates its Phase 1b Trial of TBS-2025, its VISTA- Inhibiting Antibody, for the Treatment of mutNPM1 relapsed/refractory (r/r) Acute Myeloid Leukemia (AML)"
+    },
     "45dcd77dbffdfc48fc6c0f40": {
       "entry": null,
       "first_seen": "2026-12-02T20:43:53+00:00",
@@ -17136,6 +17365,13 @@
       "status": "ignored",
       "title": "Return of ocean carriers to Suez routing enters final stretch Greg Knowler, Senior Editor Europe | By the end of December, some 80% of Asia-North Europe services and 90% of Asia-Me"
     },
+    "4876f9a2b3a3e61549ac2cd8": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Kaskela Law Reports Surgery Partners (SGRY) Shareholder Investigation: Is the $25.00 Per Share Buyout Price Fair?"
+    },
     "4876fd86841a61bc6cb3f630": {
       "entry": null,
       "first_seen": "2026-12-08T14:40:41+00:00",
@@ -17523,6 +17759,14 @@
       "label": null,
       "status": "baseline",
       "title": "Customs Brokerage News Letter"
+    },
+    "49cbb2f4a1554974055bfb00": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:57+00:00",
+      "freshness_hold": "unverified_publication_time",
+      "label": null,
+      "status": "ignored",
+      "title": "From the Main Deck: peak-season capacity tightens as demand for shipment solutions rises"
     },
     "49cf98cbf849c424a0851b42": {
       "entry": null,
@@ -18113,6 +18357,13 @@
       "status": "ignored",
       "title": "linears in modern trucks?"
     },
+    "4cebe283897c0c7854ab0333": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Transgender pool player ban upheld in landmark High Court ruling"
+    },
     "4cf17afac4df562e460c1ad7": {
       "entry": null,
       "first_seen": "2026-12-07T20:40:46+00:00",
@@ -18365,6 +18616,13 @@
       "status": "baseline",
       "title": "CPKC to report third-quarter 2026 earnings results on October 28"
     },
+    "4de6251f939f924a476ff00a": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "GHK Capital-Backed Horizon Group Appoints Joshua Bowen as CEO"
+    },
     "4ded0f11fb46c0dd728cacb6": {
       "entry": null,
       "first_seen": "2026-11-22T19:48:59+00:00",
@@ -18602,6 +18860,13 @@
       "label": null,
       "status": "baseline",
       "title": "ATA warns PRO Act threatens trucking’s independent contractor model"
+    },
+    "4f0c845c4c0f60168abb5d5b": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Hasenkamp Lifts the Art into Guggenheim Abu Dhabi Days Before Opening"
     },
     "4f0d6d6b348d55d4095e4635": {
       "entry": null,
@@ -18945,6 +19210,17 @@
       "label": null,
       "status": "baseline",
       "title": "1. Sustainability"
+    },
+    "50ba72f8322b43ed86ec0d81": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": [
+        "P2",
+        "STAT Trade Times",
+        "REPORTED NEWS — STAT Trade Times"
+      ],
+      "status": "sent",
+      "title": "China Eastern launches Shanghai-Dallas cargo route"
     },
     "50c7fc6b4bda33446271d234": {
       "entry": null,
@@ -19766,6 +20042,13 @@
       "status": "baseline",
       "title": "CJ Logistics America Commemorates Veterans Day and Military Family Appreciation Month"
     },
+    "55694c63f8fbbc122389e810": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Airline Blocked Funds Remain Concentrated in Africa and Middle East, with Algeria the Largest Concern"
+    },
     "5577a96fe52c96fa3c0bc5f5": {
       "entry": null,
       "first_seen": "2026-12-08T17:00:46+00:00",
@@ -20032,6 +20315,13 @@
       "label": null,
       "status": "ignored",
       "title": "BofA Awards $500,000 Grant to Agricultural Institute of Marin to Support Small, Mid-Size Agribusinesses and Create Permanent Home for Farmers and Ranchers"
+    },
+    "56b3499b3c7041c4c0a17f6e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Condor Airlines Expands Partnership with SES to Elevate and Transform In-flight Wi-Fi Experience"
     },
     "56b5c2a34e39fd5edab4b39e": {
       "entry": null,
@@ -21565,6 +21855,13 @@
       "status": "baseline",
       "title": "Intermodal Traffic Still Ticking Up"
     },
+    "5db58038a090b49ed224804a": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Second Vesta 15MW Wind Turbine Blade Breaks Causing Investor Concern"
+    },
     "5db72c54e44e3ea35d9445a2": {
       "entry": null,
       "first_seen": "2026-11-22T21:26:20+00:00",
@@ -21804,6 +22101,13 @@
       "status": "baseline",
       "title": "Meet the Team | Ilse Muñoz"
     },
+    "5ecd356fd286a41f45b23f22": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Asia – Europe ocean rates climbing, while transpac cools – December 8, 2026 Update"
+    },
     "5ece271c502d61c4c35a420d": {
       "entry": null,
       "first_seen": "2026-12-08T16:20:42+00:00",
@@ -21993,12 +22297,26 @@
       "status": "baseline",
       "title": "When should you use LTL instead of FTL?"
     },
+    "5fea0ad8ab5ef806ca6c303d": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Europe-LatAm trades remain stable, with a note of caution on costs"
+    },
     "5feefc53f61545bd984389f5": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:33+00:00",
       "label": null,
       "status": "baseline",
       "title": "TraPac Holdings, LLC Announces Appointment of Cameron Thorpe as President and CEO"
+    },
+    "5ff14c9b73279d02327d7b85": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "UGL Transport and CSEE Unite to Expand Rail Signalling Opportunities Across Asia-Pacific"
     },
     "5ff8ee1d35e1559c5fa137ba": {
       "entry": null,
@@ -22161,6 +22479,13 @@
       "label": null,
       "status": "baseline",
       "title": "How to Find the Freight Agent Jobs You Really Want"
+    },
+    "60a34f26f54e0faa6df2f1d5": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "UK AND US ACCOUNTANCY LEADERS EXPECT OWNERSHIP SHAKE-UP AS PRIVATE EQUITY CHALLENGES TRADITIONAL PARTNERSHIP MODEL"
     },
     "60a6060fa5dbd4abc3af190e": {
       "entry": null,
@@ -22498,6 +22823,20 @@
       "label": null,
       "status": "baseline",
       "title": "DACHSER and HPT acquire majority stake in JN Spedition"
+    },
+    "62bea88a9cbeffa658e69b1e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "U.S. Treasury Sanctions Russian-Led Network Linked To Iranian Oil Sales"
+    },
+    "62c0d74aaa4f97210d171d6a": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Renewal of an Approved Information Collection: Financial Responsibility for Motor Carriers of Passengers and Motor Carriers of Property"
     },
     "62ec02ae5401eafb156740a3": {
       "entry": null,
@@ -22849,6 +23188,13 @@
       "label": null,
       "status": "baseline",
       "title": "TRABAJA ASIPONA PARA EVITAR INUNDACIONES"
+    },
+    "64ba2738da104199997a77ce": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Want female teammate from Dallas, i had 11 yrs experience, making up to $3k each"
     },
     "64c51402ba07d3133ba2b072": {
       "entry": null,
@@ -23373,6 +23719,13 @@
       "status": "baseline",
       "title": "5. Electronic Logging Devices (ELD)"
     },
+    "677c074ef8a49b009be53c5e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "My 4 Month Review of Schuster"
+    },
     "677d8bb4749ed6a141017413": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:00+00:00",
@@ -23654,6 +24007,13 @@
       "status": "ignored",
       "title": "Commercial Driver's License: Nick Castello; Application for Exemption"
     },
+    "68d5ea1f4f3de2816d925ed9": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Students Who Entered in Fall 2020 Push College Completion Rates to New High"
+    },
     "68dcd2a892ff5ed2396ddab9": {
       "entry": null,
       "first_seen": "2026-11-23T15:14:39+00:00",
@@ -23765,6 +24125,13 @@
       "label": null,
       "status": "ignored",
       "title": "41 DUI Arrests By Trooper DISMISSED"
+    },
+    "695f56e0baef74d6e5090a3c": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:47+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "NMFC Changes Effective December 12, 2026"
     },
     "6960a0806bff8d413638c765": {
       "entry": null,
@@ -24239,6 +24606,13 @@
       "status": "baseline",
       "title": "Avisos a la Comunidad"
     },
+    "6ba07b7488646dc66b1f995e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Deloitte Recognises Mowilex Among Indonesia's Best Managed Companies for Fifth Straight Year"
+    },
     "6ba143a80804174556a3e636": {
       "entry": null,
       "first_seen": "2026-11-22T19:48:59+00:00",
@@ -24610,6 +24984,13 @@
       "status": "baseline",
       "title": "How nearshoring to Mexico is reshaping North American freight demand"
     },
+    "6d799d4d974d89b12cf6dd87": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:41+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "How to watch ‘Maxton Hall’ Season 3, the final chapter, streaming now on Prime Video"
+    },
     "6d79cc7b510af614259f90d5": {
       "entry": null,
       "first_seen": "2026-11-22T19:48:58+00:00",
@@ -24750,6 +25131,13 @@
       "label": null,
       "status": "ignored",
       "title": "Commercial Driver's License: Nikolai Kostarev; Application for Exemption"
+    },
+    "6e1159d332c07f7fb7b0164e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "AI takes on freight forwarding’s ‘shadow TMS’ – the inbox"
     },
     "6e2552a7e802bea751d2d57f": {
       "entry": null,
@@ -25116,6 +25504,13 @@
       "status": "ignored",
       "title": "Dec. 3, 2026 News Release KWE Named to CDP 2026 Climate Change A List for the Second Consecutive Year"
     },
+    "6f9e74184c8059bf8c5b376b": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "IATA, EASA issue holiday battery safety reminder"
+    },
     "6fa525abde0a62dace51a267": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:32+00:00",
@@ -25150,6 +25545,13 @@
       "label": null,
       "status": "baseline",
       "title": "Customer Advisory: Southern Alberta Storm Watch"
+    },
+    "6fc22125a8443988efcabf5f": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "JAMBALOO Announces 2027 Free Festival Lineup Featuring Pigeon, Man/Woman/Chainsaw, Friko, Spinderella and More"
     },
     "6fc80c3d6b388495e5977c00": {
       "entry": null,
@@ -25411,6 +25813,13 @@
       "status": "baseline",
       "title": "GLS strengthens its footprint in North America with the acquisition of AltiMax Courier"
     },
+    "70f351d475df8c7257ab4881": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "GALACTICA LOGISTICS"
+    },
     "70fff4368764a3f051345351": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:25+00:00",
@@ -25529,6 +25938,13 @@
       "label": null,
       "status": "baseline",
       "title": "TFI International Announces Renewal of Normal Course Issuer Bid"
+    },
+    "716a4a501510a7022e314fb0": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "PEAK ROCK CAPITAL AFFILIATE COMPLETES ACQUISITION OF ACTION INDUSTRIES"
     },
     "716df98d985be82a1868050f": {
       "entry": null,
@@ -26273,6 +26689,13 @@
       "status": "baseline",
       "title": "Ward Opens 3rd Service Center in North Carolina, Enhancing Full State Coverage"
     },
+    "75865865e9ba33ec71174c40": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:54+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Ralph van Eijk on airline partnerships, Asia-Europe trade and the future of cargo representation"
+    },
     "758786865cb2d11e01b29445": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:03+00:00",
@@ -26893,6 +27316,13 @@
       "label": null,
       "status": "baseline",
       "title": "ATRI Elects Ben McLean Board Chairman, Welcomes Two New Board Members"
+    },
+    "79332dfb820f585b1b3a7ebd": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Warning to importers: build exit clause into contracts as new tariffs loom"
     },
     "79336424c0353909c8fde051": {
       "entry": null,
@@ -27797,6 +28227,13 @@
       "status": "baseline",
       "title": "Ocean Freight Bid Support"
     },
+    "7d4ce3eaea25aaeea216f016": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Vector Science and Therapeutics Becomes a Founding Supporter of the DataBiologics Peptide Registry to Track Real-World Outcomes and Safety of Peptide Therapies"
+    },
     "7d561f918b9d7987fed100ba": {
       "entry": null,
       "first_seen": "2026-11-23T17:16:52+00:00",
@@ -27845,6 +28282,13 @@
       "label": null,
       "status": "baseline",
       "title": "Middle East Operational Update - Saudi Arabia Air Cargo Disruptions | October 9, 2026"
+    },
+    "7d8137e6825e2d2f56321703": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Kaskela Law Reports Penske Automotive Group (PAG) Shareholder Investigation: Is the $210.00 Per Share Buyout Price Fair?"
     },
     "7d81a2524207c488d84082d1": {
       "entry": null,
@@ -28069,6 +28513,13 @@
       "label": null,
       "status": "ignored",
       "title": "Parts and Accessories Necessary for Safe Operation; Application for an Exemption From Liberty Bulk Transport, LLC, USDOT No. 3256390"
+    },
+    "7e374b110961ad0559533993": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "The Load Is Real but the Carrier Is Not"
     },
     "7e3bb9dd9c594484d5eed776": {
       "entry": null,
@@ -28483,6 +28934,13 @@
       "label": null,
       "status": "baseline",
       "title": "What Is Freight Factoring and How Does It Help Carriers Get Paid?"
+    },
+    "8060dee0b29772fbc82570c5": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Zelensky: NATO Won't Take Action on Black Sea Shipping Attacks"
     },
     "8071f2b4f3b0c3d7ded27e9f": {
       "entry": null,
@@ -29604,6 +30062,13 @@
       "label": null,
       "status": "ignored",
       "title": "Congressman Ro Khanna in Conversation with Robert Costa at the National Press Club on Dec. 9"
+    },
+    "85c335670b5709bced33a23e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Open to the World, Close to Each Other -- Six Days in Hainan: The Human Side of Openness"
     },
     "85c6edd496ef9d57a0dfbc93": {
       "entry": null,
@@ -30740,6 +31205,13 @@
       "status": "ignored",
       "title": "Bizcap s'implante en Pologne pour accélérer son expansion européenne"
     },
+    "8b63bf3d19f2f90e925a7178": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Zafin Appoints Former IBM Global Consulting Executive Dave McCann as Chief Revenue Officer"
+    },
     "8b706906279d84dfc09a7736": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:28+00:00",
@@ -30909,6 +31381,13 @@
       "status": "baseline",
       "title": "UPS Announces Quarterly Dividend"
     },
+    "8c3bcb427c00be2ea92134f5": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Semi loses a set of duals on Ohio turnpike causing a fatality"
+    },
     "8c4383d06eeb2c5b9189c782": {
       "entry": null,
       "first_seen": "2026-11-22T19:48:58+00:00",
@@ -30929,6 +31408,13 @@
       "label": null,
       "status": "baseline",
       "title": "Deliver 2025, delivered: How people, platform and our network are moving freight forward"
+    },
+    "8c4e811bc43ac0776c9f245f": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Artprice by Artmarket.com lanza Artprice Visual Search: IA para buscar 24 siglos de arte sin palabras clave"
     },
     "8c52814b4ac7754e85819cc8": {
       "entry": null,
@@ -31652,6 +32138,13 @@
       "status": "baseline",
       "title": "2026 Rates / Zone Charts (ZIP)"
     },
+    "907a9a583f5c97f440309d79": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:57+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "DSV outlines the crucial role of Sustainable Aviation Fuel for air cargo"
+    },
     "9094ef1fe01dddbe4f4b3bb9": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:27+00:00",
@@ -32044,6 +32537,13 @@
       "label": null,
       "status": "baseline",
       "title": "Southeastern Freight Lines’ Miami Service Center Celebrates 30 Years of Service"
+    },
+    "92568422d1c63f37bcf5d363": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "From AI Innovation to Real-World Impact: Bio-IT World Conference & Expo 2027 Advances the Future of Life Sciences R&D"
     },
     "925c29c8e98e0ca99dff4604": {
       "entry": null,
@@ -32504,6 +33004,13 @@
       "status": "baseline",
       "title": "Kleinschmidt backs Tabi Connect with Series A investment, eyes 2027 rollout of quote-time capacity tool"
     },
+    "948a5b730865f804592071f6": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Country music star Jeanne Pruett died of 'complications of dementia."
+    },
     "948e1a29b880925a08712719": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:00+00:00",
@@ -32827,6 +33334,13 @@
       "label": null,
       "status": "ignored",
       "title": "Direct-Drive Rotary Stage Delivers 0.14µrad Resolution in 1\" Low Profile"
+    },
+    "9697c0638608ba5c72eebed3": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Ace Green Holdings to Participate in Water Tower Research Fireside Chat on Thursday, December 10, 2026"
     },
     "9698d4360671f3a125dc2c7d": {
       "entry": null,
@@ -33168,6 +33682,13 @@
       "label": null,
       "status": "baseline",
       "title": "News and Insights"
+    },
+    "984f3d49893e2945992cdc77": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "East-West Capacity Breaks Historical Ceilings"
     },
     "985049cb9e487bc0099752eb": {
       "entry": null,
@@ -33897,6 +34418,13 @@
       "status": "baseline",
       "title": "Southeastern Freight Lines Opens New Service Center in Bowling Green, Kentucky"
     },
+    "9be42e2be9f1f6d244634618": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "BEWARE of Tiflis Trucking."
+    },
     "9be9320c9804de0e2d92ffc3": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:04+00:00",
@@ -34143,6 +34671,14 @@
       "status": "ignored",
       "title": "CPKC honours top grain elevators for safety and efficiency"
     },
+    "9d07463c850c46adb9bba577": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:43+00:00",
+      "freshness_hold": "stale",
+      "label": null,
+      "status": "ignored",
+      "title": "GEODIS announces that it has completed the acquisition of the transport and logistics operations of Deret Group, a long-established and recognised pl..."
+    },
     "9d0794a19163c9f5089aad0b": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:30+00:00",
@@ -34227,6 +34763,13 @@
       "label": null,
       "status": "ignored",
       "title": "Story How science is helping protect Roberts Bank's marine ecosystem From scuba divers studying kelp to scientists monitoring shellfish arrow_forward"
+    },
+    "9d4dcb114f96e96c2cad0e44": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Anamana's Hit Series 'Fake Alpha on an Idol Show' Returns for Season 2 Dec. 16"
     },
     "9d5afaa02e7feb02ac7bad07": {
       "entry": null,
@@ -35996,6 +36539,13 @@
       "status": "baseline",
       "title": "Brokers Shipper Hub benefits for brokers A broker opens Truckstop first thing every morning to check loads and rates. Freight broker lead generation happens somewhere else, in a br"
     },
+    "a76f3086a0e6ef224390fe73": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Holmes Murphy's Growth Drives Expansion of Geographic Footprint to Milwaukee"
+    },
     "a780d8e4f632401d7f99880a": {
       "entry": null,
       "first_seen": "2026-12-08T21:40:38+00:00",
@@ -36353,6 +36903,13 @@
       "label": null,
       "status": "ignored",
       "title": "Florida Poly, Greater Orlando Aviation Authority partner to advance the future of aviation"
+    },
+    "a945a75c02d8b1687e25b069": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Health In Tech Streamlines Organization to Accelerate Commercial Execution and Improve Operating Leverage"
     },
     "a94aa7cbc16d0136d882ce14": {
       "entry": null,
@@ -37118,12 +37675,26 @@
       "status": "baseline",
       "title": "Southeastern Freight Lines’ Albany Service Center Celebrates 45 Years of Service"
     },
+    "acd3569c851f3928a4a3533d": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Early Lunar New Year could flatter rates just as you sign 2027 contracts"
+    },
     "ace15fd81779ffda8c1d9efe": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:05+00:00",
       "label": null,
       "status": "baseline",
       "title": "Polar Bear Trip Overview"
+    },
+    "acf03fe1014fc6182050f156": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Trigent Named a Goodfirms Leader Across AI, Software Development, IT Services and Global Capability Centers"
     },
     "acf124b40b6230030075d84f": {
       "entry": null,
@@ -37509,6 +38080,13 @@
       "label": null,
       "status": "baseline",
       "title": "TCI Transportation, a world-class freight brokerage, was selected to the editors’ list for Inbound Logistics magazine’s Green Supply Chain Partners."
+    },
+    "aebf3df36490bb888c3bb0f3": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Freight Beat Podcast"
     },
     "aec061e39b2ed8f749b479ab": {
       "entry": null,
@@ -39221,6 +39799,13 @@
       "status": "ignored",
       "title": "Lexar se convierte en socio global del FC Barcelona"
     },
+    "b73451e6245443c41144e5b8": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:43+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Australia Holiday Season – Terminal and Depot Operating Hours 2026-2027"
+    },
     "b734bb80495d2ec4f421cc9d": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:02+00:00",
@@ -39339,6 +39924,13 @@
       "label": null,
       "status": "ignored",
       "title": "Arpin International Movers Shares Key Global Mobility Insights from WERC Global 2026"
+    },
+    "b7f26220a0330214aa7f9d0a": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:44+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "European Freight Market Update Live"
     },
     "b8084091410bfbfae6bde716": {
       "entry": null,
@@ -39816,6 +40408,20 @@
       "status": "ignored",
       "title": "Landstar System Updates Fourth Quarter Buyback Progress, Announces Increases to Share Buyback Authority and Regular Dividend, Updates Capital Allocation Policy"
     },
+    "baa4ea85978fc979b69e40eb": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Zafin ernennt den ehemaligen IBM Global Consulting Executive Dave McCann zum Chief Revenue Officer"
+    },
+    "bab4072c088909947c2e5bfa": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:43+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Maersk and CIMC Wetrans open logistics Joint-Venture in Tianjin, China to facilitate more efficient and resilient supply chains"
+    },
     "bac0a4f5f568d4061f243144": {
       "entry": null,
       "first_seen": "2026-11-25T13:22:37+00:00",
@@ -40046,6 +40652,13 @@
       "label": null,
       "status": "baseline",
       "title": "Read More about Artur Express, Inc Adds Another Fully Electric Truck to The Fleet"
+    },
+    "bbd98512ac0ca96a3532a297": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:41+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "CBP Reminds Trade of Upcoming Heightened Requirements for FIORs"
     },
     "bbdfae23a5fcfa332aa44331": {
       "entry": null,
@@ -40452,6 +41065,13 @@
       "label": null,
       "status": "ignored",
       "title": "Flight Club and Go Rentals: Elevating the Journey from Air to Ground"
+    },
+    "bd72649beda879aec3e61ca5": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Moving Money at the Speed of Freight: How Embedded Finance Is Reshaping Global Logistics"
     },
     "bd9c0a93ecf5a35ca961dba0": {
       "entry": null,
@@ -41575,6 +42195,14 @@
       "status": "baseline",
       "title": "Partnership Value: Building a Stronger Freight Supply Chain Together"
     },
+    "c2dc28666f5f616d66ccb738": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:54+00:00",
+      "freshness_hold": "stale",
+      "label": null,
+      "status": "ignored",
+      "title": "Lufthansa Cargo appoints Marco Willa as Asia Pacific VP"
+    },
     "c2e9d42013cb6475728446ee": {
       "entry": null,
       "first_seen": "2026-11-22T20:55:44+00:00",
@@ -41672,6 +42300,13 @@
       "label": null,
       "status": "baseline",
       "title": "October 2026 Antidumping and Countervailing Duties Updates"
+    },
+    "c34b7f1ac14594759b022b1b": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:53+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "From Hanoi’s coffee streets to Hong Kong’s runways: Hacis opens a new trade corridor"
     },
     "c34e31d07deecc886003631a": {
       "entry": null,
@@ -42353,6 +42988,13 @@
       "status": "baseline",
       "title": "Owning the Open Road: Three Drivers’ Journeys to Truck Ownership through PGT’s Lease Purchase Program"
     },
+    "c6a192ecbcd75e4f34f443cd": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "SIXGEN Launches ORBIT to Strengthen Cyber Resilience Across Space Missions from Ground to Orbit"
+    },
     "c6b5a34283bfa2a69a38fa5f": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:01+00:00",
@@ -42678,6 +43320,13 @@
       "label": null,
       "status": "baseline",
       "title": "Detailed Transit Time Map"
+    },
+    "c814ed7bf848b3c474f055af": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Liners lose out as Indian logistics hub project goes to local group"
     },
     "c82c8b12d39cab5508dacd3a": {
       "entry": null,
@@ -43197,6 +43846,13 @@
       ],
       "status": "sent",
       "title": "Ausdal Financial Partners Appoints Kyle Schneider as New CTO"
+    },
+    "cab3832bbff75c8db9e79c6c": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Artprice by Artmarket.com startet Artprice Visual Search: Die proprietäre KI, die Sammler über 24 Jahrhunderte Kunstgeschichte hinweg von der Barriere der Suchbegriffe befreit"
     },
     "cab6d812accff9aefb35e3d9": {
       "entry": null,
@@ -43813,6 +44469,13 @@
       "label": null,
       "status": "ignored",
       "title": "Arkestro Named to the 2027 ProcureTech100 in eSourcing"
+    },
+    "cd685d75b90570d7e980ff0e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Demand AI Promotes Charlie Whife to President as Company Positions for Its Next Phase of Growth"
     },
     "cd855d442f83d1b4e9fbd65a": {
       "entry": null,
@@ -44677,6 +45340,13 @@
       "status": "baseline",
       "title": "2026/07/02 EUROPE, AFRICA, MIDDLE EAST NX Group launches “Global Charter Desk” to meet urgent transport needs"
     },
+    "d1a48d184c1a480eb58bc82b": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Zafin Appoints Former IBM Global Consulting Executive Dave McCann as Chief Revenue Officer"
+    },
     "d1a4f6a97b1453d2edd54ed4": {
       "entry": null,
       "first_seen": "2026-12-04T21:26:50+00:00",
@@ -45103,6 +45773,14 @@
       "label": null,
       "status": "baseline",
       "title": "Union Pacific Corporation Announces Second Quarter 2026 Earnings Release Date"
+    },
+    "d3799dd769b790060ca541bf": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:44+00:00",
+      "freshness_hold": "stale",
+      "label": null,
+      "status": "ignored",
+      "title": "Maersk Less-than-Container Load (LCL) Surcharge Information 2026 Peak Season Surcharge (PSS) – Indian Subcontinent to USA and Canada East Coast & Gulf"
     },
     "d37ab64ac7f07340e3bd4d97": {
       "entry": null,
@@ -45790,6 +46468,13 @@
       "label": null,
       "status": "baseline",
       "title": "CJ Logistics America opens new cold storage warehouse in Georgia"
+    },
+    "d6ee4627eb4d03fd6eb4423d": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Unleash the Unseen: COMEUP 2026 Kicks Off with Its Largest Edition Yet"
     },
     "d6f151e84105e37d1e306ad9": {
       "entry": null,
@@ -46603,6 +47288,13 @@
       "status": "baseline",
       "title": "CN Says STB Was Right to Freeze the UP-NS Merger and Demand More Information"
     },
+    "dab4507539f12af1d410c18f": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "TIFLIS TRANSPORTATION Are thieves"
+    },
     "dab4cb2ea72f033a0f13aab2": {
       "entry": null,
       "first_seen": "2026-11-22T19:48:58+00:00",
@@ -46870,6 +47562,13 @@
       "status": "baseline",
       "title": "GROENDYKE ANNOUNCES JONATHAN LUEVANO MEMORIAL SCHOLARSHIP WINNERS"
     },
+    "dbfb4c1a8588a27c196257cd": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Kaskela Law Reports Priority Technology (PRTH) Shareholder Investigation: Is the $8.05 Per Share Buyout Price Fair?"
+    },
     "dc0404558b2ee1580f7dd22d": {
       "entry": null,
       "first_seen": "2026-11-23T17:16:48+00:00",
@@ -46890,6 +47589,13 @@
       "label": null,
       "status": "baseline",
       "title": "CVSA Operation Safe Driver Week 2026: What truck drivers should know"
+    },
+    "dc0cc5b2528a97f304566b94": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "All right, who did this?"
     },
     "dc0dd7d8f0da1c31eb96017c": {
       "entry": null,
@@ -47151,6 +47857,13 @@
       "status": "baseline",
       "title": "2026/09/30 NORTH AMERICA, CENTRAL & SOUTH AMERICA NX Group expands “NX Ocean Fast Track” capabilities and launches “US 5-Day Cross” for US delivery within five days"
     },
+    "dd789458fed5ef30d49125a7": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:44+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "In transit/Triangulate/Landbridge Haulage (ITH) and T1 Documentation Fee (T1D) for the scope E3E – North Europe / E4E – MED / M3E – North America / B1N – Latin America / X5LM – Eas"
+    },
     "dd80791e00c6f9f120787aec": {
       "entry": null,
       "first_seen": "2026-12-08T13:00:48+00:00",
@@ -47327,6 +48040,13 @@
       "status": "ignored",
       "title": "Delays in Impaired Driving Cases May Undermine Efforts to Prevent Repeat Offenses, MADD Court Monitoring Report Finds"
     },
+    "de1673d11bd77b1117ce9e00": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:43+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "New Zealand Holiday Season – Terminal and Depot Operating Hours 2026-2027"
+    },
     "de18902e9d3c7dc821a8b53b": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:26+00:00",
@@ -47389,6 +48109,13 @@
       "label": null,
       "status": "baseline",
       "title": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against Build-A-Bear Workshop, Inc. (NYSE: BBW) -- Investors Who Suffered Losses Are Encouraged to Conta"
+    },
+    "de4f35331cade3c948486b11": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Choosing a Freight Rate Management System Guide"
     },
     "de66098f7d9314e37d8e3ffe": {
       "entry": null,
@@ -48027,6 +48754,13 @@
       "status": "baseline",
       "title": "Alternative fuels: The Port of Montreal embarks on an e-methanol research project"
     },
+    "e1c6b5699cebbc5671e2fd32": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "When Normal Changes on Purpose"
+    },
     "e1cc2a214aa6ca0d30e02749": {
       "entry": null,
       "first_seen": "2026-12-04T21:26:56+00:00",
@@ -48216,6 +48950,13 @@
       "label": null,
       "status": "baseline",
       "title": "Polaris Community Care Unit Offers Logistics Support to Ronald McDonald House Toronto for Families Staying Close to Care"
+    },
+    "e2c48a14c73627d159dbbd3a": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Brands Post Least on Weekends, Yet Sunday Posts Get More Impressions on All Seven Social Networks, Vista Social Study of 11.4 Million Brand Posts Finds"
     },
     "e2c679b7b70e5c3fb92bf2dd": {
       "entry": null,
@@ -48970,6 +49711,13 @@
       "status": "ignored",
       "title": "Peak Season Surcharge (PSS) – Indian Subcontinent & Middle East to US East Coast & Gulf"
     },
+    "e798b6da0b17fb032df00ce5": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Brayton Purcell LLP Calls Attention to Report on Efforts to Shield Artificial Stone Manufacturers from Silicosis Lawsuits"
+    },
     "e7a01af6f3e1aad4fd3bbae0": {
       "entry": null,
       "first_seen": "2026-11-22T19:49:00+00:00",
@@ -49420,6 +50168,13 @@
       "status": "ignored",
       "title": "Diana Shipping Increases Pressure on Genco With Unsolicited Tender Offer"
     },
+    "e9f913f1fa06962a614a2ea7": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "SLB Freightage"
+    },
     "ea0b6bf816c5bb516dfc751f": {
       "entry": null,
       "first_seen": "2026-11-23T17:16:48+00:00",
@@ -49747,6 +50502,13 @@
       "status": "baseline",
       "title": "Prime Air: How Amazon drone delivery works to bring everyday essentials to customers fast"
     },
+    "ec0bd398708f72585dfeab93": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Bridge Over Paraguay River Seriously Damaged in Barge Strike"
+    },
     "ec141acd4af4088c63e668ce": {
       "entry": null,
       "first_seen": "2026-11-22T21:26:21+00:00",
@@ -49844,6 +50606,13 @@
       "label": null,
       "status": "baseline",
       "title": "OAK- Terminal adds to Green Marine Program"
+    },
+    "ec80ed89ab568180bfd891e4": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Genedata and HighRes Partner to Accelerate Lab-in-the-Loop R&D"
     },
     "ec98c1d1642c492bf502b29e": {
       "entry": null,
@@ -49949,6 +50718,13 @@
       "label": null,
       "status": "baseline",
       "title": "Archaeologists in California Join Teamsters"
+    },
+    "ed13b1a40e387682c34c98e5": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Open to the World, Close to Each Other -- Six Days in Hainan: The Human Side of Openness"
     },
     "ed1795e41724a6c73f3ed95b": {
       "entry": null,
@@ -50135,6 +50911,14 @@
       "label": null,
       "status": "ignored",
       "title": "Flexe Spot Warehousing Index Now Live on FreightWaves SONAR"
+    },
+    "edff98c3fac5eebbeba9c97e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:56+00:00",
+      "freshness_hold": "stale",
+      "label": null,
+      "status": "ignored",
+      "title": "U.S. Navy Data Shows Higher Rate of Suicide Attempts in Some CSGs"
     },
     "edff9e99835261886dae8a3a": {
       "entry": null,
@@ -51130,6 +51914,13 @@
       "status": "baseline",
       "title": "Hub Group Declares Quarterly Dividend"
     },
+    "f2ea75f7f99b35e0ce2bfae0": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "2007 Kenworth w900 dump truck"
+    },
     "f2f4894aff8a7a669c7fd516": {
       "entry": null,
       "first_seen": "2026-12-06T20:02:26+00:00",
@@ -51936,6 +52727,13 @@
       "status": "baseline",
       "title": "Werner Enterprises Reports Third Quarter 2026 Results"
     },
+    "f780974c0fe8978ec453d70f": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "CLEAR1 Achieves FedRAMP® Certification, Bringing Secure, Reusable Identity to Federal Agencies"
+    },
     "f78d500c08963e7dad0ca008": {
       "entry": null,
       "first_seen": "2026-11-23T17:16:48+00:00",
@@ -52293,6 +53091,13 @@
       "status": "baseline",
       "title": "More diversification on reliability"
     },
+    "f93c0269d6ae646aec97ffdc": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "BETA Technologies Appoints GE Aerospace Executive Chris Pereira to Board of Directors"
+    },
     "f93d48371c6fdd1cebf5e76b": {
       "entry": null,
       "first_seen": "2026-12-03T15:46:33+00:00",
@@ -52397,6 +53202,13 @@
       "label": null,
       "status": "ignored",
       "title": "What's Next for Alibaba Group Holding Limited Shareholders After 7.05% Stock Drop? Glancy Prongay Wolke & Rotter LLP Explains Securities Fraud Class Action Lead Plaintiff Deadline"
+    },
+    "f9ca0a3febb9f80f2eb6f040": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Cover Crop Success Improves with Overlapping Residual Control"
     },
     "f9cc7568fc05bbf7d8a39a2a": {
       "entry": null,
@@ -52612,6 +53424,13 @@
       "status": "baseline",
       "title": "GLS a conclu une entente en vue d'acquérir un transporteur de fret canadien, étendant ainsi sa présence au pays"
     },
+    "fac990ffc0915823957c27e2": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Kaskela Law Reports Lindblad Expeditions (LIND) Shareholder Investigation: Is the $41.00-Per-Share Buyout Price Fair?"
+    },
     "faf225701af72ebba59263a0": {
       "entry": null,
       "first_seen": "2026-12-08T14:20:44+00:00",
@@ -52702,6 +53521,13 @@
       "label": null,
       "status": "ignored",
       "title": "GATX Corporation to Present at Bernstein Insights - 5th Annual Industrials & Energy Forum"
+    },
+    "fb414b57c7ffd333107dc68e": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:54+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Lubna AlLaham on Etihad Cargo’s customer experience, service excellence and specialised shipments"
     },
     "fb43c35ba0f654cbfc3dfe17": {
       "entry": null,
@@ -57286,6 +58112,14 @@
       "label": null,
       "status": "ignored",
       "title": "STB FD 36873 filing 313275: 12/8/2026 FD_36873 313275 Norfolk Southern Corporation and Norfolk Southern Railway Company Discovery UNION PACIFIC CORPORATION AND UNION PACIFIC RAILRO"
+    },
+    "stb:filing:313276": {
+      "entry": null,
+      "first_seen": "2026-12-09T13:00:50+00:00",
+      "freshness_hold": "unverified_publication_time",
+      "label": null,
+      "status": "ignored",
+      "title": "FD 36873 — new filing 313276, 12/8/2026"
     }
   },
   "sources": {
@@ -57365,7 +58199,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-09T00:00:45+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57380,7 +58214,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-12-07T13:20:41+00:00",
-      "last_success": "2026-12-09T00:00:47+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -57396,7 +58230,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:45+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57426,7 +58260,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57476,7 +58310,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:45+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57490,7 +58324,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:47+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57539,7 +58373,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57589,7 +58423,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 16,
-      "last_success": "2026-12-09T00:00:45+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57603,7 +58437,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:45+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57635,7 +58469,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 21,
-      "last_success": "2026-12-09T00:00:45+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57720,7 +58554,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 48,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57753,7 +58587,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57767,7 +58601,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:47+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57781,7 +58615,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 50,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57813,7 +58647,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57863,7 +58697,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 25,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57913,7 +58747,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 23,
-      "last_success": "2026-12-09T00:00:46+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57927,7 +58761,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57941,7 +58775,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57956,7 +58790,7 @@
       "kind": "rss",
       "last_count": 20,
       "last_error": "2026-12-07T17:40:53+00:00",
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -57972,7 +58806,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:46+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -57987,7 +58821,7 @@
       "kind": "html",
       "last_count": 14,
       "last_error": "2026-12-08T14:40:53+00:00",
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -58003,7 +58837,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:47+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58017,7 +58851,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:49+00:00",
+      "last_success": "2026-12-09T13:00:57+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58031,7 +58865,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58045,7 +58879,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:49+00:00",
+      "last_success": "2026-12-09T13:00:57+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58060,7 +58894,7 @@
       "kind": "html",
       "last_count": 13,
       "last_error": "2026-12-08T16:41:14+00:00",
-      "last_success": "2026-12-09T00:00:46+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -58075,8 +58909,8 @@
       "error": "",
       "failures": 0,
       "kind": "html",
-      "last_count": 54,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_count": 53,
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58174,7 +59008,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58188,7 +59022,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:48+00:00",
+      "last_success": "2026-12-09T13:00:57+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58202,7 +59036,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58266,7 +59100,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-09T00:00:47+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58365,7 +59199,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:46+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58397,7 +59231,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 15,
-      "last_success": "2026-12-09T00:00:46+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58445,7 +59279,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:46+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58459,7 +59293,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58561,7 +59395,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 100,
-      "last_success": "2026-12-09T00:00:46+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58575,7 +59409,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58607,7 +59441,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:47+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58620,8 +59454,8 @@
       "error": "",
       "failures": 0,
       "kind": "html",
-      "last_count": 41,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_count": 43,
+      "last_success": "2026-12-09T13:00:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58635,7 +59469,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58649,7 +59483,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58663,7 +59497,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58677,7 +59511,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-09T00:00:45+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58709,7 +59543,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58741,7 +59575,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:47+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58756,7 +59590,7 @@
       "kind": "rss",
       "last_count": 20,
       "last_recovery_probe": "2026-12-07T20:20:50+00:00",
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "quarantine_initialized_url": "https://www.trucknews.com/feed/",
@@ -58775,7 +59609,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 20,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58807,7 +59641,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 18,
-      "last_success": "2026-12-09T00:00:45+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58837,7 +59671,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58851,7 +59685,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 36,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58918,7 +59752,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:46+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58932,7 +59766,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-09T00:00:47+00:00",
+      "last_success": "2026-12-09T13:00:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -58943,7 +59777,7 @@
       "error": "",
       "failures": 0,
       "last_count": 100,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -58957,7 +59791,7 @@
       "error": "",
       "failures": 0,
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -58965,15 +59799,15 @@
       "error": "",
       "failures": 0,
       "last_count": 17,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-motor-carrier-safety-administration": {
       "error": "",
       "failures": 0,
-      "last_count": 19,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_count": 20,
+      "last_success": "2026-12-09T13:00:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -58981,7 +59815,7 @@
       "error": "",
       "failures": 0,
       "last_count": 15,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -58989,7 +59823,7 @@
       "error": "",
       "failures": 0,
       "last_count": 13,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -58997,7 +59831,7 @@
       "error": "",
       "failures": 0,
       "last_count": 20,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -59005,7 +59839,7 @@
       "error": "",
       "failures": 0,
       "last_count": 20,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -59013,7 +59847,7 @@
       "error": "",
       "failures": 0,
       "last_count": 20,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -59068,7 +59902,7 @@
       "error": "",
       "failures": 0,
       "last_count": 20,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -59084,12 +59918,12 @@
       "seeded": true
     },
     "official:https://www.stb.gov/proceedings-actions/environmental-comments/": {
-      "error": "",
-      "failures": 0,
+      "error": "HTTP Error 403: HTTP 403",
+      "failures": 1,
       "last_count": 0,
-      "last_error": "2026-12-07T13:00:45+00:00",
+      "last_error": "2026-12-09T13:00:51+00:00",
       "last_success": "2026-12-09T00:00:48+00:00",
-      "next_check_epoch": 0,
+      "next_check_epoch": 1796907651.4558053,
       "recovery_successes": 0,
       "retry_policy": "normal",
       "seeded": true
@@ -59109,12 +59943,12 @@
       "seeded": true
     },
     "official:https://www.stb.gov/proceedings-actions/filings/?action=stb_hook_table_filings&current-page=1&per-page=50&sort-by=&sort-order=": {
-      "error": "",
-      "failures": 0,
+      "error": "HTTP Error 403: HTTP 403",
+      "failures": 1,
       "last_count": 438,
-      "last_error": "2026-12-07T13:00:45+00:00",
+      "last_error": "2026-12-09T13:00:51+00:00",
       "last_success": "2026-12-09T00:00:49+00:00",
-      "next_check_epoch": 0,
+      "next_check_epoch": 1796907651.8583949,
       "recovery_successes": 0,
       "retry_policy": "normal",
       "seeded": true
@@ -59126,7 +59960,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59140,7 +59974,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59154,7 +59988,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59168,7 +60002,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59182,7 +60016,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59196,7 +60030,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59210,7 +60044,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 13,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59224,7 +60058,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59238,7 +60072,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59252,7 +60086,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59266,7 +60100,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59280,7 +60114,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59295,7 +60129,7 @@
       "kind": "html",
       "last_count": 21,
       "last_error": "2026-11-25T22:18:55+00:00",
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59309,7 +60143,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59323,7 +60157,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59337,7 +60171,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59351,7 +60185,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59365,7 +60199,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59379,7 +60213,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59393,7 +60227,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59407,7 +60241,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 18,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59421,7 +60255,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59435,7 +60269,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59449,7 +60283,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59463,7 +60297,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 100,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59477,7 +60311,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59491,7 +60325,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59505,7 +60339,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59519,7 +60353,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [
         "truckload"
       ],
@@ -59535,7 +60369,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [
         "truckload"
       ],
@@ -59551,7 +60385,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 7,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59565,7 +60399,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -59579,7 +60413,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59594,7 +60428,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-07T19:01:12+00:00",
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -59610,7 +60444,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59625,7 +60459,7 @@
       "kind": "rss",
       "last_count": 12,
       "last_error": "2026-11-26T04:14:27+00:00",
-      "last_success": "2026-12-09T00:01:10+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59640,7 +60474,7 @@
       "kind": "rss",
       "last_count": 12,
       "last_error": "2026-11-26T04:14:27+00:00",
-      "last_success": "2026-12-09T00:01:10+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59655,7 +60489,7 @@
       "kind": "rss",
       "last_count": 12,
       "last_error": "2026-12-07T23:21:11+00:00",
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -59739,7 +60573,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59753,7 +60587,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59802,7 +60636,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-11-23T15:14:33+00:00",
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59817,7 +60651,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-08T13:00:41+00:00",
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -59833,7 +60667,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 100,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59847,7 +60681,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 31,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59861,7 +60695,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59875,7 +60709,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59889,7 +60723,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59903,7 +60737,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [
         "rail",
         "intermodal"
@@ -59920,7 +60754,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 13,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59970,7 +60804,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59984,7 +60818,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -59999,7 +60833,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-11-23T15:14:26+00:00",
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -60033,7 +60867,7 @@
       "kind": "html",
       "last_count": 2,
       "last_error": "2026-11-23T15:14:26+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60048,7 +60882,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-11-23T15:14:26+00:00",
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -60063,7 +60897,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-11-23T15:14:26+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60094,7 +60928,7 @@
       "kind": "html",
       "last_count": 18,
       "last_error": "2026-11-26T04:14:26+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -60112,7 +60946,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-11-26T04:14:26+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -60129,7 +60963,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60144,7 +60978,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-12-08T17:41:19+00:00",
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -60198,7 +61032,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60212,7 +61046,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60226,7 +61060,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60240,7 +61074,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60254,7 +61088,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60268,7 +61102,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 100,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60282,7 +61116,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 25,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60296,7 +61130,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:34+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -60310,7 +61144,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -60328,7 +61162,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60342,7 +61176,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60355,8 +61189,8 @@
       "error": "",
       "failures": 0,
       "kind": "html",
-      "last_count": 1,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_count": 2,
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60370,7 +61204,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60384,7 +61218,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60398,7 +61232,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60412,7 +61246,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 5,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60426,7 +61260,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60440,7 +61274,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60454,7 +61288,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -60468,7 +61302,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60482,7 +61316,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60496,7 +61330,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 37,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60528,7 +61362,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-22T19:49:01+00:00",
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60542,7 +61376,7 @@
       "failures": 0,
       "kind": "documents",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60556,7 +61390,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:48+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60570,7 +61404,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60591,7 +61425,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-11-22T19:48:58+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60606,7 +61440,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-22T19:48:58+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60620,7 +61454,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60634,7 +61468,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60648,7 +61482,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60681,7 +61515,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60695,7 +61529,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60709,7 +61543,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60723,7 +61557,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60737,7 +61571,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60748,13 +61582,13 @@
       "company": "Kenco",
       "country": null,
       "error": "<urlopen error timed out>",
-      "failures": 1,
+      "failures": 2,
       "kind": "rss",
       "last_count": 10,
-      "last_error": "2026-12-08T23:21:16+00:00",
+      "last_error": "2026-12-09T13:01:23+00:00",
       "last_success": "2026-12-08T23:00:41+00:00",
       "modes": [],
-      "next_check_epoch": 1796775676.4839637,
+      "next_check_epoch": 1796824883.9027846,
       "recovery_successes": 0,
       "retry_policy": "normal",
       "role": "news",
@@ -60765,13 +61599,13 @@
       "company": "Kenco",
       "country": null,
       "error": "<urlopen error timed out>",
-      "failures": 1,
+      "failures": 2,
       "kind": "html",
       "last_count": 15,
-      "last_error": "2026-12-08T23:21:16+00:00",
+      "last_error": "2026-12-09T13:01:23+00:00",
       "last_success": "2026-12-08T23:00:39+00:00",
       "modes": [],
-      "next_check_epoch": 1796775676.471156,
+      "next_check_epoch": 1796824883.9029553,
       "recovery_successes": 0,
       "retry_policy": "normal",
       "role": "news",
@@ -60785,7 +61619,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 19,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60799,7 +61633,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60813,7 +61647,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60827,7 +61661,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60841,7 +61675,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60855,7 +61689,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60870,7 +61704,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-22T19:48:58+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60884,7 +61718,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60898,7 +61732,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 50,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60912,7 +61746,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 49,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60926,7 +61760,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60941,7 +61775,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-12-04T21:27:28+00:00",
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60974,7 +61808,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -60988,7 +61822,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61002,7 +61836,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61016,7 +61850,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61031,7 +61865,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-12-08T16:41:31+00:00",
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -61048,7 +61882,7 @@
       "kind": "html",
       "last_count": 19,
       "last_error": "2026-12-08T16:41:31+00:00",
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -61064,7 +61898,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61078,7 +61912,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 21,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61093,7 +61927,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-07T19:40:48+00:00",
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -61113,7 +61947,7 @@
       "kind": "html",
       "last_count": 34,
       "last_error": "2026-12-07T19:40:48+00:00",
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -61172,7 +62006,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61186,7 +62020,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61201,7 +62035,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-11-22T21:29:24+00:00",
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61216,7 +62050,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-22T19:49:04+00:00",
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61230,7 +62064,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61245,7 +62079,7 @@
       "kind": "html",
       "last_count": 100,
       "last_error": "2026-11-26T04:14:37+00:00",
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61260,7 +62094,7 @@
       "kind": "html",
       "last_count": 34,
       "last_error": "2026-11-26T04:14:31+00:00",
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61275,7 +62109,7 @@
       "kind": "html",
       "last_count": 20,
       "last_error": "2026-11-26T04:14:31+00:00",
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61308,7 +62142,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 30,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61322,7 +62156,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61336,7 +62170,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61350,7 +62184,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -61364,7 +62198,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -61381,7 +62215,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:46+00:00",
       "modes": [
         "truckload"
       ],
@@ -61398,7 +62232,7 @@
       "kind": "rss",
       "last_count": 6,
       "last_error": "2026-12-08T15:41:24+00:00",
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [
         "truckload"
       ],
@@ -61436,7 +62270,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -61474,7 +62308,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 85,
-      "last_success": "2026-12-09T00:00:49+00:00",
+      "last_success": "2026-12-09T13:00:57+00:00",
       "modes": [
         "ports"
       ],
@@ -61491,7 +62325,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-26T04:15:22+00:00",
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:48+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -61509,7 +62343,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -61526,7 +62360,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -61564,7 +62398,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-22T21:29:26+00:00",
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [
         "ports"
       ],
@@ -61580,7 +62414,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [
         "rail",
         "intermodal"
@@ -61597,7 +62431,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:44+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [
         "ports"
       ],
@@ -61613,7 +62447,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [
         "ports"
       ],
@@ -61629,7 +62463,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 29,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -61648,7 +62482,7 @@
       "kind": "html",
       "last_count": 13,
       "last_error": "2026-12-08T15:41:23+00:00",
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:48+00:00",
       "modes": [
         "ports"
       ],
@@ -61686,7 +62520,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -61704,7 +62538,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:46+00:00",
       "modes": [
         "ports"
       ],
@@ -61739,7 +62573,7 @@
       "failures": 0,
       "kind": "notices",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [
         "LTL",
         "truckload"
@@ -61778,7 +62612,7 @@
       "kind": "notices",
       "last_count": 2,
       "last_error": "2026-11-23T15:14:38+00:00",
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:34+00:00",
       "modes": [
         "LTL",
         "truckload"
@@ -61795,7 +62629,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 24,
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [
         "LTL"
       ],
@@ -61811,7 +62645,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:48+00:00",
       "modes": [
         "ports"
       ],
@@ -61827,7 +62661,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [
         "ports"
       ],
@@ -61844,7 +62678,7 @@
       "kind": "html",
       "last_count": 15,
       "last_error": "2026-12-07T19:40:45+00:00",
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [
         "ports"
       ],
@@ -61862,7 +62696,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -61879,7 +62713,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -61896,7 +62730,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 16,
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -61934,7 +62768,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 57,
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [
         "intermodal",
         "rail"
@@ -61951,7 +62785,7 @@
       "failures": 0,
       "kind": "lazaro",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:42+00:00",
+      "last_success": "2026-12-09T13:00:50+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -61969,7 +62803,7 @@
       "kind": "html",
       "last_count": 20,
       "last_error": "2026-11-23T15:14:40+00:00",
-      "last_success": "2026-12-09T00:00:43+00:00",
+      "last_success": "2026-12-09T13:00:51+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -61987,7 +62821,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-11-26T04:15:23+00:00",
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:46+00:00",
       "modes": [
         "LTL"
       ],
@@ -62003,7 +62837,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:46+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -62022,7 +62856,7 @@
       "kind": "html",
       "last_count": 4,
       "last_error": "2026-12-07T18:01:21+00:00",
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:46+00:00",
       "modes": [
         "LTL",
         "truckload"
@@ -62041,7 +62875,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 93,
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:48+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -62080,7 +62914,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:48+00:00",
       "modes": [
         "ports"
       ],
@@ -62096,7 +62930,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -62114,7 +62948,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:46+00:00",
       "modes": [
         "truckload",
         "intermodal"
@@ -62153,7 +62987,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:46+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -62170,7 +63004,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:46+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -62187,7 +63021,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 14,
-      "last_success": "2026-12-09T00:00:40+00:00",
+      "last_success": "2026-12-09T13:00:48+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -62223,7 +63057,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [
         "intermodal",
         "rail"
@@ -62240,7 +63074,7 @@
       "failures": 0,
       "kind": "notices",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:34+00:00",
       "modes": [
         "intermodal"
       ],
@@ -62256,7 +63090,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 24,
-      "last_success": "2026-12-09T00:00:39+00:00",
+      "last_success": "2026-12-09T13:00:47+00:00",
       "modes": [
         "LTL"
       ],
@@ -62273,7 +63107,7 @@
       "kind": "html",
       "last_count": 11,
       "last_error": "2026-12-08T15:41:23+00:00",
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:48+00:00",
       "modes": [
         "ports"
       ],
@@ -62291,7 +63125,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:41+00:00",
+      "last_success": "2026-12-09T13:00:49+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -62365,7 +63199,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 28,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62415,7 +63249,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62429,7 +63263,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:34+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -62443,7 +63277,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62457,7 +63291,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62471,7 +63305,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62485,7 +63319,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62499,7 +63333,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 16,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62513,7 +63347,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62527,7 +63361,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62541,7 +63375,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62555,7 +63389,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62569,7 +63403,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62583,7 +63417,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 14,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62616,7 +63450,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 30,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62630,7 +63464,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 30,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62663,7 +63497,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 18,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62677,7 +63511,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62691,7 +63525,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62705,7 +63539,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62719,7 +63553,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62733,7 +63567,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62747,7 +63581,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 14,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [
         "LTL"
       ],
@@ -62763,7 +63597,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [
         "LTL"
       ],
@@ -62779,7 +63613,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [
         "LTL"
       ],
@@ -62814,7 +63648,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62828,7 +63662,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 13,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62842,7 +63676,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62856,7 +63690,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62870,7 +63704,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62884,7 +63718,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 5,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62898,7 +63732,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 15,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62912,7 +63746,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62927,7 +63761,7 @@
       "kind": "html",
       "last_count": 18,
       "last_error": "2026-12-08T17:21:16+00:00",
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -62944,7 +63778,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-12-08T17:21:15+00:00",
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -62961,7 +63795,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-11-26T04:14:50+00:00",
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62975,7 +63809,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 33,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -62989,7 +63823,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 24,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63003,7 +63837,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63017,7 +63851,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63048,7 +63882,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63062,7 +63896,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63076,7 +63910,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63097,7 +63931,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-22T19:48:58+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63112,7 +63946,7 @@
       "kind": "html",
       "last_count": 25,
       "last_error": "2026-11-22T19:48:58+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63126,7 +63960,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63140,7 +63974,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63154,7 +63988,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63169,7 +64003,7 @@
       "kind": "html",
       "last_count": 12,
       "last_error": "2026-11-26T04:14:26+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63202,7 +64036,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63216,7 +64050,7 @@
       "failures": 0,
       "kind": "inline",
       "last_count": 87,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63230,7 +64064,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 34,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:34+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -63244,7 +64078,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63258,7 +64092,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-09T00:00:33+00:00",
+      "last_success": "2026-12-09T13:00:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63272,7 +64106,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63286,7 +64120,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63300,7 +64134,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63314,7 +64148,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63328,7 +64162,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63342,7 +64176,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 9,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63356,7 +64190,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63370,7 +64204,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63384,7 +64218,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63398,7 +64232,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 26,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63412,7 +64246,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 94,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -63467,7 +64301,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63500,7 +64334,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63515,7 +64349,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-07T14:01:06+00:00",
-      "last_success": "2026-12-09T00:00:37+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -63531,7 +64365,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 100,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63545,7 +64379,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-09T00:00:36+00:00",
+      "last_success": "2026-12-09T13:00:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63559,7 +64393,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:32+00:00",
+      "last_success": "2026-12-09T13:00:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63573,7 +64407,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 50,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -63587,7 +64421,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63601,7 +64435,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 20,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -63615,7 +64449,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 20,
-      "last_success": "2026-12-09T00:00:30+00:00",
+      "last_success": "2026-12-09T13:00:34+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63629,7 +64463,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63643,7 +64477,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63657,7 +64491,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:29+00:00",
+      "last_success": "2026-12-09T13:00:35+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63671,7 +64505,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-09T00:00:34+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63685,7 +64519,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-09T00:00:38+00:00",
+      "last_success": "2026-12-09T13:00:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63700,7 +64534,7 @@
       "kind": "html",
       "last_count": 12,
       "last_error": "2026-11-26T04:14:25+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63714,7 +64548,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63728,7 +64562,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 20,
-      "last_success": "2026-12-09T00:00:35+00:00",
+      "last_success": "2026-12-09T13:00:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63743,7 +64577,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-22T19:48:57+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -63764,7 +64598,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-11-22T19:48:57+00:00",
-      "last_success": "2026-12-09T00:00:31+00:00",
+      "last_success": "2026-12-09T13:00:36+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
