@@ -385,6 +385,7 @@ def label_item(item, config):
 
 
 def publish(title, message, link, priority=3, attempts=3):
+    require_allowed(link)
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
         raise RuntimeError("NTFY_TOPIC secret is not set")

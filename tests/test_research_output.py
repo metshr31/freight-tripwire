@@ -61,6 +61,14 @@ class ReviewPolicyTests(unittest.TestCase):
                 watcher.fetch("https://example.org/feed")
         response.read.assert_not_called()
 
+    def test_direct_publish_rejects_excluded_link_without_http(self):
+        with patch.dict(watcher.os.environ, {"NTFY_TOPIC": "test-topic"}), patch.object(
+            watcher.urllib.request, "urlopen"
+        ) as request:
+            with self.assertRaises(policy.ExcludedSource):
+                watcher.publish("Test alert", "Synthetic test", "https://www.gosonar.com/article")
+        request.assert_not_called()
+
     def test_old_pending_redirect_and_allowed_offline_run(self):
         current = datetime.now(timezone.utc).isoformat()
         allowed = article("https://example.org/article")
