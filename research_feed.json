@@ -2,15 +2,37 @@
   "cadence": {
     "date_et": "2026-12-10",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 28,
+    "expected_slots_so_far": 29,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 28,
+    "successful_slots": 29,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-10T22:00:48.902867+00:00",
+  "generated_at": "2026-12-10T22:21:11.654873+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-10T22:20:41+00:00",
+      "id": "77b6a310cc69b1dafaa470f0",
+      "original_url": "https://blet.org/news/railroad-retirement-board-announces-payroll-tax-and-medicare-part-b-changes-for-2027/",
+      "priority": "P2",
+      "published_at": "2026-12-10T21:42:51+00:00",
+      "source": "https://ble-t.org/feed/",
+      "title": "Railroad Retirement Board announces payroll tax and Medicare Part B changes for 2027",
+      "url": "https://blet.org/news/railroad-retirement-board-announces-payroll-tax-and-medicare-part-b-changes-for-2027/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-10T22:20:35+00:00",
+      "id": "61d9d3c4a346aee867ffaa57",
+      "original_url": "https://www.redwoodlogistics.com/insights/how-do-nmfc-codes-work",
+      "priority": "P2",
+      "published_at": "2026-12-10T22:00:00+00:00",
+      "source": "https://www.redwoodlogistics.com/insights",
+      "title": "NMFC Codes and LTL Freight Class Explained",
+      "url": "https://www.redwoodlogistics.com/insights/how-do-nmfc-codes-work",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-10T21:40:30+00:00",
       "id": "dcfe5e7898423b04db0e9788",
@@ -39,7 +61,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-10T22:00:48+00:00",
+    "checked_at": "2026-12-10T22:21:11+00:00",
     "counts": {
       "backoff_sources": 100,
       "checked_sources": 322,
@@ -47,8 +69,8 @@
       "quarantined_sources": 84,
       "queued_alerts": 1,
       "source_count": 422,
-      "source_errors": 0,
-      "successful_sources": 322,
+      "source_errors": 1,
+      "successful_sources": 321,
       "unresolved_destinations": 1
     },
     "freshness_holds": {},
