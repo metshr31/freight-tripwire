@@ -103,7 +103,8 @@ class PrimarySourceTests(unittest.TestCase):
         spec = {"url": "https://carrier.example/alerts", "company": "Union Pacific", "role": "service", "id": "up-service"}
         item = decorate([{"title": "EMP return policy effective Monday", "summary": "", "link": "https://carrier.example/alerts/new", "source": spec["url"]}], spec)[0]
         self.assertEqual(watcher.label_item(item, CONFIG), ("P2", "Union Pacific", "Official company source"))
-        self.assertIsNone(watcher.label_item({**item, "title": "FreightWaves announcement"}, CONFIG))
+        self.assertEqual(watcher.label_item({**item, "title": "New freight service reported by FreightWaves"}, CONFIG)[0], "P2")
+        self.assertIsNone(watcher.label_item({**item, "link": "https://freightwaves.com/news/a"}, CONFIG))
 
     def test_marketing_card_body_does_not_create_a_news_event(self):
         import copy
@@ -153,7 +154,7 @@ class PrimarySourceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             state = Path(directory, "state.json")
             watcher.atomic_save(state, {"version": 2, "seen": {}, "sources": {"primary:up": {"seeded": True, "failures": 0}}})
-            with patch.object(watcher, "STATE_FILE", state), patch.object(watcher, "HEALTH_FILE", Path(directory, "health.json")), patch.object(watcher, "LOG_FILE", Path(directory, "alerts.jsonl")), patch.object(watcher, "publish") as publish:
+            with patch.object(watcher, "STATE_FILE", state), patch.object(watcher, "HEALTH_FILE", Path(directory, "health.json")), patch.object(watcher, "LOG_FILE", Path(directory, "alerts.jsonl")), patch.object(watcher, "final_destination", side_effect=lambda link, _ua: link), patch.object(watcher, "publish") as publish:
                 specs = [("primary:up", spec["url"], spec), ("slow", "https://slow.example", False)]
                 def completed(_):
                     yield specs[0], ([item], None)

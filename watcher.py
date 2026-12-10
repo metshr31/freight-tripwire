@@ -28,6 +28,8 @@ from freshness import verdict as freshness_verdict, timestamp as publication_tim
 import quarantine
 import port_operations
 import ep724_monitor
+from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
+from research_output import remember_research_item, research_items
 
 BASE = Path(__file__).resolve().parent
 STATE_FILE = BASE / "seen_items.json"
@@ -86,12 +88,14 @@ def _fetch_curl_cffi(url: str, timeout=23, data=None, headers=None):
         resp = cffi_requests.post(url, data=data, **kwargs)
     else:
         resp = cffi_requests.get(url, **kwargs)
+    require_allowed(resp.url)
     if resp.status_code >= 400:
         raise urllib.error.HTTPError(url, resp.status_code, f"HTTP {resp.status_code}", resp.headers, None)
     return resp.text[:7_000_000]
 
 
 def fetch(url: str, sec=False, timeout=23, data=None, attempts=3, request_headers=None):
+    require_allowed(url)
     # Explicit SEC contact is required by SEC access policy; configure via Actions secret.
     if sec:
         ua = os.environ.get("SEC_USER_AGENT", "").strip()
@@ -110,13 +114,17 @@ def fetch(url: str, sec=False, timeout=23, data=None, attempts=3, request_header
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
+                require_allowed(response.geturl())
                 return response.read(7_000_000).decode("utf-8", errors="replace")
         except urllib.error.HTTPError as exc:
+            require_allowed(exc.geturl())
             if not sec and exc.code in (403, 429, 520):
                 try:
                     cffi_body = _fetch_curl_cffi(url, timeout=timeout, data=data, headers=cffi_headers)
                     if cffi_body is not None:
                         return cffi_body
+                except ExcludedSource:
+                    raise
                 except urllib.error.HTTPError as cffi_exc:
                     exc = cffi_exc
                 except Exception:
@@ -129,6 +137,8 @@ def fetch(url: str, sec=False, timeout=23, data=None, attempts=3, request_header
                     cffi_body = _fetch_curl_cffi(url, timeout=timeout, data=data, headers=cffi_headers)
                     if cffi_body is not None:
                         return cffi_body
+                except ExcludedSource:
+                    raise
                 except urllib.error.HTTPError as cffi_exc:
                     if cffi_exc.code not in (429, 500, 502, 503, 504, 520) or attempt == attempts - 1:
                         raise cffi_exc
@@ -298,7 +308,12 @@ def official_stb_items(payload, source):
 
 
 def label_item(item, config):
+    if excluded_entry(item):
+        return None
     searchable = " ".join((item.get("title", ""), item.get("summary", ""), item.get("link", "")))
+    text_exclusions = [term for term in config["exclude_terms"] if not DENIED_SOURCE.fullmatch(term)]
+    if text_exclusions and matcher(text_exclusions).search(searchable):
+        return None
     discovery = item.get("discovery_category")
     if discovery:
         headline = item.get("title", "")
@@ -316,8 +331,6 @@ def label_item(item, config):
             return ("TIP", name, "UNCONFIRMED LEAD — " + item["discovery_name"])
         labels = {"reported": "REPORTED NEWS", "official": "PRIMARY SOURCE", "market": "MARKET INTELLIGENCE"}
         return ("P1" if urgent else "P2", name, labels[discovery] + " — " + item["discovery_name"])
-    if matcher(config["exclude_terms"]).search(searchable):
-        return None
     if item.get("stb_kind"):
         level = "P1" if item["stb_kind"] == "decision" else "P2"
         return (level, "STB FD 36873", "Official STB")
@@ -372,6 +385,7 @@ def label_item(item, config):
 
 
 def publish(title, message, link, priority=3, attempts=3):
+    require_allowed(link)
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
         raise RuntimeError("NTFY_TOPIC secret is not set")
@@ -400,6 +414,8 @@ def publish(title, message, link, priority=3, attempts=3):
 
 
 def log_delivery(entry, label):
+    if excluded_entry(entry):
+        return
     event = {"at_utc": now(), "priority": label[0], "tag": label[1],
              "title": entry["title"], "link": entry.get("link", ""),
              "source": entry["source"], "note": label[2],
@@ -436,6 +452,10 @@ def expanded_sources(cfg):
     for spec in cfg.get("discovery_sources", []):
         if spec.get("enabled", True):
             sources.append(("discovery:" + spec["id"], spec["url"], spec))
+    sources = [s for s in sources if not excluded_entry({"source": s[1],
+                 "feed_url": s[2].get("request_url") if isinstance(s[2], dict) else None,
+                 "primary_source_id": s[0],
+                 "discovery_name": s[2].get("company") if isinstance(s[2], dict) else None})]
     if len({s[0] for s in sources}) != len(sources):
         raise ValueError("Source IDs must be unique")
     def priority(source):
@@ -477,7 +497,7 @@ def collect_source(source):
             entries = businesswire_items(fetch(url), url)
         else:
             entries = rss_items(fetch(url, sec=source_id.startswith("sec:")), url)
-        return entries, None
+        return [item for item in entries if not excluded_entry(item)], None
     except Exception as exc:
         return None, exc
 
@@ -491,8 +511,35 @@ def collect_completed(source_specs):
             yield futures[future], (entries, error)
 
 
+def prepare_record(record):
+    """Resolve a candidate destination before any alert, journal or export write."""
+    entry = record.get("entry") or {}
+    if excluded_entry(entry):
+        record.update(status="excluded", entry=None)
+        return False
+    if not public_url(entry.get("link")):
+        record.update(status="invalid_link", entry=None)
+        return False
+    try:
+        entry["resolved_url"] = final_destination(entry["link"], BROWSER_USER_AGENT)
+    except ExcludedSource:
+        record.update(status="excluded", entry=None)
+        return False
+    except (OSError, RuntimeError, ValueError) as exc:
+        LOG.info("Candidate destination not verified (%s)", type(exc).__name__)
+        return False
+    if excluded_entry(entry):
+        record.update(status="excluded", entry=None)
+        return False
+    return True
+
+
 def deliver_record(record):
     entry, label = record["entry"], record["label"]
+    if excluded_entry(entry):
+        record.update(status="excluded", entry=None)
+        return False
+    entry = {**entry, "link": entry.get("resolved_url") or entry.get("link", "")}
     message = f"{entry['title']}\nPublished: {entry.get('published') or 'Not provided'}\nSource: {label[2]}\nOriginal: {entry.get('link', '')}"
     if entry.get("summary"):
         message += "\nSource excerpt: " + entry["summary"][:500]
@@ -501,6 +548,7 @@ def deliver_record(record):
     log_delivery(entry, label)
     record["status"] = "sent"
     record["entry"] = None
+    return True
 
 
 def run(cfg, dry_run=False):
@@ -514,6 +562,7 @@ def run(cfg, dry_run=False):
     errors = []
     queue = []
     total = 0
+    unresolved_destinations = 0
     freshness_holds = {}
     timestamp_lookups = 0
     max_age = cfg.get("max_alert_age_minutes", 120)
@@ -536,17 +585,18 @@ def run(cfg, dry_run=False):
         try:
             if error:
                 raise error
-            if not entries and not is_html:
-                raise ValueError("No parseable entries (feed may have been retired or blocked)")
             if not quarantine.recovered(health, entries, publication_timestamp, time.time()):
                 health["last_recovery_probe"] = now()
                 continue
             source_count += 1
+            health.pop("excluded_by_policy", None)
             health.update({"last_success": now(), "last_count": len(entries), "failures": 0, "error": "", "next_check_epoch": 0})
             if isinstance(is_html, dict):
                 health.update({"company": is_html["company"], "role": is_html["role"], "url": url, "kind": is_html["kind"],
                                "country": is_html.get("country"), "modes": is_html.get("modes", [])})
             for item in entries:
+                if excluded_entry(item):
+                    continue
                 key = item_key(item)
                 if key in seen:
                     continue
@@ -577,10 +627,11 @@ def run(cfg, dry_run=False):
                     new_count += 1
                     # Notify on a direct company update as soon as it is parsed.
                     send_now = delivered < (MAX_ALERTS_PER_RUN if label[0] == "P1" else MAX_ALERTS_PER_RUN // 2)
-                    if item.get("primary_company") and not dry_run and not push_failed and send_now:
+                    if item.get("primary_company") and not dry_run and not push_failed and send_now and prepare_record(record):
                         try:
-                            deliver_record(record)
-                            delivered += 1
+                            remember_research_item(state, item, label, record["first_seen"])
+                            if deliver_record(record):
+                                delivered += 1
                             atomic_save(STATE_FILE, state)
                         except RuntimeError as exc:
                             errors.append(("ntfy", str(exc)))
@@ -593,6 +644,10 @@ def run(cfg, dry_run=False):
             if not health["seeded"]:
                 health["seeded"] = True
                 LOG.info("Baseline seeded for %s (%s entries)", source_id, len(entries))
+        except ExcludedSource:
+            health["excluded_by_policy"] = True
+            health["last_policy_check"] = now()
+            LOG.info("Source excluded by publisher policy: %s", source_id)
         except Exception as exc:
             health["failures"] = health.get("failures", 0) + 1
             health["error"] = str(exc)[:260]
@@ -608,11 +663,24 @@ def run(cfg, dry_run=False):
     # A previously queued alert must still be fresh at delivery time.
     for _, record in queue:
         if record.get("status") == "pending":
+            if excluded_entry(record.get("entry") or {}):
+                record.update(status="excluded", entry=None)
+                continue
             reason = freshness_verdict(record["entry"], max_age)
             if reason != "fresh":
                 record.update(status="expired", entry=None, freshness_hold=reason)
                 freshness_holds[reason] = freshness_holds.get(reason, 0) + 1
     queue = [(key, record) for key, record in queue if record.get("status") == "pending"]
+    # Validate remaining candidates concurrently; unscreened candidates stay pending.
+    checkable = sorted(queue, key=lambda p: (0 if p[1]["label"][0] == "P1" else 1, p[1]["first_seen"]))
+    if not dry_run:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            prepared = list(pool.map(prepare_record, [p[1] for p in checkable[:64]]))
+        unresolved_destinations = sum(p[1]["status"] == "pending" and not ready
+                                      for p, ready in zip(checkable, prepared)) + max(0, len(checkable) - 64)
+        queue = [p for p, ready in zip(checkable, prepared) if ready]
+        for _, record in queue:
+            remember_research_item(state, record["entry"], record["label"], record["first_seen"])
     queue.sort(key=lambda p: (0 if p[1]["label"][0] == "P1" else 1, p[1]["first_seen"]))
     # Batch routine docket filings to avoid turning heavy filing days into 100+ pushes.
     docket = [(k, r) for k, r in queue if r["label"][0] == "P2" and r["label"][1] == "STB FD 36873"]
@@ -630,12 +698,14 @@ def run(cfg, dry_run=False):
             try:
                 publish("STB FD 36873: new records", msg, link, priority=3)
                 for key, r in batch:
-                    log_delivery(r["entry"], r["label"])
+                    entry = r["entry"]
+                    log_delivery({**entry, "link": entry.get("resolved_url", entry.get("link"))}, r["label"])
                     r["status"] = "sent"
                     r["entry"] = None
                 delivered += 1
             except RuntimeError as exc:
                 errors.append(("ntfy", str(exc)))
+                push_failed = True
                 LOG.error("STB notification failure (will retry): %s", exc)
     for key, record in others[:max(0, MAX_ALERTS_PER_RUN - delivered)]:
         entry, label = record["entry"], record["label"]
@@ -645,36 +715,16 @@ def run(cfg, dry_run=False):
             LOG.info("[DRY RUN] %s: %s", title, message)
             continue
         try:
-            deliver_record(record)
-            delivered += 1
+            if deliver_record(record):
+                delivered += 1
         except RuntimeError as exc:
             errors.append(("ntfy", str(exc)))
             LOG.error("Alert failed (will retry): %s", exc)
+            push_failed = True
             break  # don't overwhelm a failing notification endpoint
 
-    # Notify once per persistent failure episode, and once when it recovers.
+    # Source failures are consolidated in the quiet daily operations report.
     active_sources = {sid: sources[sid] for sid, _, _ in source_specs}
-    failing = {sid for sid, h in active_sources.items() if h.get("failures", 0) >= 3}
-    critical_companies = {"Canadian National", "CSX", "Manitoulin", "Port of Montreal",
-                          "Port of Vancouver Canada", "Nolan Transportation"}
-    critical = {sid for sid in failing if sid.startswith(("official:", "docket:"))
-                or active_sources[sid].get("company") in critical_companies}
-    reported = set(state.get("reported_critical_failures", []))
-    newly_failing = critical - reported
-    recovered = {sid for sid in reported if sid in active_sources
-                 and active_sources[sid].get("failures", 0) == 0}
-    if (newly_failing or recovered) and not dry_run:
-        lines = [f"Failure: {sid}: {active_sources[sid].get('error', '')[:95]}"
-                 for sid in sorted(newly_failing)]
-        lines += [f"Recovered: {sid}" for sid in sorted(recovered)]
-        try:
-            publish("Tripwire: critical source status changed",
-                    "\n".join(lines),
-                    "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "metshr31/freight-tripwire") + "/blob/main/health.json",
-                    priority=4 if newly_failing else 3)
-            state["reported_critical_failures"] = sorted(((reported | newly_failing) - recovered) & set(active_sources))
-        except RuntimeError as exc:
-            errors.append(("health push", str(exc)))
 
     if len(seen) > MAX_SEEN:
         # Preserve every undelivered alert; prune only old processed records.
@@ -709,7 +759,7 @@ def run(cfg, dry_run=False):
     health_doc = {"last_run_utc": now(), "regional_coverage": regional,
                   "ep724": ep724_health,
                   "port_operations": port_health,
-                  "freshness_holds": freshness_holds, "max_alert_age_minutes": max_age, "successful_sources": source_count,
+                  "freshness_holds": freshness_holds, "unresolved_destinations": unresolved_destinations, "max_alert_age_minutes": max_age, "successful_sources": source_count,
                   "source_count": len(active_sources), "queued_alerts": sum(r.get("status") == "pending" for r in seen.values()),
                   "notification_batches_sent": delivered, "source_errors": len(errors), "sources": active_sources,
                   "quarantined_sources": sum(bool(h.get("quarantined")) for h in active_sources.values()),
@@ -721,6 +771,8 @@ def run(cfg, dry_run=False):
                   "direct_company_names_covered": len(covered_names),
                   "company_names_without_live_primary": sorted(set(cfg["companies"]) - covered_names) if cfg.get("primary_sources_file") else []}
     if not dry_run:
+        if "research_items" in state:
+            state["research_items"] = {item["id"]: item for item in research_items(state, datetime.now(UTC))}
         atomic_save(STATE_FILE, state)
         atomic_save(HEALTH_FILE, health_doc)
     LOG.info("Completed: %s sources OK; %s new qualifying items; %s pushes; %s pending; %s errors",
