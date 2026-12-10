@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-10",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 26,
+    "expected_slots_so_far": 27,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 26,
+    "successful_slots": 27,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-10T21:21:19.598168+00:00",
+  "generated_at": "2026-12-10T21:41:13.418075+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-10T21:40:30+00:00",
+      "id": "dcfe5e7898423b04db0e9788",
+      "original_url": "https://www.bisontransport.com/customer-advisory/customer-advisory-prairie-winter-storm",
+      "priority": "P2",
+      "published_at": "2026-12-10T21:25:03+00:00",
+      "source": "https://www.bisontransport.com/feed",
+      "title": "Customer Advisory – Prairie Winter Storm",
+      "url": "https://www.bisontransport.com/customer-advisory/customer-advisory-prairie-winter-storm",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-10T17:00:46+00:00",
       "id": "b58b9373cee337eaca5a7701",
@@ -28,19 +39,21 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-10T21:21:19+00:00",
+    "checked_at": "2026-12-10T21:41:13+00:00",
     "counts": {
-      "backoff_sources": 47,
-      "checked_sources": 375,
+      "backoff_sources": 98,
+      "checked_sources": 324,
       "manual_repair_sources": 29,
-      "quarantined_sources": 85,
+      "quarantined_sources": 84,
       "queued_alerts": 1,
       "source_count": 422,
-      "source_errors": 45,
-      "successful_sources": 322,
+      "source_errors": 3,
+      "successful_sources": 320,
       "unresolved_destinations": 1
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "unverified_publication_time": 1
+    },
     "policy_exclusions": 0,
     "state": "incomplete"
   }
