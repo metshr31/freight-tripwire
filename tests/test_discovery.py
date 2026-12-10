@@ -19,9 +19,15 @@ class DiscoveryTests(unittest.TestCase):
         entries[0]["summary"] = ""
         self.assertIsNone(watcher.label_item(entries[0], self.cfg))
     def test_reported_news_not_primary(self):
-        entry = {"title":"CSX rail service suspended","summary":"","link":"https://www.freightwaves.com/news/example",
-                 "discovery_category":"reported","discovery_name":"FreightWaves"}
+        entry = {"title":"CSX rail service suspended","summary":"","link":"https://www.railwayage.com/news/example",
+                 "discovery_category":"reported","discovery_name":"Railway Age"}
         self.assertIn("REPORTED NEWS", watcher.label_item(entry, self.cfg)[2])
+    def test_excluded_reported_news_cannot_bypass_policy(self):
+        entry = {"title":"CSX rail service suspended","summary":"",
+                 "link":"https://www.freightwaves.com/news/example",
+                 "discovery_category":"reported","discovery_name":"FreightWaves"}
+        self.assertIsNone(watcher.label_item(entry, self.cfg))
+
     def test_irrelevant_news_filtered(self):
         entry = {"title":"Local restaurant opens","summary":"","discovery_category":"reported","discovery_name":"Example"}
         self.assertIsNone(watcher.label_item(entry, self.cfg))

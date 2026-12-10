@@ -27,6 +27,9 @@ class WatcherFetchTests(unittest.TestCase):
             def __exit__(self, *args):
                 return False
 
+            def geturl(self):
+                return "https://example.com/feed"
+
             def read(self, _n=None):
                 return b"<html>ok</html>"
 
@@ -63,6 +66,9 @@ class WatcherFetchTests(unittest.TestCase):
 
             def __exit__(self, *args):
                 return False
+
+            def geturl(self):
+                return "https://example.com/feed"
 
             def read(self, _n=None):
                 return b"ok-after-retry"
