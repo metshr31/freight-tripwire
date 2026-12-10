@@ -94,12 +94,15 @@ jobs:
           else
             python schedule_control.py finish 1
           fi
+      - name: Build quiet operations report and Freight Pulse research export
+        if: always() && steps.admission.outputs.scan == 'true'
+        run: python research_output.py
       - name: Commit durable state and alert log
         if: always()
         run: |
           git config user.name 'freight-tripwire[bot]'
           git config user.email 'freight-tripwire[bot]@users.noreply.github.com'
-          for file in seen_items.json health.json alerts.jsonl schedule_status.json scan_history.jsonl; do
+          for file in seen_items.json health.json alerts.jsonl schedule_status.json scan_history.jsonl research_feed.json daily_operations.json; do
             if [[ -f "$file" ]]; then git add -- "$file"; fi
           done
           if ! git diff --staged --quiet; then

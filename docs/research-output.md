@@ -1,0 +1,10 @@
+# Freight Tripwire research and operations outputs
+
+The existing monitoring job builds these JSON files after each recorded scan; its triggers, slot-admission policy and alert destination are unchanged.
+
+- `research_feed.json`: a seven-day, 500-entry rolling export of timestamped signals from configured primary and official sources. A source has been attributed and its URL checked, not its facts independently verified. It includes publication and first-capture timestamps, the source and the original/final URL, recent scheduling status, and source coverage. Community reports, secondary discovery and date-only entries are not exported as verified. Do not treat an empty list, a stale export or incomplete source coverage as a clean news sweep. The automated writer must independently read cited articles for editorial use and check whether they are new.
+- `daily_operations.json`: one rolling Eastern-date report, updated in place without another message or trigger. The cadence section counts distinct expected, successful, failed, unfinished and unclaimed slots, separately from the latest source coverage. The coverage section groups repeat failures, suppresses raw exception text, and calls stale or missing health unknown. If the 7 p.m. slot is missed entirely, a stale/provisional file is not proof of a final scan; compare the file date and generation time to the schedule.
+
+The exclusion policy is layered: configured source and request URLs, response destination before parsing, candidate source/final article URL before delivery, the new journal write, and the research export. Old journal rows are left untouched. Article destination checks use bounded HTTP requests and keep transiently unverified items pending while fresh. The existing Docket Yard mirror is usable for discovery within FD 36873; it does not replace official STB confirmation or wider regulatory coverage.
+
+Offline validation: `python watcher.py --check-config`, `python -m unittest discover -s tests -v` and `node --test scheduler/worker.test.mjs`. Do not send a live notification or dispatch production merely to exercise branch code.
