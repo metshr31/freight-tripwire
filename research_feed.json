@@ -2,29 +2,41 @@
   "cadence": {
     "date_et": "2026-12-10",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 12,
+    "expected_slots_so_far": 13,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 12,
+    "successful_slots": 13,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-10T16:41:31.421679+00:00",
-  "items": [],
+  "generated_at": "2026-12-10T17:00:53.368810+00:00",
+  "items": [
+    {
+      "captured_at": "2026-12-10T17:00:46+00:00",
+      "id": "b58b9373cee337eaca5a7701",
+      "original_url": "https://teamster.org/2026/12/reyes-beverage-group-teamstersunanimously-authorize-strike/",
+      "priority": "P1",
+      "published_at": "2026-12-10T16:46:12+00:00",
+      "source": "https://teamster.org/feed/",
+      "title": "Reyes Beverage Group TeamstersUnanimously Authorize Strike",
+      "url": "https://teamster.org/2026/12/reyes-beverage-group-teamstersunanimously-authorize-strike/",
+      "verification": "source_attribution_timestamp_and_destination"
+    }
+  ],
   "last_scan_status": "success",
   "retention_days": 7,
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-10T16:41:30+00:00",
+    "checked_at": "2026-12-10T17:00:52+00:00",
     "counts": {
-      "backoff_sources": 91,
-      "checked_sources": 331,
+      "backoff_sources": 94,
+      "checked_sources": 328,
       "manual_repair_sources": 25,
       "quarantined_sources": 82,
       "queued_alerts": 0,
       "source_count": 422,
-      "source_errors": 2,
+      "source_errors": 1,
       "successful_sources": 327,
       "unresolved_destinations": 0
     },
