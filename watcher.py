@@ -28,6 +28,7 @@ from freshness import verdict as freshness_verdict, timestamp as publication_tim
 import quarantine
 import port_operations
 import ep724_monitor
+from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
 from research_output import remember_research_item, research_items
 
@@ -322,7 +323,10 @@ def label_item(item, config):
         event = matcher(config["material_event_keywords"]).search(evidence)
         freight = matcher(config.get("freight_context_keywords", [])).search(evidence)
         company = matcher(config["companies"]).search(evidence)
-        if not (freight or company) or not (urgent or event):
+        if is_global_maritime_report(item):
+            if not has_global_maritime_nexus(item):
+                return None
+        elif not (freight or company) or not (urgent or event):
             return None
         name = company.group(0) if company else item.get("discovery_name", "Freight")
         if discovery == "community":
@@ -665,6 +669,9 @@ def run(cfg, dry_run=False):
         if record.get("status") == "pending":
             if excluded_entry(record.get("entry") or {}):
                 record.update(status="excluded", entry=None)
+                continue
+            if is_global_maritime_report(record["entry"]) and not has_global_maritime_nexus(record["entry"]):
+                record.update(status="ignored", entry=None, label=None)
                 continue
             reason = freshness_verdict(record["entry"], max_age)
             if reason != "fresh":

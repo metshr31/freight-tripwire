@@ -11,6 +11,10 @@ The watcher checks public truckload, LTL, intermodal/rail and port sources in En
 - Inline expansion notices and public documents are readable, but they cannot generate news pushes until a trustworthy recent publication time is available. A successful reader and an eligible fresh alert are separate measures.
 - Passenger/cruise headlines are excluded from added port readers. Association statements are supplementary; they do not count as direct readers for each member carrier.
 
+## Global maritime news alerts
+
+gCaptain, The Maritime Executive and The Loadstar remain discovery sources. They only trigger a push when the headline or an article excerpt describes a specific change affecting U.S., Canadian or Mexican freight, for example a canceled sailing on a U.S. lane or a new service calling a Canadian port. A carrier name, publisher address or generic maritime topic is not a regional link. Software launches and general studies require a demonstrated operating or market effect. This is a conservative text screen: an article whose excerpt omits the relevant detail may not alert. Direct carrier and regulator monitoring, and primary-source research exports, are unchanged.
+
 ## Country and mode runtime status
 
 Latest live check: 2026-11-22T21:29:33+00:00. These counts describe source access, not the number of fresh alerts.
