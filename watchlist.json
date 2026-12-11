@@ -1980,6 +1980,36 @@
       "timeout": 12,
       "attempts": 1,
       "verification_status": "candidate_pending_runtime"
+    },
+    {
+      "id": "cn-globenewswire",
+      "company": "Canadian National",
+      "url": "https://www.globenewswire.com/en/search/organization/Canadian%2520National%2520Railway",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": false,
+      "allow_headline_links": false,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_runtime",
+      "link_pattern": "/news-release/\\d{4}/\\d{2}/\\d{2}/\\d+/\\d+/en/",
+      "require_freight_context": false,
+      "dedicated_company_release": true
+    },
+    {
+      "id": "iana-press",
+      "company": "IANA",
+      "url": "https://www.intermodal.org/iana-press-releases",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": false,
+      "allow_headline_links": false,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_runtime",
+      "link_pattern": "/article/"
     }
   ],
   "port_operations_enabled": true,
