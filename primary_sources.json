@@ -1223,6 +1223,25 @@
       "verification_sample_title": "Chinese New Year 2027 Arrives Early: Is Your Supply Chain Ready?"
     },
     {
+      "url": "https://www.stgusa.com/alerts/",
+      "kind": "html",
+      "role": "news",
+      "id": "stg-logistics-customer-alerts",
+      "company": "STG Logistics",
+      "aliases": [
+        "STG Logistics"
+      ],
+      "enabled": true,
+      "require_freight_context": true,
+      "track_updates": false,
+      "selector": "article a[href]",
+      "link_pattern": "^/alerts/[a-z0-9]+(?:-[a-z0-9]+)*/?$",
+      "strict_source_host": true,
+      "publication_schema": "stg_alert_webpage",
+      "source_label": "STG Logistics customer advisory — terminal impact not independently confirmed",
+      "material_headline_regex": "(?:\\b(?:terminal|port|rail|gate|intermodal|drayage|container)\\b.{0,100}\\b(?:outages?|clos(?:ed|ure|ures)|suspend(?:ed|s)?|suspension|disruptions?|interruptions?|delays?|restrictions?|resumes?|reopen(?:s|ed|ing)?)\\b|\\b(?:outages?|clos(?:ed|ure|ures)|suspend(?:ed|s)?|suspension|disruptions?|interruptions?|delays?|restrictions?|resumes?|reopen(?:s|ed|ing)?)\\b.{0,100}\\b(?:terminal|port|rail|gate|intermodal|drayage|container)s?\\b)"
+    },
+    {
       "url": "https://info.lynden.com/blog/rss.xml",
       "kind": "rss",
       "role": "news",
@@ -6147,7 +6166,8 @@
       "source_ids": [
         "stg-logistics-d3e8f632",
         "stg-logistics-eabf0cf8",
-        "stg-logistics-b00f3f8d"
+        "stg-logistics-b00f3f8d",
+        "stg-logistics-customer-alerts"
       ],
       "status": "direct_sources_verified",
       "note": "",

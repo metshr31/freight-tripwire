@@ -662,7 +662,10 @@ def run(cfg, dry_run=False):
                         hosts = {urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.")}
                         if isinstance(is_html, dict):
                             hosts.update(is_html.get("allowed_hosts", []))
-                        resolve_publication_time(item, fetch, hosts)
+                        if item.get("publication_schema"):
+                            resolve_publication_time(item, fetch, hosts, schema=item["publication_schema"])
+                        else:
+                            resolve_publication_time(item, fetch, hosts)
                         reason = freshness_verdict(item, max_age)
                     if reason != "fresh":
                         hold_reason = reason
