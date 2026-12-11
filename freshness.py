@@ -37,15 +37,26 @@ def verdict(item, minutes=120, at=None):
     return "fresh" if age <= minutes * 60 else "stale"
 
 
-def publication_from_page(payload, target_url=None):
+def publication_from_page(payload, target_url=None, *, allow_date_only=False):
     """Use explicit publisher timestamps, never footer dates or dateModified."""
+    def usable(value):
+        if timestamp(value):
+            return True
+        if allow_date_only and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value or "")):
+            try:
+                datetime.fromisoformat(value)
+                return True
+            except ValueError:
+                pass
+        return False
+
     soup = BeautifulSoup(payload, "html.parser")
     for selector in ['meta[property="article:published_time"]', 'meta[name="datePublished"]',
                      'meta[itemprop="datePublished"]', 'time[itemprop="datePublished"][datetime]']:
         tag = soup.select_one(selector)
         if tag:
             value = tag.get("content") or tag.get("datetime")
-            if timestamp(value):
+            if usable(value):
                 return value
     def same_document(value):
         if not target_url or not value:
@@ -64,7 +75,7 @@ def publication_from_page(payload, target_url=None):
                 if not same_document(node.get("url") or node.get("mainEntityOfPage") or node.get("@id")):
                     return None
                 value = node.get("datePublished")
-                if timestamp(value):
+                if usable(value):
                     return value
             for key, value in node.items():
                 if key in {"relatedLink", "isRelatedTo", "mentions", "itemListElement", "hasPart"}:
@@ -88,7 +99,7 @@ def publication_from_page(payload, target_url=None):
     return None
 
 
-def resolve(item, fetch, allowed_hosts):
+def resolve(item, fetch, allowed_hosts, *, allow_date_only=False):
     url = item.get("link", "")
     # A homepage's own publication date does not date each inline notice on it.
     if url.rstrip("/") == item.get("source", "").rstrip("/"):
@@ -97,7 +108,7 @@ def resolve(item, fetch, allowed_hosts):
     if host not in allowed_hosts or urlsplit(url).path.lower().endswith((".pdf", ".zip")):
         return False
     try:
-        value = publication_from_page(fetch(url, timeout=4, attempts=1), url)
+        value = publication_from_page(fetch(url, timeout=4, attempts=1), url, allow_date_only=allow_date_only)
     except Exception:
         return False
     if value:
