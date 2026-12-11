@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-11",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 18,
+    "expected_slots_so_far": 19,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 18,
+    "successful_slots": 19,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-11T18:41:17.372769+00:00",
+  "generated_at": "2026-12-11T19:00:57.560590+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-11T19:00:45+00:00",
+      "id": "27219dce19df63239a6dd6d7",
+      "original_url": "https://blet.org/news/if-you-cant-make-it-fake-it-support-for-proposed-merger-questioned-by-stb-after-some-supporters-say-they-did-not-prepare-or-authorize-statements/",
+      "priority": "P1",
+      "published_at": "2026-12-11T18:51:11+00:00",
+      "source": "https://ble-t.org/feed/",
+      "title": "If you can’t make it, fake it — support for proposed merger questioned by STB after some “supporters” say they did not prepare or authorize statements",
+      "url": "https://blet.org/news/if-you-cant-make-it-fake-it-support-for-proposed-merger-questioned-by-stb-after-some-supporters-say-they-did-not-prepare-or-authorize-statements/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-11T13:20:38+00:00",
       "id": "2d8e8fde787a66d46c04fa46",
@@ -127,16 +138,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-11T18:41:17+00:00",
+    "checked_at": "2026-12-11T19:00:57+00:00",
     "counts": {
-      "backoff_sources": 96,
-      "checked_sources": 330,
+      "backoff_sources": 99,
+      "checked_sources": 327,
       "manual_repair_sources": 29,
       "quarantined_sources": 84,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 3,
-      "successful_sources": 327,
+      "source_errors": 17,
+      "successful_sources": 310,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
