@@ -97,7 +97,8 @@ def coverage(health, latest):
             "counts": {k: health.get(k) for k in COUNTS},
             "policy_exclusions": excluded,
             "repeat_failure_counts": dict(sorted(failures.items())),
-            "freshness_holds": dict(health.get("freshness_holds", {}))}
+            "freshness_holds": dict(health.get("freshness_holds", {})),
+            "edgar_coverage": health.get("edgar_coverage")}
 
 
 def schedule_report(history, latest, current):

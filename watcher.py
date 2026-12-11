@@ -28,6 +28,7 @@ from freshness import verdict as freshness_verdict, timestamp as publication_tim
 import quarantine
 import port_operations
 import ep724_monitor
+import sec_filings
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
 from research_output import remember_research_item, research_items
@@ -104,7 +105,7 @@ def fetch(url: str, sec=False, timeout=23, data=None, attempts=3, request_header
             raise RuntimeError("SEC_USER_AGENT missing: configure the Actions secret")
         base_headers = {
             "User-Agent": ua,
-            "Accept": "application/atom+xml, application/rss+xml, application/xml, text/html;q=0.9, */*;q=0.7",
+            "Accept": "application/json, application/atom+xml, application/rss+xml, application/xml, text/html;q=0.9, */*;q=0.7",
             "Cache-Control": "no-cache",
         }
     else:
@@ -219,7 +220,8 @@ def rss_items(payload, source):
             "title": normal(fields.get("title", "")),
             "link": (fields.get("link", "") or fields.get("guid", "") or fields.get("id", "")).strip(),
             "summary": normal(fields.get("description", "") or fields.get("summary", "") or fields.get("content", ""))[:1200],
-            "published": fields.get("pubDate", "") or fields.get("published", ""),
+            "published": fields.get("pubDate", "") or fields.get("published", "")
+                         or (fields.get("updated", "") if local == "entry" and sec_filings.sec_host(source) else ""),
             "source": source,
             "community": any(p in source.lower() for p in ("reddit.com", "truckingboards.com")),
         }
@@ -327,6 +329,8 @@ def label_item(item, config):
     text_exclusions = [term for term in config["exclude_terms"] if not DENIED_SOURCE.fullmatch(term)]
     if text_exclusions and matcher(text_exclusions).search(searchable):
         return None
+    if item.get("sec_issuer") and sec_filings.sec_host(item["source"]):
+        return ("P2", item["sec_issuer"], "SEC issuer filing — review contents")
     discovery = item.get("discovery_category")
     if discovery:
         headline = item.get("title", "")
@@ -443,6 +447,7 @@ def log_delivery(entry, label):
 
 def expanded_sources(cfg):
     sources = [("docket:" + cfg["stb_docket_feed"], cfg["stb_docket_feed"], False)]
+    sources.extend(sec_filings.issuer_sources(cfg.get("sec_issuers", [])))
     for url in cfg["rss_feeds"]:
         if "sec.gov" in url:
             # Three overlapping pages reduce but cannot eliminate EDGAR coverage gaps.
@@ -476,6 +481,8 @@ def expanded_sources(cfg):
         raise ValueError("Source IDs must be unique")
     def priority(source):
         sid, _, spec = source
+        if sid.startswith("sec:issuer:"):
+            return 0
         if isinstance(spec, dict):
             if spec.get("discovery_category"):
                 return 4
@@ -489,7 +496,9 @@ def expanded_sources(cfg):
 def collect_source(source):
     source_id, url, is_html = source
     try:
-        if isinstance(is_html, dict):
+        if source_id.startswith("sec:issuer:"):
+            entries = sec_filings.parse(fetch(url, sec=True), is_html, url)
+        elif isinstance(is_html, dict):
             spec = is_html
             body = json.dumps(spec["post_json"]).encode() if spec.get("post_json") is not None else None
             raw = fetch(spec.get("request_url", url),
@@ -542,7 +551,12 @@ def prepare_record(record):
         record.update(status="invalid_link", entry=None)
         return False
     try:
-        entry["resolved_url"] = final_destination(entry["link"], BROWSER_USER_AGENT)
+        agent = BROWSER_USER_AGENT
+        if sec_filings.sec_host(entry["link"]):
+            agent = os.environ.get("SEC_USER_AGENT", "").strip()
+            if not agent:
+                return False
+        entry["resolved_url"] = final_destination(entry["link"], agent)
     except ExcludedSource:
         record.update(status="excluded", entry=None)
         return False
@@ -593,9 +607,10 @@ def run(cfg, dry_run=False):
     timestamp_lookups = 0
     max_age = cfg.get("max_alert_age_minutes", 120)
     source_specs = expanded_sources(cfg)
-    if not os.environ.get("SEC_USER_AGENT", "").strip():
-        LOG.info("SEC_USER_AGENT not configured; skipping sec:* EDGAR checks")
-        source_specs = [s for s in source_specs if not s[0].startswith("sec:")]
+    edgar_configured = bool(os.environ.get("SEC_USER_AGENT", "").strip())
+    edgar_ids = {sid for sid, _, _ in source_specs if sid.startswith("sec:")}
+    if edgar_ids and not edgar_configured:
+        LOG.warning("EDGAR coverage gap: SEC_USER_AGENT not configured; %s SEC checks skipped", len(edgar_ids))
     quarantine_registry = load_json(BASE / "source_quarantine.json", {}).get("sources", {})
     for sid, url, spec in source_specs:
         h = sources.setdefault(sid, {"seeded": False, "failures": 0})
@@ -603,7 +618,16 @@ def run(cfg, dry_run=False):
         if isinstance(spec, dict):
             h.update({"company": spec["company"], "role": spec["role"], "url": url,
                       "kind": spec["kind"], "country": spec.get("country"), "modes": spec.get("modes", [])})
-    due_specs = [s for s in source_specs if quarantine.due(sources[s[0]], time.time())]
+    for sid in edgar_ids:
+        if edgar_configured:
+            sources[sid].pop("coverage_skip", None)
+        else:
+            sources[sid]["coverage_skip"] = "SEC_USER_AGENT not configured"
+    due_specs = [s for s in source_specs
+                 if (edgar_configured or s[0] not in edgar_ids)
+                 and quarantine.due(sources[s[0]], time.time())]
+    edgar_checked = {sid for sid, _, _ in due_specs if sid in edgar_ids}
+    edgar_succeeded = set()
     delivered = 0
     push_failed = False
     for (source_id, url, is_html), (entries, error) in collect_completed(due_specs):
@@ -617,6 +641,8 @@ def run(cfg, dry_run=False):
             source_count += 1
             health.pop("excluded_by_policy", None)
             health.update({"last_success": now(), "last_count": len(entries), "failures": 0, "error": "", "next_check_epoch": 0})
+            if source_id in edgar_ids:
+                edgar_succeeded.add(source_id)
             if isinstance(is_html, dict):
                 health.update({"company": is_html["company"], "role": is_html["role"], "url": url, "kind": is_html["kind"],
                                "country": is_html.get("country"), "modes": is_html.get("modes", [])})
@@ -818,7 +844,12 @@ def run(cfg, dry_run=False):
                          for mode, b in modes.items()} for country, modes in regional.items()}
     port_health = port_operations.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("port_operations_enabled", False) else {}
     ep724_health = ep724_monitor.run(state, fetch, publish, log_delivery, dry_run=dry_run) if cfg.get("ep724_enabled", False) else {}
+    edgar_coverage = {"configured": edgar_configured, "registered": len(edgar_ids),
+                      "checked": len(edgar_checked), "successful": len(edgar_succeeded),
+                      "skipped_missing_contact": 0 if edgar_configured else len(edgar_ids),
+                      "sources_not_verified_this_run": sorted(edgar_ids - edgar_succeeded)}
     health_doc = {"last_run_utc": now(), "regional_coverage": regional,
+                  "edgar_coverage": edgar_coverage,
                   "ep724": ep724_health,
                   "port_operations": port_health,
                   "freshness_holds": freshness_holds, "unresolved_destinations": unresolved_destinations, "max_alert_age_minutes": max_age, "successful_sources": source_count,
@@ -826,7 +857,7 @@ def run(cfg, dry_run=False):
                   "notification_batches_sent": delivered, "source_errors": len(errors), "sources": active_sources,
                   "quarantined_sources": sum(bool(h.get("quarantined")) for h in active_sources.values()),
                   "manual_repair_sources": sum(h.get("retry_policy") == "manual" for h in active_sources.values()),
-                  "checked_sources": len(due_specs), "backoff_sources": len(source_specs) - len(due_specs),
+                  "checked_sources": len(due_specs), "backoff_sources": len(source_specs) - len(due_specs) - edgar_coverage["skipped_missing_contact"],
                   "elapsed_seconds": round(time.monotonic() - started, 2),
                   "primary_sources": sum(s[0].startswith("primary:") for s in source_specs),
                   "primary_sources_successful": sum(sid.startswith("primary:") and h.get("failures") == 0 and h.get("seeded") and not h.get("quarantined") for sid, h in active_sources.items()),

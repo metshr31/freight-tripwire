@@ -137,3 +137,9 @@ controlStyles:
       - Text=Recommended
 ```
 </details>
+
+### Restore EDGAR filing checks
+
+Set the repository's **Actions secret** `SEC_USER_AGENT` under **Settings → Secrets and variables → Actions**. The value should identify the application and a real monitored contact email, as described by the [SEC fair-access guidance](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data). Use a contact authorized for this purpose; do not commit it to the repo. No SEC API key is required.
+
+Tripwire checks the existing market-wide 8-K feed and, independently, Hub Group's official SEC submissions feed for 8-K, 10-K, 10-Q and late-filing notices. Both routes use the same filing index link to avoid duplicate alerts. A new source starts with a quiet baseline. After setup, confirm the next routine run's `daily_operations.json` shows EDGAR sources checked successfully, not just a green workflow. A missing contact is explicitly counted as skipped coverage, not a successful scan.
