@@ -507,6 +507,11 @@ def collect_source(source):
                                 community=spec["discovery_category"] == "community")
             else:
                 entries = decorate_primary(items, spec)
+                if spec.get("observe_releases"):
+                    hosts = {urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.")}
+                    # The publisher’s featured latest item may only date its detail page.
+                    for item in [item for item in entries if not item.get("published")][:1]:
+                        resolve_publication_time(item, fetch, hosts, allow_date_only=True)
         elif is_html:
             entries = load_official_stb(url)
         elif "businesswire.com/newsroom/" in url:
@@ -615,6 +620,22 @@ def run(cfg, dry_run=False):
             if isinstance(is_html, dict):
                 health.update({"company": is_html["company"], "role": is_html["role"], "url": url, "kind": is_html["kind"],
                                "country": is_html.get("country"), "modes": is_html.get("modes", [])})
+                if is_html.get("observe_releases"):
+                    # Preserve the public observations, independently of alert eligibility.
+                    # A date-only release is not considered fresh by the push gate.
+                    observed = {item["link"]: item for item in health.get("observed_releases", [])}
+                    for item in entries:
+                        if not excluded_entry(item):
+                            previous = observed.get(item["link"], {})
+                            observed[item["link"]] = {
+                                "title": item["title"], "link": item["link"],
+                                "published": item.get("published") or previous.get("published") or None,
+                                "last_observed_at": health["last_success"],
+                            }
+                    health["observed_releases"] = sorted(
+                        observed.values(), key=lambda item: (item["last_observed_at"], item["published"] or ""),
+                        reverse=True,
+                    )[:20]
             for item in entries:
                 if excluded_entry(item):
                     continue

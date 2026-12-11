@@ -5718,6 +5718,25 @@
         "truckload",
         "LTL"
       ]
+    },
+    {
+      "id": "tql-press-releases",
+      "company": "Total Quality Logistics",
+      "aliases": [
+        "Total Quality Logistics",
+        "TQL"
+      ],
+      "url": "https://www.tql.com/about-us/press-releases",
+      "kind": "html",
+      "role": "news",
+      "enabled": true,
+      "track_updates": false,
+      "require_freight_context": true,
+      "source_label": "TQL official press releases",
+      "selector": ".featured-articles .most-recent .recent-article-content a[href], .post .text-holder strong.title a[href]",
+      "card_class": "text-holder",
+      "link_pattern": "^/about-us/press-releases/[^/]+/?$",
+      "observe_releases": true
     }
   ],
   "coverage": [
@@ -7984,6 +8003,15 @@
       ],
       "status": "direct_sources_verified",
       "note": ""
+    },
+    {
+      "company": "Total Quality Logistics",
+      "source_ids": [
+        "tql-press-releases"
+      ],
+      "status": "direct_sources_verified",
+      "note": "Official dated archive and Most Recent press release; date-only releases are recorded without push.",
+      "official_homepage": "https://www.tql.com/"
     }
   ],
   "limits": [
