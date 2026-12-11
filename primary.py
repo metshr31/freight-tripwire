@@ -44,6 +44,13 @@ def html_items(payload, spec):
             continue
         url = urljoin(spec["url"], href)
         p = urlsplit(url)
+        # Only normalize a known case-insensitive locale prefix when enabled;
+        # source article slugs may be case-sensitive.
+        if spec.get("canonical_locale_prefix"):
+            prefix = spec["canonical_locale_prefix"]
+            if p.path.lower().startswith(prefix):
+                p = p._replace(path=prefix + p.path[len(prefix):])
+                url = urlunsplit(p)
         if p.scheme not in {"http", "https"} or REJECT.search(url):
             continue
         if p.netloc.lower().removeprefix("www.") not in allowed_hosts:
@@ -58,6 +65,10 @@ def html_items(payload, spec):
             continue
         if p.path.lower().endswith("/default.aspx") and "details" not in p.path.lower():
             continue
+        if spec.get("headline_selector"):
+            headline = anchor.select_one(spec["headline_selector"])
+            if headline is None:
+                continue
         title = clean((headline or anchor).get_text(" ", strip=True)).strip(" >›»→…")
         card = anchor.find_parent(["article", "li"]) or anchor.parent
         if spec.get("card_class"):
@@ -88,6 +99,12 @@ def html_items(payload, spec):
             date = card.find("time")
             if date:
                 published = date.get("datetime") or clean(date.get_text(" "))
+        if not published and spec.get("date_selector"):
+            date = anchor.select_one(spec["date_selector"])
+            if date:
+                # Preserve source date precision; the publisher article may
+                # independently expose a timezone-qualified timestamp.
+                published = date.get("datetime") or clean(date.get_text(" ")).split(" | ", 1)[0]
         item = {"title": title, "summary": summary, "link": canonical(url),
                 "published": published, "source": spec["url"], "community": False}
         key = canonical(url)
@@ -105,6 +122,11 @@ def decorate(items, spec):
         item.update({"primary_company": spec["company"], "primary_role": spec["role"],
                      "primary_source_id": spec["id"], "require_freight_context": spec.get("require_freight_context", False),
                      "primary_source_label": spec.get("source_label", "Official company source")})
+        if spec.get("title_dedupe_group"):
+            item["title_dedupe_group"] = spec["title_dedupe_group"]
+        if spec.get("material_headline_regex"):
+            item["source_material_headline"] = bool(
+                re.search(spec["material_headline_regex"], item["title"], re.I))
         if spec.get("track_updates"):
             # Updates at an unchanged advisory URL must remain detectable.
             # Use exact headline/summary, never a relative-time label or fetch timestamp.
