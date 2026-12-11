@@ -7,6 +7,9 @@
     "https://www.stb.gov/proceedings-actions/environmental-comments/",
     "https://www.stb.gov/proceedings-actions/filings/?action=stb_hook_table_filings&current-page=1&per-page=50&sort-by=&sort-order="
   ],
+  "sec_issuers": [
+    {"cik": "0000940942", "company": "Hub Group"}
+  ],
   "rss_feeds": [
     "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=8-K&company=&dateb=&owner=include&start=0&count=100&output=atom",
     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=surface-transportation-board",

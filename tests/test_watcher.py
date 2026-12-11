@@ -160,12 +160,17 @@ class WatcherSecAndConfigTests(unittest.TestCase):
                     )
                 ],
             ), self.assertLogs("freight-tripwire", level=logging.INFO) as logs:
-                rc = watcher.run(dict(cfg, ep724_enabled=False, port_operations_enabled=False), dry_run=True)
+                rc = watcher.run(dict(cfg, ep724_enabled=False, port_operations_enabled=False))
+                health = watcher.load_json(health_path, {})
 
         self.assertEqual(rc, 0)
+        self.assertEqual(health["edgar_coverage"]["skipped_missing_contact"], 3)
+        self.assertEqual(health["edgar_coverage"]["checked"], 0)
+        self.assertEqual(health["source_count"], 4)
+        self.assertEqual(health["backoff_sources"], 0)
         sec_info = [m for m in logs.output if "SEC_USER_AGENT" in m]
         self.assertEqual(len(sec_info), 1)
-        self.assertNotIn("WARNING", sec_info[0])
+        self.assertIn("WARNING", sec_info[0])
 
     def test_dead_community_feeds_removed_from_watchlist(self):
         cfg = watcher.load_json(watcher.WATCHLIST_FILE, None)
