@@ -1,16 +1,71 @@
 {
   "cadence": {
-    "date_et": "2026-12-10",
+    "date_et": "2026-12-11",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 34,
+    "expected_slots_so_far": 1,
     "failed_slots": 0,
-    "status": "final_slot_recorded",
-    "successful_slots": 34,
+    "status": "in_progress",
+    "successful_slots": 1,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-11T00:01:24.915187+00:00",
+  "generated_at": "2026-12-11T13:01:21.712216+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-11T13:00:39+00:00",
+      "id": "d99a62fc389a98e3b81d7148",
+      "original_url": "https://www.maersk.com/news/articles/2026/12/11/heavy-load-surcharge-hws-china-brazil-argentina-uruguay-x4fs",
+      "priority": "P2",
+      "published_at": "2026-12-11T11:11:00+00:00",
+      "source": "https://www.maersk.com/news",
+      "title": "Revision of Heavy Load Surcharge (HWS) – China to Brazil, Argentina, and Uruguay (X4FS)",
+      "url": "https://www.maersk.com/news/articles/2026/12/11/heavy-load-surcharge-hws-china-brazil-argentina-uruguay-x4fs",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-11T13:00:38+00:00",
+      "id": "fd2d2c217f99797f6d379c08",
+      "original_url": "https://www.maersk.com/news/articles/2026/12/11/heavy-load-surcharge-hws-far-east-asia-west-coast-south-america-central-america-caribbean-c1e",
+      "priority": "P2",
+      "published_at": "2026-12-11T11:48:00+00:00",
+      "source": "https://www.maersk.com/news",
+      "title": "Revision of Heavy Load Surcharge (HWS) – Far East Asia to West Coast South America, Central America and Caribbean (C1E)",
+      "url": "https://www.maersk.com/news/articles/2026/12/11/heavy-load-surcharge-hws-far-east-asia-west-coast-south-america-central-america-caribbean-c1e",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-11T13:00:37+00:00",
+      "id": "f55d0a8826dd2fbb185e8efa",
+      "original_url": "https://www.maersk.com/news/articles/2026/12/11/lcl-emissions-surcharge-ems-ess-q1",
+      "priority": "P2",
+      "published_at": "2026-12-11T11:59:00+00:00",
+      "source": "https://www.maersk.com/news",
+      "title": "Emissions Surcharge (EMS/ESS) for LCL shipments",
+      "url": "https://www.maersk.com/news/articles/2026/12/11/lcl-emissions-surcharge-ems-ess-q1",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-11T13:00:36+00:00",
+      "id": "879a2e226205f38f1051681b",
+      "original_url": "https://www.maersk.com/news/articles/2026/12/11/neosamba-winter-schedule-southampton-omission",
+      "priority": "P2",
+      "published_at": "2026-12-11T11:27:00+00:00",
+      "source": "https://www.maersk.com/news",
+      "title": "Customer Advisory – NEOSAMBA winter schedule East Coast South America from/to Europe",
+      "url": "https://www.maersk.com/news/articles/2026/12/11/neosamba-winter-schedule-southampton-omission",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-11T13:00:36+00:00",
+      "id": "751f2315c7280d8e6efcf293",
+      "original_url": "https://www.maersk.com/news/articles/2026/12/11/serbia-rail-service-disruption-rijeka-belgrade",
+      "priority": "P1",
+      "published_at": "2026-12-11T12:48:00+00:00",
+      "source": "https://www.maersk.com/news",
+      "title": "Rail Service Disruption in Serbia",
+      "url": "https://www.maersk.com/news/articles/2026/12/11/serbia-rail-service-disruption-rijeka-belgrade",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-10T22:20:41+00:00",
       "id": "77b6a310cc69b1dafaa470f0",
@@ -61,19 +116,22 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-11T00:01:24+00:00",
+    "checked_at": "2026-12-11T13:01:21+00:00",
     "counts": {
-      "backoff_sources": 97,
-      "checked_sources": 325,
+      "backoff_sources": 95,
+      "checked_sources": 329,
       "manual_repair_sources": 29,
       "quarantined_sources": 84,
       "queued_alerts": 0,
-      "source_count": 422,
+      "source_count": 424,
       "source_errors": 3,
-      "successful_sources": 322,
+      "successful_sources": 326,
       "unresolved_destinations": 0
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "stale": 2,
+      "unverified_publication_time": 1
+    },
     "policy_exclusions": 0,
     "state": "incomplete"
   }
