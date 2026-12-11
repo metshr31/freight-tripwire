@@ -16,7 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import xml.etree.ElementTree as ET
@@ -185,6 +185,18 @@ def item_key(entry):
     return hashlib.sha256(seed.encode("utf-8")).hexdigest()[:24]
 
 
+def issuer_title_key(entry):
+    """An extra short-window fingerprint for opt-in cross-posted releases."""
+    group = entry.get("title_dedupe_group")
+    if not group:
+        return None
+    # Split letters and digits from punctuation without changing the stored headline.
+    title = " ".join(re.findall(r"[^\W_]+", (entry.get("title") or "").casefold()))
+    if not title:
+        return None
+    return hashlib.sha256((group + "|" + title).encode("utf-8")).hexdigest()[:24]
+
+
 def rss_items(payload, source):
     """Parse RSS 2 / RDF RSS / Atom without assuming one feed vendor's layout."""
     root = ET.fromstring(payload)
@@ -348,7 +360,7 @@ def label_item(item, config):
     event = matcher(config["material_event_keywords"]).search(searchable)
     freight = matcher(config.get("freight_context_keywords", [])).search(searchable)
     if item.get("primary_company"):
-        if item.get("require_freight_context") and not freight:
+        if item.get("require_freight_context") and not (freight or item.get("source_material_headline")):
             return None
         name = item["primary_company"]
         source_label = item.get("primary_source_label", "Official company source")
@@ -361,7 +373,7 @@ def label_item(item, config):
         # in the headline; service notices retain their body-level signals.
         if headline_urgent or (service and urgent):
             return ("P1", name, source_label)
-        if service or matcher(config["material_event_keywords"]).search(headline):
+        if service or item.get("source_material_headline") or matcher(config["material_event_keywords"]).search(headline):
             return ("P2", name, source_label)
         return None
     is_sec = "sec.gov" in item.get("source", "")
@@ -561,6 +573,11 @@ def run(cfg, dry_run=False):
     if state.get("version") != 2:
         raise ValueError("Unsupported seen_items.json version; do not silently discard history")
     seen, sources = state["seen"], state["sources"]
+    title_cutoff = datetime.now(UTC) - timedelta(days=7)
+    issuer_titles = {
+        k: v for k, v in state.get("issuer_title_seen", {}).items()
+        if (publication_timestamp(v) or datetime.min.replace(tzinfo=UTC)) >= title_cutoff
+    }
     source_count = 0
     new_count = 0
     errors = []
@@ -602,7 +619,17 @@ def run(cfg, dry_run=False):
                 if excluded_entry(item):
                     continue
                 key = item_key(item)
-                if key in seen:
+                title_key = issuer_title_key(item)
+                old = seen.get(key)
+                if old:
+                    # Seed the opt-in alias from prior real alerts, without
+                    # changing the existing canonical item key or baselines.
+                    if title_key and old.get("status") in {"sent", "pending"}:
+                        first = publication_timestamp(old.get("first_seen"))
+                        if first and first >= title_cutoff:
+                            issuer_titles.setdefault(title_key, old["first_seen"])
+                    continue
+                if title_key in issuer_titles:
                     continue
                 total += 1
                 label = label_item(item, cfg)
@@ -627,6 +654,8 @@ def run(cfg, dry_run=False):
                     record["freshness_hold"] = hold_reason
                 seen[key] = record
                 if health["seeded"] and label:
+                    if title_key:
+                        issuer_titles[title_key] = record["first_seen"]
                     queue.append((key, record))
                     new_count += 1
                     # Notify on a direct company update as soon as it is parsed.
@@ -740,6 +769,8 @@ def run(cfg, dry_run=False):
         for k in eligible[:max(0, len(seen) - MAX_SEEN)]:
             del seen[k]
     state["last_run_utc"] = now()
+    if issuer_titles or "issuer_title_seen" in state:
+        state["issuer_title_seen"] = issuer_titles
     covered_names = set()
     for sid, _, spec in source_specs:
         h = sources[sid]

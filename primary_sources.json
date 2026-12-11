@@ -2721,7 +2721,50 @@
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
       "verification_entry_count": 10,
-      "verification_sample_title": "C.H. Robinson Increases Quarterly Cash Dividend"
+      "verification_sample_title": "C.H. Robinson Increases Quarterly Cash Dividend",
+      "title_dedupe_group": "ch-robinson-issuer"
+    },
+    {
+      "url": "https://www.chrobinson.com/en-us/resources/blog/",
+      "kind": "html",
+      "role": "news",
+      "id": "c-h-robinson-blog",
+      "company": "C.H. Robinson",
+      "aliases": [
+        "C.H. Robinson",
+        "CH Robinson"
+      ],
+      "enabled": true,
+      "track_updates": false,
+      "require_freight_context": true,
+      "source_label": "C.H. Robinson official blog",
+      "selector": ".chrBlogs_headerBlogs a[href]",
+      "headline_selector": ".chrBlogs_blogCard__title",
+      "date_selector": ".chrBlogs_blogCard__author__timing",
+      "link_pattern": "^/en-us/resources/blog/[^/]+/?$",
+      "material_headline_regex": "\\b(?:freight|transportation|shipping|supply chains?)\\b.{0,70}\\b(?:markets?|capacity|rates?|forecast|outlook|trends?|trade policy)\\b|\\b(?:consumer trends?|forecast|outlook)\\b.{0,80}\\b(?:freight|transportation|shipping|supply chains?)\\b",
+      "canonical_locale_prefix": "/en-us/"
+    },
+    {
+      "url": "https://www.chrobinson.com/en-us/about-us/newsroom/",
+      "kind": "html",
+      "role": "news",
+      "id": "c-h-robinson-global-newsroom",
+      "company": "C.H. Robinson",
+      "aliases": [
+        "C.H. Robinson",
+        "CH Robinson"
+      ],
+      "enabled": true,
+      "track_updates": false,
+      "require_freight_context": true,
+      "source_label": "C.H. Robinson global newsroom",
+      "selector": ".nwr-ln-cards-container a[href]",
+      "headline_selector": ".title",
+      "date_selector": ".metadata .date",
+      "link_pattern": "^/en-us/about-us/newsroom/(?:news|press-releases)/20\\d{2}/[^/]+/?$",
+      "title_dedupe_group": "ch-robinson-issuer",
+      "material_headline_regex": "\\b(?:releases|publishes|issues|updates)\\b.{0,70}\\b(?:edge report|freight markets?|market update|outlook|forecast)\\b"
     },
     {
       "url": "https://investors.gxo.com/rss/news-releases.xml",
@@ -6782,7 +6825,9 @@
     {
       "company": "C.H. Robinson",
       "source_ids": [
-        "c-h-robinson-df033a34"
+        "c-h-robinson-df033a34",
+        "c-h-robinson-blog",
+        "c-h-robinson-global-newsroom"
       ],
       "status": "direct_sources_verified",
       "note": "",
@@ -6791,7 +6836,9 @@
     {
       "company": "CH Robinson",
       "source_ids": [
-        "c-h-robinson-df033a34"
+        "c-h-robinson-df033a34",
+        "c-h-robinson-blog",
+        "c-h-robinson-global-newsroom"
       ],
       "status": "direct_sources_verified",
       "note": "",
