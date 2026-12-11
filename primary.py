@@ -55,6 +55,8 @@ def html_items(payload, spec):
             continue
         if p.netloc.lower().removeprefix("www.") not in allowed_hosts:
             continue
+        if spec.get("strict_source_host") and p.netloc.lower() != urlsplit(spec["url"]).netloc.lower():
+            continue
         headline = anchor.find(["h2", "h3", "h4"]) or anchor.find_parent(["h2", "h3", "h4"])
         if canonical(url) == canonical(spec["url"]):
             continue
@@ -122,6 +124,10 @@ def decorate(items, spec):
         item.update({"primary_company": spec["company"], "primary_role": spec["role"],
                      "primary_source_id": spec["id"], "require_freight_context": spec.get("require_freight_context", False),
                      "primary_source_label": spec.get("source_label", "Official company source")})
+        if spec.get("publication_schema"):
+            item["publication_schema"] = spec["publication_schema"]
+            # This source supplies authoritative time only on the notice itself.
+            item["published"] = ""
         if spec.get("title_dedupe_group"):
             item["title_dedupe_group"] = spec["title_dedupe_group"]
         if spec.get("material_headline_regex"):

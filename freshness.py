@@ -99,7 +99,52 @@ def publication_from_page(payload, target_url=None, *, allow_date_only=False):
     return None
 
 
-def resolve(item, fetch, allowed_hosts, *, allow_date_only=False):
+def stg_notice_time(payload, target_url):
+    """Read exact first-party notice WebPage metadata, not archive or featured items."""
+    def identity(url):
+        if not isinstance(url, str):
+            return None
+        p = urlsplit(url)
+        if (p.scheme != "https" or p.netloc.lower() != "www.stgusa.com" or p.query or p.fragment
+                or not re.fullmatch(r"/alerts/[a-z0-9]+(?:-[a-z0-9]+)*/?", p.path)):
+            return None
+        return p.path.rstrip("/")
+
+    expected = identity(target_url)
+    if expected is None:
+        return None
+    soup = BeautifulSoup(payload, "html.parser")
+    canonicals = soup.select('link[rel="canonical"]')
+    if len(canonicals) != 1 or identity(canonicals[0].get("href")) != expected:
+        return None
+    values = set()
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            root = json.loads(script.string or script.get_text())
+        except (ValueError, TypeError):
+            continue
+        if not isinstance(root, dict):
+            continue
+        graph = root.get("@graph")
+        nodes = [root] + (graph if isinstance(graph, list) else [])
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            types = node.get("@type")
+            if types != "WebPage" and (not isinstance(types, list) or "WebPage" not in types):
+                continue
+            identifiers = [node[k] for k in ("url", "@id") if k in node]
+            if not identifiers or any(identity(value) != expected for value in identifiers):
+                continue
+            published = timestamp(node.get("datePublished"))
+            if published is not None:
+                values.add(published)
+    if len(values) == 1:
+        return values.pop().isoformat()
+    return None
+
+
+def resolve(item, fetch, allowed_hosts, *, allow_date_only=False, schema=None):
     url = item.get("link", "")
     # A homepage's own publication date does not date each inline notice on it.
     if url.rstrip("/") == item.get("source", "").rstrip("/"):
@@ -108,11 +153,18 @@ def resolve(item, fetch, allowed_hosts, *, allow_date_only=False):
     if host not in allowed_hosts or urlsplit(url).path.lower().endswith((".pdf", ".zip")):
         return False
     try:
-        value = publication_from_page(fetch(url, timeout=4, attempts=1), url, allow_date_only=allow_date_only)
+        payload = fetch(url, timeout=4, attempts=1)
+        if schema == "stg_alert_webpage":
+            value = stg_notice_time(payload, url)
+        elif schema is None:
+            value = publication_from_page(payload, url, allow_date_only=allow_date_only)
+        else:
+            return False
     except Exception:
         return False
     if value:
         item["published"] = value
-        item["publication_time_basis"] = "publisher metadata on original page"
+        item["publication_time_basis"] = ("canonical STG WebPage.datePublished" if schema
+                                          else "publisher metadata on original page")
         return True
     return False
