@@ -2,30 +2,45 @@
   "cadence": {
     "date_et": "2026-12-11",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 15,
+    "expected_slots_so_far": 16,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 15,
+    "successful_slots": 16,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-11T17:40:43.756928+00:00",
+  "generated_at": "2026-12-11T18:01:03.259065+00:00",
   "last_scan_status": "success",
   "schema_version": 1,
   "source_coverage": {
-    "checked_at": "2026-12-11T17:40:43+00:00",
+    "checked_at": "2026-12-11T18:01:02+00:00",
     "counts": {
       "backoff_sources": 105,
       "checked_sources": 321,
       "manual_repair_sources": 29,
       "quarantined_sources": 84,
       "queued_alerts": 0,
-      "source_count": 426,
-      "source_errors": 0,
-      "successful_sources": 321,
+      "source_count": 430,
+      "source_errors": 1,
+      "successful_sources": 320,
       "unresolved_destinations": 0
     },
-    "freshness_holds": {},
+    "edgar_coverage": {
+      "checked": 0,
+      "configured": false,
+      "registered": 4,
+      "skipped_missing_contact": 4,
+      "sources_not_verified_this_run": [
+        "sec:0",
+        "sec:100",
+        "sec:200",
+        "sec:issuer:0000940942"
+      ],
+      "successful": 0
+    },
+    "freshness_holds": {
+      "unverified_publication_time": 1
+    },
     "policy_exclusions": 0,
     "repeat_failure_counts": {
       "ACT Research": 1,
@@ -57,7 +72,7 @@
       "NFI": 1,
       "Neovia Logistics": 1,
       "Nolan Transportation": 1,
-      "Other sources": 3,
+      "Other sources": 6,
       "PGT Holdings": 1,
       "Port of Long Beach": 1,
       "Port of Manzanillo": 1,
