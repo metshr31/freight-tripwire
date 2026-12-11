@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-11",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 1,
+    "expected_slots_so_far": 2,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 1,
+    "successful_slots": 2,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-11T13:01:21.712216+00:00",
+  "generated_at": "2026-12-11T13:21:00.974232+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-11T13:20:38+00:00",
+      "id": "2d8e8fde787a66d46c04fa46",
+      "original_url": "https://transportationinsight.com/resources/accessorial-charges-parcel-contract-creep/",
+      "priority": "P2",
+      "published_at": "2026-12-11T13:13:25+00:00",
+      "source": "https://transportationinsight.com/feed/",
+      "title": "Accessorial Charges and Parcel Contract Creep",
+      "url": "https://transportationinsight.com/resources/accessorial-charges-parcel-contract-creep/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-11T13:00:39+00:00",
       "id": "d99a62fc389a98e3b81d7148",
@@ -116,20 +127,19 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-11T13:01:21+00:00",
+    "checked_at": "2026-12-11T13:21:00+00:00",
     "counts": {
-      "backoff_sources": 95,
-      "checked_sources": 329,
+      "backoff_sources": 98,
+      "checked_sources": 326,
       "manual_repair_sources": 29,
       "quarantined_sources": 84,
       "queued_alerts": 0,
       "source_count": 424,
-      "source_errors": 3,
-      "successful_sources": 326,
+      "source_errors": 2,
+      "successful_sources": 324,
       "unresolved_destinations": 0
     },
     "freshness_holds": {
-      "stale": 2,
       "unverified_publication_time": 1
     },
     "policy_exclusions": 0,
