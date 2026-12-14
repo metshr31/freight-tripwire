@@ -1,28 +1,28 @@
 {
   "cadence": {
-    "date_et": "2026-12-11",
+    "date_et": "2026-12-14",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 34,
+    "expected_slots_so_far": 1,
     "failed_slots": 0,
-    "status": "final_slot_recorded",
-    "successful_slots": 34,
+    "status": "in_progress",
+    "successful_slots": 1,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-12T00:01:27.720278+00:00",
+  "generated_at": "2026-12-14T13:01:22.301969+00:00",
   "last_scan_status": "success",
   "schema_version": 1,
   "source_coverage": {
-    "checked_at": "2026-12-12T00:01:27+00:00",
+    "checked_at": "2026-12-14T13:01:21+00:00",
     "counts": {
-      "backoff_sources": 100,
-      "checked_sources": 326,
+      "backoff_sources": 29,
+      "checked_sources": 397,
       "manual_repair_sources": 29,
       "quarantined_sources": 86,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 4,
-      "successful_sources": 322,
+      "source_errors": 48,
+      "successful_sources": 340,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -38,7 +38,9 @@
       ],
       "successful": 0
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "stale": 2
+    },
     "policy_exclusions": 0,
     "repeat_failure_counts": {
       "ACT Research": 1,
