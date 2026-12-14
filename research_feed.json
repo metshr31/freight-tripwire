@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-14",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 1,
+    "expected_slots_so_far": 2,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 1,
+    "successful_slots": 2,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-14T13:01:22.301969+00:00",
+  "generated_at": "2026-12-14T13:21:14.682620+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-14T13:20:32+00:00",
+      "id": "cd6f0bf03e4b458de9d35a02",
+      "original_url": "https://www.wardtlc.com/ward-relocates-chicago-service-center-expanding-capacity-and-warehousing-capabilities",
+      "priority": "P2",
+      "published_at": "2026-12-14T13:00:00+00:00",
+      "source": "https://www.wardtlc.com/ward-tlc-news/",
+      "title": "Ward Relocates Chicago Service Center, Expanding Capacity and Warehousing Capabilities",
+      "url": "https://www.wardtlc.com/ward-relocates-chicago-service-center-expanding-capacity-and-warehousing-capabilities/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-11T19:00:45+00:00",
       "id": "27219dce19df63239a6dd6d7",
@@ -138,16 +149,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-14T13:01:21+00:00",
+    "checked_at": "2026-12-14T13:21:14+00:00",
     "counts": {
-      "backoff_sources": 29,
-      "checked_sources": 397,
+      "backoff_sources": 86,
+      "checked_sources": 340,
       "manual_repair_sources": 29,
       "quarantined_sources": 86,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 48,
-      "successful_sources": 340,
+      "source_errors": 3,
+      "successful_sources": 337,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -163,9 +174,7 @@
       ],
       "successful": 0
     },
-    "freshness_holds": {
-      "stale": 2
-    },
+    "freshness_holds": {},
     "policy_exclusions": 0,
     "state": "incomplete"
   }
