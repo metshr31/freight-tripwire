@@ -88,7 +88,7 @@ def read_counts(out, day, name, row, columns, share_basis=None):
 def rail_tables(d, out):
     for t in d.get("tables", []):
         caption = t.get("caption") or ""
-        total_names = ("Waiting for rail", "Waiting for on-dock rail")
+        total_names = ("Waiting for rail", "Waiting for on-dock rail", "Awaiting on-dock rail")
         history = re.match(r"Last four weeks, Port of (Los Angeles|Long Beach):", caption)
         detailed = re.match(r"By (terminal|railroad), Port of (Los Angeles|Long Beach) \(report of ([^)]+)\)", caption)
         if caption == "Each port's latest report":
