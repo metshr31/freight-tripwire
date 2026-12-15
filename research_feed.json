@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-15",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 6,
+    "expected_slots_so_far": 7,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 6,
+    "successful_slots": 7,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-15T14:41:08.628764+00:00",
+  "generated_at": "2026-12-15T15:00:51.030916+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-15T15:00:39+00:00",
+      "id": "0634d0e495a9a2abdced610a",
+      "original_url": "https://www.portquebec.ca/communique-de-presse/investissement-historique-de-300-millions-le-port-de-quebec-amorce-son-plan-de-modernisation-des-infrastructures-portuaires-grace-a-lappui-du-gouvernement-federal",
+      "priority": "P2",
+      "published_at": "2026-12-15T14:55:00+00:00",
+      "source": "https://www.portquebec.ca/actualites/",
+      "title": "INVESTISSEMENT HISTORIQUE DE 300 MILLIONS $ : LE PORT DE QUÉBEC AMORCE SON PLAN DE MODERNISATION DES INFRASTRUCTURES PORTUAIRES GRÂCE À L’APPUI DU GOUVERNEMENT FÉDÉRAL",
+      "url": "https://www.portquebec.ca/communique-de-presse/investissement-historique-de-300-millions-le-port-de-quebec-amorce-son-plan-de-modernisation-des-infrastructures-portuaires-grace-a-lappui-du-gouvernement-federal/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-14T13:20:32+00:00",
       "id": "cd6f0bf03e4b458de9d35a02",
@@ -149,16 +160,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-15T14:41:08+00:00",
+    "checked_at": "2026-12-15T15:00:50+00:00",
     "counts": {
-      "backoff_sources": 132,
-      "checked_sources": 294,
+      "backoff_sources": 127,
+      "checked_sources": 299,
       "manual_repair_sources": 30,
       "quarantined_sources": 89,
       "queued_alerts": 3,
       "source_count": 430,
       "source_errors": 0,
-      "successful_sources": 294,
+      "successful_sources": 299,
       "unresolved_destinations": 3
     },
     "edgar_coverage": {
@@ -174,9 +185,7 @@
       ],
       "successful": 0
     },
-    "freshness_holds": {
-      "unverified_publication_time": 1
-    },
+    "freshness_holds": {},
     "policy_exclusions": 0,
     "state": "incomplete"
   }
