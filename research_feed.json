@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-15",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 19,
+    "expected_slots_so_far": 20,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 19,
+    "successful_slots": 20,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-15T19:01:35.412442+00:00",
+  "generated_at": "2026-12-15T19:20:49.812936+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-15T19:20:43+00:00",
+      "id": "a8014ba13d29b4d3f97ebe19",
+      "original_url": "https://blet.org/news/freight-rail-traffic-you-dont-need-a-merger-to-capture-traffic/",
+      "priority": "P1",
+      "published_at": "2026-12-15T18:58:00+00:00",
+      "source": "https://ble-t.org/feed/",
+      "title": "Freight rail traffic: You don’t need a merger to capture traffic",
+      "url": "https://blet.org/news/freight-rail-traffic-you-dont-need-a-merger-to-capture-traffic/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-15T15:00:39+00:00",
       "id": "0634d0e495a9a2abdced610a",
@@ -160,16 +171,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-15T19:01:35+00:00",
+    "checked_at": "2026-12-15T19:20:49+00:00",
     "counts": {
-      "backoff_sources": 129,
-      "checked_sources": 297,
+      "backoff_sources": 116,
+      "checked_sources": 310,
       "manual_repair_sources": 31,
       "quarantined_sources": 90,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 2,
-      "successful_sources": 295,
+      "source_errors": 1,
+      "successful_sources": 309,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
