@@ -2,26 +2,26 @@
   "cadence": {
     "date_et": "2026-12-16",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 13,
+    "expected_slots_so_far": 14,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 13,
+    "successful_slots": 14,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-16T17:00:48.518928+00:00",
+  "generated_at": "2026-12-16T17:21:15.302125+00:00",
   "last_scan_status": "success",
   "schema_version": 1,
   "source_coverage": {
-    "checked_at": "2026-12-16T17:00:48+00:00",
+    "checked_at": "2026-12-16T17:21:14+00:00",
     "counts": {
-      "backoff_sources": 122,
-      "checked_sources": 304,
+      "backoff_sources": 121,
+      "checked_sources": 305,
       "manual_repair_sources": 31,
-      "quarantined_sources": 92,
+      "quarantined_sources": 93,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 1,
+      "source_errors": 2,
       "successful_sources": 303,
       "unresolved_destinations": 0
     },
@@ -38,7 +38,9 @@
       ],
       "successful": 0
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "stale": 2
+    },
     "policy_exclusions": 0,
     "repeat_failure_counts": {
       "ACT Research": 1,
@@ -78,7 +80,7 @@
       "Overdrive": 1,
       "Port of Long Beach": 1,
       "Port of Manzanillo": 1,
-      "Port of Montreal": 1,
+      "Port of Montreal": 2,
       "Port of New York and New Jersey": 1,
       "Port of Virginia": 1,
       "Qatar Airways Cargo": 1,
