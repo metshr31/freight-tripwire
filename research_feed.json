@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-17",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 26,
+    "expected_slots_so_far": 27,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 26,
+    "successful_slots": 27,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-17T21:21:48.845226+00:00",
+  "generated_at": "2026-12-17T21:41:11.728120+00:00",
   "items": [
     {
       "captured_at": "2026-12-17T20:00:29+00:00",
@@ -197,17 +197,6 @@
       "title": "NMFC Codes and LTL Freight Class Explained",
       "url": "https://www.redwoodlogistics.com/insights/how-do-nmfc-codes-work",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-10T21:40:30+00:00",
-      "id": "dcfe5e7898423b04db0e9788",
-      "original_url": "https://www.bisontransport.com/customer-advisory/customer-advisory-prairie-winter-storm",
-      "priority": "P2",
-      "published_at": "2026-12-10T21:25:03+00:00",
-      "source": "https://www.bisontransport.com/feed",
-      "title": "Customer Advisory – Prairie Winter Storm",
-      "url": "https://www.bisontransport.com/customer-advisory/customer-advisory-prairie-winter-storm",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -215,15 +204,15 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-17T21:21:48+00:00",
+    "checked_at": "2026-12-17T21:41:11+00:00",
     "counts": {
-      "backoff_sources": 125,
-      "checked_sources": 301,
+      "backoff_sources": 130,
+      "checked_sources": 296,
       "manual_repair_sources": 31,
-      "quarantined_sources": 99,
+      "quarantined_sources": 100,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 6,
+      "source_errors": 1,
       "successful_sources": 295,
       "unresolved_destinations": 0
     },
