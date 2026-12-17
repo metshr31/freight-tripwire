@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-17",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 21,
+    "expected_slots_so_far": 22,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 21,
+    "successful_slots": 22,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-17T19:40:57.614016+00:00",
+  "generated_at": "2026-12-17T20:00:49.838172+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-17T20:00:29+00:00",
+      "id": "458262b1f9797cf3789e7ea0",
+      "original_url": "https://investors.schneider.com/news-events/financial-news/news-details/2026/Schneider-subsidiary-MLS-expands-CNG-fleet-to-nearly-100-trucks/default.aspx",
+      "priority": "P2",
+      "published_at": "2026-12-17T19:51:00+00:00",
+      "source": "https://investors.schneider.com/rss/pressrelease.aspx",
+      "title": "Schneider subsidiary MLS expands CNG fleet to nearly 100 trucks",
+      "url": "https://investors.schneider.com/news-events/financial-news/news-details/2026/Schneider-subsidiary-MLS-expands-CNG-fleet-to-nearly-100-trucks/default.aspx",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-17T19:20:27+00:00",
       "id": "0662f7920909b14ba2c9080a",
@@ -204,16 +215,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-17T19:40:57+00:00",
+    "checked_at": "2026-12-17T20:00:49+00:00",
     "counts": {
-      "backoff_sources": 130,
-      "checked_sources": 296,
+      "backoff_sources": 128,
+      "checked_sources": 298,
       "manual_repair_sources": 31,
       "quarantined_sources": 99,
       "queued_alerts": 0,
       "source_count": 430,
       "source_errors": 0,
-      "successful_sources": 296,
+      "successful_sources": 298,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -229,7 +240,9 @@
       ],
       "successful": 0
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "unverified_publication_time": 1
+    },
     "policy_exclusions": 0,
     "state": "incomplete"
   }
