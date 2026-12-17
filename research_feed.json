@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-17",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 28,
+    "expected_slots_so_far": 29,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 28,
+    "successful_slots": 29,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-17T22:01:00.735015+00:00",
+  "generated_at": "2026-12-17T22:20:55.146184+00:00",
   "items": [
     {
       "captured_at": "2026-12-17T20:00:29+00:00",
@@ -175,28 +175,6 @@
       "title": "Rail Service Disruption in Serbia",
       "url": "https://www.maersk.com/news/articles/2026/12/11/serbia-rail-service-disruption-rijeka-belgrade",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-10T22:20:41+00:00",
-      "id": "77b6a310cc69b1dafaa470f0",
-      "original_url": "https://blet.org/news/railroad-retirement-board-announces-payroll-tax-and-medicare-part-b-changes-for-2027/",
-      "priority": "P2",
-      "published_at": "2026-12-10T21:42:51+00:00",
-      "source": "https://ble-t.org/feed/",
-      "title": "Railroad Retirement Board announces payroll tax and Medicare Part B changes for 2027",
-      "url": "https://blet.org/news/railroad-retirement-board-announces-payroll-tax-and-medicare-part-b-changes-for-2027/",
-      "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-10T22:20:35+00:00",
-      "id": "61d9d3c4a346aee867ffaa57",
-      "original_url": "https://www.redwoodlogistics.com/insights/how-do-nmfc-codes-work",
-      "priority": "P2",
-      "published_at": "2026-12-10T22:00:00+00:00",
-      "source": "https://www.redwoodlogistics.com/insights",
-      "title": "NMFC Codes and LTL Freight Class Explained",
-      "url": "https://www.redwoodlogistics.com/insights/how-do-nmfc-codes-work",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -204,10 +182,10 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-17T22:01:00+00:00",
+    "checked_at": "2026-12-17T22:20:54+00:00",
     "counts": {
-      "backoff_sources": 131,
-      "checked_sources": 295,
+      "backoff_sources": 130,
+      "checked_sources": 296,
       "manual_repair_sources": 31,
       "quarantined_sources": 100,
       "queued_alerts": 0,
@@ -230,7 +208,7 @@
       "successful": 0
     },
     "freshness_holds": {
-      "unverified_publication_time": 1
+      "stale": 1
     },
     "policy_exclusions": 0,
     "state": "incomplete"
