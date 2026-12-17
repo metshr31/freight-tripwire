@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-17",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 9,
+    "expected_slots_so_far": 10,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 9,
+    "successful_slots": 10,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-17T15:41:01.014705+00:00",
+  "generated_at": "2026-12-17T16:01:37.734297+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-17T16:00:50+00:00",
+      "id": "4bee1d767c367b64297d0c24",
+      "original_url": "https://www.bisontransport.com/customer-advisory/customer-advisory-ab-sk-snowfall",
+      "priority": "P2",
+      "published_at": "2026-12-17T14:50:58+00:00",
+      "source": "https://www.bisontransport.com/feed",
+      "title": "Customer Advisory – AB/SK Snowfall",
+      "url": "https://www.bisontransport.com/customer-advisory/customer-advisory-ab-sk-snowfall",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-16T21:20:43+00:00",
       "id": "fc60f895028dec4a9d504879",
@@ -182,16 +193,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-17T15:41:00+00:00",
+    "checked_at": "2026-12-17T16:01:37+00:00",
     "counts": {
-      "backoff_sources": 139,
-      "checked_sources": 287,
+      "backoff_sources": 119,
+      "checked_sources": 307,
       "manual_repair_sources": 31,
       "quarantined_sources": 95,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 1,
-      "successful_sources": 284,
+      "source_errors": 9,
+      "successful_sources": 298,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -207,9 +218,7 @@
       ],
       "successful": 0
     },
-    "freshness_holds": {
-      "unverified_publication_time": 2
-    },
+    "freshness_holds": {},
     "policy_exclusions": 0,
     "state": "incomplete"
   }
