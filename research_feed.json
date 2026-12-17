@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-17",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 19,
+    "expected_slots_so_far": 20,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 19,
+    "successful_slots": 20,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-17T19:01:26.355701+00:00",
+  "generated_at": "2026-12-17T19:20:44.492725+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-17T19:20:27+00:00",
+      "id": "0662f7920909b14ba2c9080a",
+      "original_url": "https://investors.schneider.com/news-events/financial-news/news-details/2026/Schneider-National-Inc--to-report-Fourth-Quarter-2026-Earnings-on-January-28-2027/default.aspx",
+      "priority": "P2",
+      "published_at": "2026-12-17T19:14:00+00:00",
+      "source": "https://investors.schneider.com/rss/pressrelease.aspx",
+      "title": "Schneider National, Inc. to report Fourth Quarter 2026 Earnings on January 28, 2027",
+      "url": "https://investors.schneider.com/news-events/financial-news/news-details/2026/Schneider-National-Inc--to-report-Fourth-Quarter-2026-Earnings-on-January-28-2027/default.aspx",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-17T16:20:48+00:00",
       "id": "a72e433972bd8d8c39edb3f7",
@@ -193,16 +204,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-17T19:01:26+00:00",
+    "checked_at": "2026-12-17T19:20:44+00:00",
     "counts": {
-      "backoff_sources": 129,
-      "checked_sources": 297,
+      "backoff_sources": 130,
+      "checked_sources": 296,
       "manual_repair_sources": 31,
       "quarantined_sources": 99,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 4,
-      "successful_sources": 293,
+      "source_errors": 1,
+      "successful_sources": 295,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
