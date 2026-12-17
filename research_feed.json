@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-17",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 10,
+    "expected_slots_so_far": 11,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 10,
+    "successful_slots": 11,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-17T16:01:37.734297+00:00",
+  "generated_at": "2026-12-17T16:20:57.161679+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-17T16:20:48+00:00",
+      "id": "a72e433972bd8d8c39edb3f7",
+      "original_url": "https://blet.org/news/division-269-honors-retirees-at-59th-annual-dinner-dance/",
+      "priority": "P1",
+      "published_at": "2026-12-17T16:04:11+00:00",
+      "source": "https://ble-t.org/feed/",
+      "title": "Division 269 honors retirees at 59th annual Dinner Dance",
+      "url": "https://blet.org/news/division-269-honors-retirees-at-59th-annual-dinner-dance/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-17T16:00:50+00:00",
       "id": "4bee1d767c367b64297d0c24",
@@ -193,15 +204,15 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-17T16:01:37+00:00",
+    "checked_at": "2026-12-17T16:20:56+00:00",
     "counts": {
-      "backoff_sources": 119,
-      "checked_sources": 307,
+      "backoff_sources": 128,
+      "checked_sources": 298,
       "manual_repair_sources": 31,
       "quarantined_sources": 95,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 9,
+      "source_errors": 0,
       "successful_sources": 298,
       "unresolved_destinations": 0
     },
