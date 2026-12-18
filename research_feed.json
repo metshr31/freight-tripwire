@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-18",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 19,
+    "expected_slots_so_far": 20,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 19,
+    "successful_slots": 20,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-18T19:00:44.085833+00:00",
+  "generated_at": "2026-12-18T19:20:47.198857+00:00",
   "items": [
     {
       "captured_at": "2026-12-18T15:00:49+00:00",
@@ -120,17 +120,6 @@
       "title": "Ward Relocates Chicago Service Center, Expanding Capacity and Warehousing Capabilities",
       "url": "https://www.wardtlc.com/ward-relocates-chicago-service-center-expanding-capacity-and-warehousing-capabilities/",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-11T19:00:45+00:00",
-      "id": "27219dce19df63239a6dd6d7",
-      "original_url": "https://blet.org/news/if-you-cant-make-it-fake-it-support-for-proposed-merger-questioned-by-stb-after-some-supporters-say-they-did-not-prepare-or-authorize-statements/",
-      "priority": "P1",
-      "published_at": "2026-12-11T18:51:11+00:00",
-      "source": "https://ble-t.org/feed/",
-      "title": "If you can’t make it, fake it — support for proposed merger questioned by STB after some “supporters” say they did not prepare or authorize statements",
-      "url": "https://blet.org/news/if-you-cant-make-it-fake-it-support-for-proposed-merger-questioned-by-stb-after-some-supporters-say-they-did-not-prepare-or-authorize-statements/",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -138,7 +127,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-18T19:00:43+00:00",
+    "checked_at": "2026-12-18T19:20:46+00:00",
     "counts": {
       "backoff_sources": 143,
       "checked_sources": 283,
