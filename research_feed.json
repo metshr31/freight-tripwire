@@ -1,16 +1,27 @@
 {
   "cadence": {
-    "date_et": "2026-12-18",
+    "date_et": "2026-12-21",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 34,
+    "expected_slots_so_far": 1,
     "failed_slots": 0,
-    "status": "final_slot_recorded",
-    "successful_slots": 34,
+    "status": "in_progress",
+    "successful_slots": 1,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-19T00:00:55.340326+00:00",
+  "generated_at": "2026-12-21T13:01:26.941898+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-21T13:00:50+00:00",
+      "id": "b03582940ead367769e69d64",
+      "original_url": "https://www.logisticsplus.com/logistics-plus-opens-new-office-in-milan-italy/",
+      "priority": "P2",
+      "published_at": "2026-12-21T12:00:17+00:00",
+      "source": "https://www.logisticsplus.com/feed/",
+      "title": "Logistics Plus Opens New Office in Milan, Italy",
+      "url": "https://www.logisticsplus.com/logistics-plus-opens-new-office-in-milan-italy/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-18T15:00:49+00:00",
       "id": "08be2a2c005f0e8f52571c4d",
@@ -127,16 +138,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-19T00:00:55+00:00",
+    "checked_at": "2026-12-21T13:01:26+00:00",
     "counts": {
-      "backoff_sources": 147,
-      "checked_sources": 279,
+      "backoff_sources": 31,
+      "checked_sources": 395,
       "manual_repair_sources": 31,
-      "quarantined_sources": 125,
+      "quarantined_sources": 126,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 1,
-      "successful_sources": 278,
+      "source_errors": 52,
+      "successful_sources": 298,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -152,7 +163,10 @@
       ],
       "successful": 0
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "stale": 1,
+      "unverified_publication_time": 5
+    },
     "policy_exclusions": 0,
     "state": "incomplete"
   }
