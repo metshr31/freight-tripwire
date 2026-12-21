@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-21",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 19,
+    "expected_slots_so_far": 20,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 19,
+    "successful_slots": 20,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-21T19:00:53.314536+00:00",
+  "generated_at": "2026-12-21T19:21:27.537325+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-21T19:20:48+00:00",
+      "id": "185de6457008a1b1b89e6319",
+      "original_url": "https://blet.org/news/coming-to-a-location-near-you-your-chance-to-tell-the-stb-you-oppose-the-up-ns-merger-at-a-public-hearing-next-month/",
+      "priority": "P1",
+      "published_at": "2026-12-21T18:41:12+00:00",
+      "source": "https://ble-t.org/feed/",
+      "title": "Coming to a location near you: Your chance to tell the STB you oppose the UP-NS merger at a public hearing next month",
+      "url": "https://blet.org/news/coming-to-a-location-near-you-your-chance-to-tell-the-stb-you-oppose-the-up-ns-merger-at-a-public-hearing-next-month/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-21T13:00:50+00:00",
       "id": "b03582940ead367769e69d64",
@@ -127,7 +138,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-21T19:00:52+00:00",
+    "checked_at": "2026-12-21T19:21:27+00:00",
     "counts": {
       "backoff_sources": 136,
       "checked_sources": 290,
@@ -135,8 +146,8 @@
       "quarantined_sources": 126,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 0,
-      "successful_sources": 290,
+      "source_errors": 2,
+      "successful_sources": 288,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
