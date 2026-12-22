@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-22",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 21,
+    "expected_slots_so_far": 22,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 21,
+    "successful_slots": 22,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-22T19:41:26.369797+00:00",
+  "generated_at": "2026-12-22T20:01:47.618165+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-22T20:01:17+00:00",
+      "id": "9638145209b207a527eca179",
+      "original_url": "https://blet.org/news/blet-hosts-first-teamsters-organizing-class-at-its-headquarters/",
+      "priority": "P1",
+      "published_at": "2026-12-22T18:34:27+00:00",
+      "source": "https://ble-t.org/feed/",
+      "title": "BLET hosts first Teamsters organizing class at its headquarters",
+      "url": "https://blet.org/news/blet-hosts-first-teamsters-organizing-class-at-its-headquarters/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-21T19:20:48+00:00",
       "id": "185de6457008a1b1b89e6319",
@@ -116,7 +127,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-22T19:41:25+00:00",
+    "checked_at": "2026-12-22T20:01:47+00:00",
     "counts": {
       "backoff_sources": 150,
       "checked_sources": 276,
@@ -124,8 +135,8 @@
       "quarantined_sources": 127,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 2,
-      "successful_sources": 274,
+      "source_errors": 3,
+      "successful_sources": 273,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -142,7 +153,7 @@
       "successful": 0
     },
     "freshness_holds": {
-      "stale": 1
+      "unverified_publication_time": 2
     },
     "policy_exclusions": 0,
     "state": "incomplete"
