@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-22",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 6,
+    "expected_slots_so_far": 7,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 6,
+    "successful_slots": 7,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-22T14:40:47.974130+00:00",
+  "generated_at": "2026-12-22T15:00:54.120834+00:00",
   "items": [
     {
       "captured_at": "2026-12-21T19:20:48+00:00",
@@ -120,17 +120,6 @@
       "title": "Freight rail traffic: You don’t need a merger to capture traffic",
       "url": "https://blet.org/news/freight-rail-traffic-you-dont-need-a-merger-to-capture-traffic/",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-15T15:00:39+00:00",
-      "id": "0634d0e495a9a2abdced610a",
-      "original_url": "https://www.portquebec.ca/communique-de-presse/investissement-historique-de-300-millions-le-port-de-quebec-amorce-son-plan-de-modernisation-des-infrastructures-portuaires-grace-a-lappui-du-gouvernement-federal",
-      "priority": "P2",
-      "published_at": "2026-12-15T14:55:00+00:00",
-      "source": "https://www.portquebec.ca/actualites/",
-      "title": "INVESTISSEMENT HISTORIQUE DE 300 MILLIONS $ : LE PORT DE QUÉBEC AMORCE SON PLAN DE MODERNISATION DES INFRASTRUCTURES PORTUAIRES GRÂCE À L’APPUI DU GOUVERNEMENT FÉDÉRAL",
-      "url": "https://www.portquebec.ca/communique-de-presse/investissement-historique-de-300-millions-le-port-de-quebec-amorce-son-plan-de-modernisation-des-infrastructures-portuaires-grace-a-lappui-du-gouvernement-federal/",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -138,15 +127,15 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-22T14:40:47+00:00",
+    "checked_at": "2026-12-22T15:00:53+00:00",
     "counts": {
-      "backoff_sources": 147,
-      "checked_sources": 279,
+      "backoff_sources": 148,
+      "checked_sources": 278,
       "manual_repair_sources": 31,
       "quarantined_sources": 127,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 1,
+      "source_errors": 0,
       "successful_sources": 278,
       "unresolved_destinations": 0
     },
