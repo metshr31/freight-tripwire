@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-22",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 19,
+    "expected_slots_so_far": 20,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 19,
+    "successful_slots": 20,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-22T19:00:52.026105+00:00",
+  "generated_at": "2026-12-22T19:20:49.242595+00:00",
   "items": [
     {
       "captured_at": "2026-12-21T19:20:48+00:00",
@@ -109,17 +109,6 @@
       "title": "Kingman Terminal workers vote to join BLET",
       "url": "https://blet.org/news/kingman-terminal-workers-vote-to-join-blet/",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-15T19:20:43+00:00",
-      "id": "a8014ba13d29b4d3f97ebe19",
-      "original_url": "https://blet.org/news/freight-rail-traffic-you-dont-need-a-merger-to-capture-traffic/",
-      "priority": "P1",
-      "published_at": "2026-12-15T18:58:00+00:00",
-      "source": "https://ble-t.org/feed/",
-      "title": "Freight rail traffic: You don’t need a merger to capture traffic",
-      "url": "https://blet.org/news/freight-rail-traffic-you-dont-need-a-merger-to-capture-traffic/",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -127,7 +116,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-22T19:00:51+00:00",
+    "checked_at": "2026-12-22T19:20:48+00:00",
     "counts": {
       "backoff_sources": 151,
       "checked_sources": 275,
