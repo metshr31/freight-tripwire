@@ -2,27 +2,27 @@
   "cadence": {
     "date_et": "2026-12-23",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 1,
+    "expected_slots_so_far": 2,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 1,
+    "successful_slots": 2,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-23T13:01:06.166172+00:00",
+  "generated_at": "2026-12-23T13:20:56.687019+00:00",
   "last_scan_status": "success",
   "schema_version": 1,
   "source_coverage": {
-    "checked_at": "2026-12-23T13:01:05+00:00",
+    "checked_at": "2026-12-23T13:20:56+00:00",
     "counts": {
-      "backoff_sources": 140,
-      "checked_sources": 286,
+      "backoff_sources": 139,
+      "checked_sources": 287,
       "manual_repair_sources": 31,
       "quarantined_sources": 127,
       "queued_alerts": 0,
       "source_count": 430,
       "source_errors": 0,
-      "successful_sources": 286,
+      "successful_sources": 287,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -38,9 +38,7 @@
       ],
       "successful": 0
     },
-    "freshness_holds": {
-      "stale": 2
-    },
+    "freshness_holds": {},
     "policy_exclusions": 0,
     "repeat_failure_counts": {
       "ACT Research": 1,
