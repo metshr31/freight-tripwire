@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-23",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 4,
+    "expected_slots_so_far": 5,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 4,
+    "successful_slots": 5,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-23T14:00:49.907308+00:00",
+  "generated_at": "2026-12-23T14:20:52.304832+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-23T14:20:32+00:00",
+      "id": "c95577186e22e48018b3b03e",
+      "original_url": "https://investor.cpkcr.com/news/press-release-details/2026/CPKC-to-report-fourth-quarter-and-full-year-2026-earnings-results-on-January-27/default.aspx",
+      "priority": "P2",
+      "published_at": "2026-12-23T14:00:00+00:00",
+      "source": "https://investor.cpkcr.com/rss/pressrelease.aspx",
+      "title": "CPKC to report fourth-quarter and full-year 2026 earnings results on January 27",
+      "url": "https://investor.cpkcr.com/news/press-release-details/2026/CPKC-to-report-fourth-quarter-and-full-year-2026-earnings-results-on-January-27/default.aspx",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-22T20:01:17+00:00",
       "id": "9638145209b207a527eca179",
@@ -127,7 +138,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-23T14:00:49+00:00",
+    "checked_at": "2026-12-23T14:20:51+00:00",
     "counts": {
       "backoff_sources": 138,
       "checked_sources": 288,
