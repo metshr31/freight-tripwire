@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-24",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 30,
+    "expected_slots_so_far": 31,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 30,
+    "successful_slots": 31,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-24T22:40:41.893056+00:00",
+  "generated_at": "2026-12-24T23:00:55.529280+00:00",
   "items": [
     {
       "captured_at": "2026-12-23T20:01:06+00:00",
@@ -76,17 +76,6 @@
       "title": "EU Deforestation Regulation (EUDR) requirements Effective December 30, 2026, new EU Deforestation Regulation (EUDR) requirements may affect certa",
       "url": "https://www.purolator.com/en/service-alerts-updates/articles/eu-deforestation-regulation-eudr-requirements",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-17T23:00:37+00:00",
-      "id": "2db2de85de063b34852444b8",
-      "original_url": "https://csx.com/media/company-news/csx-launches-24-7-safety-operations-support-desk-to-give-train-crews-expert-help-in-real-time",
-      "priority": "P2",
-      "published_at": "2026-12-17T22:48:59.803000+00:00",
-      "source": "https://www.csx.com/",
-      "title": "CSX Launches 24/7 Safety Operations Support Desk to Give Train Crews Expert Help in Real Time Learn more",
-      "url": "https://csx.com/media/company-news/csx-launches-24-7-safety-operations-support-desk-to-give-train-crews-expert-help-in-real-time",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -94,7 +83,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-24T22:40:41+00:00",
+    "checked_at": "2026-12-24T23:00:55+00:00",
     "counts": {
       "backoff_sources": 150,
       "checked_sources": 276,
