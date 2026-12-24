@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-24",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 10,
+    "expected_slots_so_far": 11,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 10,
+    "successful_slots": 11,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-24T16:01:29.824486+00:00",
+  "generated_at": "2026-12-24T16:20:48.290303+00:00",
   "items": [
     {
       "captured_at": "2026-12-23T20:01:06+00:00",
@@ -109,17 +109,6 @@
       "title": "Schneider National, Inc. to report Fourth Quarter 2026 Earnings on January 28, 2027",
       "url": "https://investors.schneider.com/news-events/financial-news/news-details/2026/Schneider-National-Inc--to-report-Fourth-Quarter-2026-Earnings-on-January-28-2027/default.aspx",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-17T16:20:48+00:00",
-      "id": "a72e433972bd8d8c39edb3f7",
-      "original_url": "https://blet.org/news/division-269-honors-retirees-at-59th-annual-dinner-dance/",
-      "priority": "P1",
-      "published_at": "2026-12-17T16:04:11+00:00",
-      "source": "https://ble-t.org/feed/",
-      "title": "Division 269 honors retirees at 59th annual Dinner Dance",
-      "url": "https://blet.org/news/division-269-honors-retirees-at-59th-annual-dinner-dance/",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -127,7 +116,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-24T16:01:29+00:00",
+    "checked_at": "2026-12-24T16:20:47+00:00",
     "counts": {
       "backoff_sources": 156,
       "checked_sources": 270,
@@ -135,8 +124,8 @@
       "quarantined_sources": 127,
       "queued_alerts": 1,
       "source_count": 430,
-      "source_errors": 1,
-      "successful_sources": 269,
+      "source_errors": 0,
+      "successful_sources": 270,
       "unresolved_destinations": 1
     },
     "edgar_coverage": {
