@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-24",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 21,
+    "expected_slots_so_far": 22,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 21,
+    "successful_slots": 22,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-24T19:41:01.349362+00:00",
+  "generated_at": "2026-12-24T20:01:02.227900+00:00",
   "items": [
     {
       "captured_at": "2026-12-23T20:01:06+00:00",
@@ -87,17 +87,6 @@
       "title": "CSX Launches 24/7 Safety Operations Support Desk to Give Train Crews Expert Help in Real Time Learn more",
       "url": "https://csx.com/media/company-news/csx-launches-24-7-safety-operations-support-desk-to-give-train-crews-expert-help-in-real-time",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-17T20:00:29+00:00",
-      "id": "458262b1f9797cf3789e7ea0",
-      "original_url": "https://investors.schneider.com/news-events/financial-news/news-details/2026/Schneider-subsidiary-MLS-expands-CNG-fleet-to-nearly-100-trucks/default.aspx",
-      "priority": "P2",
-      "published_at": "2026-12-17T19:51:00+00:00",
-      "source": "https://investors.schneider.com/rss/pressrelease.aspx",
-      "title": "Schneider subsidiary MLS expands CNG fleet to nearly 100 trucks",
-      "url": "https://investors.schneider.com/news-events/financial-news/news-details/2026/Schneider-subsidiary-MLS-expands-CNG-fleet-to-nearly-100-trucks/default.aspx",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -105,7 +94,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-24T19:41:00+00:00",
+    "checked_at": "2026-12-24T20:01:01+00:00",
     "counts": {
       "backoff_sources": 151,
       "checked_sources": 275,
