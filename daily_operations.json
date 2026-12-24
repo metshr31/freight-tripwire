@@ -2,27 +2,27 @@
   "cadence": {
     "date_et": "2026-12-24",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 28,
+    "expected_slots_so_far": 29,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 28,
+    "successful_slots": 29,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-24T22:00:53.254192+00:00",
+  "generated_at": "2026-12-24T22:20:52.727359+00:00",
   "last_scan_status": "success",
   "schema_version": 1,
   "source_coverage": {
-    "checked_at": "2026-12-24T22:00:52+00:00",
+    "checked_at": "2026-12-24T22:20:52+00:00",
     "counts": {
-      "backoff_sources": 151,
-      "checked_sources": 275,
+      "backoff_sources": 150,
+      "checked_sources": 276,
       "manual_repair_sources": 31,
       "quarantined_sources": 127,
       "queued_alerts": 0,
       "source_count": 430,
       "source_errors": 0,
-      "successful_sources": 275,
+      "successful_sources": 276,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
