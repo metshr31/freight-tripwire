@@ -1,17 +1,17 @@
 {
   "last_claimed_slot": "2026-12-25T15:20:00+00:00",
   "last_scan": {
-    "completed_at": null,
+    "completed_at": "2026-12-25T15:20:57.562636+00:00",
     "event": "workflow_dispatch",
-    "exit_code": null,
+    "exit_code": 0,
     "requested_slot": "2026-12-25T15:20:00.000Z",
     "run_url": "https://github.com/metshr31/freight-tripwire/actions/runs/51806141139",
     "slot": "2026-12-25T15:20:00+00:00",
     "started_at": "2026-12-25T15:20:35.825856+00:00",
-    "status": "running",
+    "status": "success",
     "trigger_kind": "external"
   },
-  "last_successful_check": "2026-12-25T15:00:57.986066+00:00",
-  "last_successful_slot": "2026-12-25T15:00:00+00:00",
+  "last_successful_check": "2026-12-25T15:20:57.562636+00:00",
+  "last_successful_slot": "2026-12-25T15:20:00+00:00",
   "version": 1
 }
