@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-28",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 13,
+    "expected_slots_so_far": 14,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 13,
+    "successful_slots": 14,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-28T17:01:27.432360+00:00",
+  "generated_at": "2026-12-28T17:21:06.207372+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-28T17:21:00+00:00",
+      "id": "24cfe5512ef8a2f8bd82cb81",
+      "original_url": "https://teamster.org/2026/12/bimbo-bakeries-teamsters-launch-ulp-strike/",
+      "priority": "P1",
+      "published_at": "2026-12-28T17:18:57+00:00",
+      "source": "https://teamster.org/feed/",
+      "title": "Bimbo Bakeries Teamsters Launch ULP Strike",
+      "url": "https://teamster.org/2026/12/bimbo-bakeries-teamsters-launch-ulp-strike/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-23T20:01:06+00:00",
       "id": "c2b6196af82eb32624fea521",
@@ -61,7 +72,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-28T17:01:27+00:00",
+    "checked_at": "2026-12-28T17:21:05+00:00",
     "counts": {
       "backoff_sources": 126,
       "checked_sources": 304,
@@ -69,8 +80,8 @@
       "quarantined_sources": 118,
       "queued_alerts": 1,
       "source_count": 430,
-      "source_errors": 0,
-      "successful_sources": 304,
+      "source_errors": 22,
+      "successful_sources": 282,
       "unresolved_destinations": 1
     },
     "edgar_coverage": {
