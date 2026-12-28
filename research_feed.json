@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-28",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 23,
+    "expected_slots_so_far": 24,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 23,
+    "successful_slots": 24,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-28T20:20:46.806300+00:00",
+  "generated_at": "2026-12-28T20:40:52.335304+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-28T20:40:44+00:00",
+      "id": "a24a03015f48dd95d8af721d",
+      "original_url": "https://blet.org/news/up-ns-merger-union-pacific-shows-once-again-that-it-cant-be-trusted/",
+      "priority": "P1",
+      "published_at": "2026-12-28T20:28:09+00:00",
+      "source": "https://ble-t.org/feed/",
+      "title": "UP-NS merger: Union Pacific shows once again that it can’t be trusted",
+      "url": "https://blet.org/news/up-ns-merger-union-pacific-shows-once-again-that-it-cant-be-trusted/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-28T19:20:53+00:00",
       "id": "cc484682f8e5263392a618dd",
@@ -72,16 +83,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-28T20:20:46+00:00",
+    "checked_at": "2026-12-28T20:40:51+00:00",
     "counts": {
-      "backoff_sources": 153,
-      "checked_sources": 277,
+      "backoff_sources": 141,
+      "checked_sources": 289,
       "manual_repair_sources": 31,
       "quarantined_sources": 118,
       "queued_alerts": 0,
       "source_count": 430,
       "source_errors": 0,
-      "successful_sources": 277,
+      "successful_sources": 289,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -92,9 +103,7 @@
       "sources_not_verified_this_run": [],
       "successful": 4
     },
-    "freshness_holds": {
-      "unverified_publication_time": 1
-    },
+    "freshness_holds": {},
     "policy_exclusions": 0,
     "state": "incomplete"
   }
