@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-28",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 19,
+    "expected_slots_so_far": 20,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 19,
+    "successful_slots": 20,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-28T19:00:50.417087+00:00",
+  "generated_at": "2026-12-28T19:21:01.858657+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-28T19:20:53+00:00",
+      "id": "cc484682f8e5263392a618dd",
+      "original_url": "https://www.sec.gov/Archives/edgar/data/1901203/000121390026133017/0001213900-26-133017-index.htm",
+      "priority": "P2",
+      "published_at": "2026-12-28T19:15:35+00:00",
+      "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&owner=include&start=0&count=100&output=atom",
+      "title": "8-K - CN Healthy Food Tech Group Corp. (0001901203) (Filer)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1901203/000121390026133017/0001213900-26-133017-index.htm",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-28T17:21:00+00:00",
       "id": "24cfe5512ef8a2f8bd82cb81",
@@ -54,17 +65,6 @@
       "title": "BLET hosts first Teamsters organizing class at its headquarters",
       "url": "https://blet.org/news/blet-hosts-first-teamsters-organizing-class-at-its-headquarters/",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-21T19:20:48+00:00",
-      "id": "185de6457008a1b1b89e6319",
-      "original_url": "https://blet.org/news/coming-to-a-location-near-you-your-chance-to-tell-the-stb-you-oppose-the-up-ns-merger-at-a-public-hearing-next-month/",
-      "priority": "P1",
-      "published_at": "2026-12-21T18:41:12+00:00",
-      "source": "https://ble-t.org/feed/",
-      "title": "Coming to a location near you: Your chance to tell the STB you oppose the UP-NS merger at a public hearing next month",
-      "url": "https://blet.org/news/coming-to-a-location-near-you-your-chance-to-tell-the-stb-you-oppose-the-up-ns-merger-at-a-public-hearing-next-month/",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -72,7 +72,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-28T19:00:50+00:00",
+    "checked_at": "2026-12-28T19:21:01+00:00",
     "counts": {
       "backoff_sources": 137,
       "checked_sources": 293,
@@ -80,8 +80,8 @@
       "quarantined_sources": 118,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 0,
-      "successful_sources": 293,
+      "source_errors": 16,
+      "successful_sources": 277,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
