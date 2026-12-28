@@ -1,15 +1,15 @@
 {
   "cadence": {
-    "date_et": "2026-12-25",
+    "date_et": "2026-12-28",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 34,
+    "expected_slots_so_far": 1,
     "failed_slots": 0,
-    "status": "final_slot_recorded",
-    "successful_slots": 34,
+    "status": "in_progress",
+    "successful_slots": 1,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-26T00:01:04.042049+00:00",
+  "generated_at": "2026-12-28T13:01:24.657270+00:00",
   "items": [
     {
       "captured_at": "2026-12-23T20:01:06+00:00",
@@ -54,17 +54,6 @@
       "title": "Coming to a location near you: Your chance to tell the STB you oppose the UP-NS merger at a public hearing next month",
       "url": "https://blet.org/news/coming-to-a-location-near-you-your-chance-to-tell-the-stb-you-oppose-the-up-ns-merger-at-a-public-hearing-next-month/",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-21T13:00:50+00:00",
-      "id": "b03582940ead367769e69d64",
-      "original_url": "https://www.logisticsplus.com/logistics-plus-opens-new-office-in-milan-italy/",
-      "priority": "P2",
-      "published_at": "2026-12-21T12:00:17+00:00",
-      "source": "https://www.logisticsplus.com/feed/",
-      "title": "Logistics Plus Opens New Office in Milan, Italy",
-      "url": "https://www.logisticsplus.com/logistics-plus-opens-new-office-in-milan-italy/",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -72,32 +61,29 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-26T00:01:03+00:00",
+    "checked_at": "2026-12-28T13:01:24+00:00",
     "counts": {
-      "backoff_sources": 152,
-      "checked_sources": 274,
+      "backoff_sources": 31,
+      "checked_sources": 399,
       "manual_repair_sources": 31,
-      "quarantined_sources": 129,
+      "quarantined_sources": 118,
       "queued_alerts": 0,
       "source_count": 430,
-      "source_errors": 0,
-      "successful_sources": 274,
+      "source_errors": 57,
+      "successful_sources": 311,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
-      "checked": 0,
-      "configured": false,
+      "checked": 4,
+      "configured": true,
       "registered": 4,
-      "skipped_missing_contact": 4,
-      "sources_not_verified_this_run": [
-        "sec:0",
-        "sec:100",
-        "sec:200",
-        "sec:issuer:0000940942"
-      ],
-      "successful": 0
+      "skipped_missing_contact": 0,
+      "sources_not_verified_this_run": [],
+      "successful": 4
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "stale": 3
+    },
     "policy_exclusions": 0,
     "state": "incomplete"
   }
