@@ -29,6 +29,7 @@ import quarantine
 import port_operations
 import ep724_monitor
 import sec_filings
+import federal_register as fr
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
 from research_output import remember_research_item, research_items
@@ -173,6 +174,8 @@ def canonical_url(url: str):
 
 def item_key(entry):
     link = entry.get("link", "")
+    if entry.get("fr_document_number") and entry.get("fr_pass"):
+        return "fr:" + entry["fr_document_number"] + ":" + entry["fr_pass"]
     if entry.get("fmc_document_number"):
         return "fmc:" + entry["fmc_document_number"]
     # The Board's actual IDs allow the same filing/decision discovered from
@@ -382,6 +385,8 @@ def label_item(item, config):
     text_exclusions = [term for term in config["exclude_terms"] if not DENIED_SOURCE.fullmatch(term)]
     if text_exclusions and matcher(text_exclusions).search(searchable):
         return None
+    if item.get("fr_pass"):
+        return fr.label(item)
     if item.get("fmc_regulatory"):
         text = searchable.casefold()
         if re.search(r"performance review board|agency information collection|paperwork reduction act|privacy act|sunshine act", text):
@@ -509,6 +514,9 @@ def log_delivery(entry, label):
 def expanded_sources(cfg):
     sources = [("docket:" + cfg["stb_docket_feed"], cfg["stb_docket_feed"], False)]
     sources.extend(sec_filings.issuer_sources(cfg.get("sec_issuers", [])))
+    if cfg.get("federal_register_reconciliation"):
+        sources.extend([("official:fr-public-inspection", fr.PI, False),
+                        ("official:fr-daily-issue", fr.ISSUE, False)])
     if cfg.get("fmc_public_inspection"):
         sources.append(("official:fmc-public-inspection", FMC_PI_URL, False))
     for url in cfg["rss_feeds"]:
@@ -561,6 +569,13 @@ def collect_source(source):
     try:
         if source_id.startswith("sec:issuer:"):
             entries = sec_filings.parse(fetch(url, sec=True), is_html, url)
+        elif source_id == "official:fr-public-inspection":
+            entries = fr.parse(fetch(url, timeout=15, attempts=2), fetch, normal, inspection=True)
+        elif source_id == "official:fr-daily-issue" or source_id.startswith("official:fr-delayed-issue:"):
+            day = fr.day_now() if source_id == "official:fr-daily-issue" else source_id.rsplit(":",1)[-1]
+            entries = fr.parse(fetch(fr.issue_url(day), timeout=15, attempts=2), fetch, normal, day=day)
+            if source_id.startswith("official:fr-delayed-issue:"):
+                for item in entries: item["fr_delayed_checked_day"] = fr.day_now()
         elif source_id == "official:fmc-public-inspection":
             entries = fmc_inspection_items(fetch(url, timeout=15, attempts=2), url)
         elif url == FMC_RSS_URL:
@@ -653,6 +668,34 @@ def deliver_record(record):
     return True
 
 
+def alert_freshness(item, max_age, at=None):
+    special = fr.issue_freshness(item, at)
+    return special if special is not None else freshness_verdict(item, max_age, at)
+
+
+def federal_register_alerted(seen, max_age):
+    """Only previously delivered or still-fresh queued official documents suppress a catch-up."""
+    numbers = set()
+    for record in seen.values():
+        entry = record.get("entry") or {}
+        number = record.get("fr_document_number") or fr.document_number(entry)
+        if number and (record.get("status") == "sent" or
+                (record.get("status") == "pending" and alert_freshness(entry, max_age) == "fresh")):
+            numbers.add(number)
+    # Older durable records omitted document numbers after delivery. Recover from
+    # the actual journal, not from mere observations or unrelated similar titles.
+    if LOG_FILE.exists():
+        with LOG_FILE.open(encoding="utf-8") as journal:
+            for line in journal:
+                try:
+                    number = fr.document_number(json.loads(line))
+                except (ValueError, TypeError):
+                    continue
+                if number:
+                    numbers.add(number)
+    return numbers
+
+
 def run(cfg, dry_run=False):
     started = time.monotonic()
     state = load_json(STATE_FILE, {"version": 2, "seen": {}, "sources": {}})
@@ -673,7 +716,13 @@ def run(cfg, dry_run=False):
     freshness_holds = {}
     timestamp_lookups = 0
     max_age = cfg.get("max_alert_age_minutes", 120)
+    fr_alerted = federal_register_alerted(seen, max_age)
     source_specs = expanded_sources(cfg)
+    # Recheck the preceding business day's edition only if it was unavailable.
+    if cfg.get("federal_register_reconciliation"):
+        previous = fr.previous_weekday()
+        if previous in state.get("fr_pending_issue_dates", []):
+            source_specs.append(("official:fr-delayed-issue:" + previous, fr.ISSUE, False))
     edgar_configured = bool(os.environ.get("SEC_USER_AGENT", "").strip())
     edgar_ids = {sid for sid, _, _ in source_specs if sid.startswith("sec:")}
     if edgar_ids and not edgar_configured:
@@ -708,6 +757,20 @@ def run(cfg, dry_run=False):
             source_count += 1
             health.pop("excluded_by_policy", None)
             health.update({"last_success": now(), "last_count": len(entries), "failures": 0, "error": "", "next_check_epoch": 0})
+            if source_id == "official:fr-daily-issue" or source_id.startswith("official:fr-delayed-issue:"):
+                issue_date = fr.day_now() if source_id == "official:fr-daily-issue" else source_id.rsplit(":",1)[-1]
+                health["issue_date"] = issue_date
+                gaps = sum(x.get("fr_body_status") in {"unavailable","limit"} for x in entries)
+                health["issue_status"] = ("published_with_body_gaps" if gaps else "published") if entries else "not_yet_available"
+                health["material_candidates"] = sum(bool(x.get("fr_material")) for x in entries)
+                pending = set(state.get("fr_pending_issue_dates", []))
+                if entries and not gaps:
+                    pending.discard(issue_date)
+                else:
+                    pending.add(issue_date)
+                state["fr_pending_issue_dates"] = sorted(pending)[-7:]
+            if source_id.startswith("official:fr-"):
+                health["targeted_body_gaps"] = sum(x.get("fr_body_status") in {"unavailable","limit"} for x in entries)
             if source_id in edgar_ids:
                 edgar_succeeded.add(source_id)
             if isinstance(is_html, dict):
@@ -733,9 +796,12 @@ def run(cfg, dry_run=False):
                 if excluded_entry(item):
                     continue
                 key = item_key(item)
+                number = fr.document_number(item)
+                if number in fr_alerted:
+                    continue
                 title_key = issuer_title_key(item)
                 old = seen.get(key)
-                if old:
+                if old and not (item.get("fr_body_status") == "read" and old.get("fr_body_status") in {"unavailable","limit"} and old.get("status") in {"ignored","baseline"}):
                     # Seed the opt-in alias from prior real alerts, without
                     # changing the existing canonical item key or baselines.
                     if title_key and old.get("status") in {"sent", "pending"}:
@@ -748,8 +814,10 @@ def run(cfg, dry_run=False):
                 total += 1
                 label = label_item(item, cfg)
                 hold_reason = None
-                if health["seeded"] and label:
-                    reason = freshness_verdict(item, max_age)
+                # A newly enabled daily catch-up may report material items from today, not old issues.
+                deliver_eligible = health["seeded"] or item.get("fr_pass") == "published_issue"
+                if deliver_eligible and label:
+                    reason = alert_freshness(item, max_age)
                     if reason == "unverified_publication_time" and (item.get("primary_company") or (item.get("discovery_category") and item["discovery_category"] != "community")) and timestamp_lookups < 10:
                         timestamp_lookups += 1
                         hosts = {urllib.parse.urlsplit(url).netloc.lower().removeprefix("www.")}
@@ -759,7 +827,7 @@ def run(cfg, dry_run=False):
                             resolve_publication_time(item, fetch, hosts, schema=item["publication_schema"])
                         else:
                             resolve_publication_time(item, fetch, hosts)
-                        reason = freshness_verdict(item, max_age)
+                        reason = alert_freshness(item, max_age)
                     if reason != "fresh":
                         hold_reason = reason
                         freshness_holds[reason] = freshness_holds.get(reason, 0) + 1
@@ -767,10 +835,16 @@ def run(cfg, dry_run=False):
                 record = {"first_seen": now(), "title": item["title"][:180],
                           "status": "pending" if label else "ignored", "entry": item if label else None,
                           "label": label}
+                if number:
+                    record["fr_document_number"] = number
+                if item.get("fr_body_status"):
+                    record["fr_body_status"] = item["fr_body_status"]
                 if hold_reason:
                     record["freshness_hold"] = hold_reason
                 seen[key] = record
-                if health["seeded"] and label:
+                if deliver_eligible and label:
+                    if number:
+                        fr_alerted.add(number)
                     if title_key:
                         issuer_titles[title_key] = record["first_seen"]
                     queue.append((key, record))
@@ -799,6 +873,8 @@ def run(cfg, dry_run=False):
             health["last_policy_check"] = now()
             LOG.info("Source excluded by publisher policy: %s", source_id)
         except Exception as exc:
+            if source_id == "official:fr-daily-issue" and health.get("issue_date") != fr.day_now():
+                state["fr_pending_issue_dates"] = sorted(set(state.get("fr_pending_issue_dates", [])) | {fr.day_now()})[-7:]
             health["failures"] = health.get("failures", 0) + 1
             health["error"] = str(exc)[:260]
             health["last_error"] = now()
@@ -819,7 +895,7 @@ def run(cfg, dry_run=False):
             if is_global_maritime_report(record["entry"]) and not has_global_maritime_nexus(record["entry"]):
                 record.update(status="ignored", entry=None, label=None)
                 continue
-            reason = freshness_verdict(record["entry"], max_age)
+            reason = alert_freshness(record["entry"], max_age)
             if reason != "fresh":
                 record.update(status="expired", entry=None, freshness_hold=reason)
                 freshness_holds[reason] = freshness_holds.get(reason, 0) + 1
