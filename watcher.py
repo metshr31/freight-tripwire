@@ -670,7 +670,11 @@ def deliver_record(record):
 
 def alert_freshness(item, max_age, at=None):
     special = fr.issue_freshness(item, at)
-    return special if special is not None else freshness_verdict(item, max_age, at)
+    if special is not None:
+        return special
+    if at is None:
+        return freshness_verdict(item, max_age)
+    return freshness_verdict(item, max_age, at)
 
 
 def federal_register_alerted(seen, max_age):
