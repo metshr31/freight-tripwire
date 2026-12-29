@@ -2,14 +2,30 @@
   "cadence": {
     "date_et": "2026-12-29",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 16,
+    "expected_slots_so_far": 32,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 16,
-    "unclaimed_slots": [],
+    "successful_slots": 17,
+    "unclaimed_slots": [
+      "13:20",
+      "13:40",
+      "14:00",
+      "14:20",
+      "14:40",
+      "15:00",
+      "15:20",
+      "15:40",
+      "16:00",
+      "16:20",
+      "16:40",
+      "17:00",
+      "17:20",
+      "17:40",
+      "18:00"
+    ],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-29T18:00:56.593266+00:00",
+  "generated_at": "2026-12-29T23:21:23.161251+00:00",
   "items": [
     {
       "captured_at": "2026-12-28T20:40:44+00:00",
@@ -65,17 +81,6 @@
       "title": "CPKC to report fourth-quarter and full-year 2026 earnings results on January 27",
       "url": "https://investor.cpkcr.com/news/press-release-details/2026/CPKC-to-report-fourth-quarter-and-full-year-2026-earnings-results-on-January-27/default.aspx",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-22T20:01:17+00:00",
-      "id": "9638145209b207a527eca179",
-      "original_url": "https://blet.org/news/blet-hosts-first-teamsters-organizing-class-at-its-headquarters/",
-      "priority": "P1",
-      "published_at": "2026-12-22T18:34:27+00:00",
-      "source": "https://ble-t.org/feed/",
-      "title": "BLET hosts first Teamsters organizing class at its headquarters",
-      "url": "https://blet.org/news/blet-hosts-first-teamsters-organizing-class-at-its-headquarters/",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -83,16 +88,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-29T18:00:56+00:00",
+    "checked_at": "2026-12-29T23:21:22+00:00",
     "counts": {
-      "backoff_sources": 133,
-      "checked_sources": 297,
-      "manual_repair_sources": 31,
-      "quarantined_sources": 118,
+      "backoff_sources": 126,
+      "checked_sources": 308,
+      "manual_repair_sources": 30,
+      "quarantined_sources": 119,
       "queued_alerts": 0,
-      "source_count": 430,
-      "source_errors": 1,
-      "successful_sources": 296,
+      "source_count": 434,
+      "source_errors": 14,
+      "successful_sources": 294,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
@@ -103,7 +108,9 @@
       "sources_not_verified_this_run": [],
       "successful": 4
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "unverified_publication_time": 1
+    },
     "policy_exclusions": 0,
     "state": "incomplete"
   }
