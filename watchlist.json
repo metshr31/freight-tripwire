@@ -616,6 +616,101 @@
   "max_alert_age_minutes": 120,
   "discovery_sources": [
     {
+      "id": "commerce-adcvd-case-announcements",
+      "company": "Commerce AD/CVD",
+      "url": "https://www.trade.gov/ec-adcvd-case-announcements",
+      "kind": "commerce_cases",
+      "role": "government",
+      "observe_releases": true,
+      "discovery_category": "official",
+      "enabled": true
+    },
+    {
+      "id": "moreno-senate-rail",
+      "company": "Sen. Bernie Moreno newsroom",
+      "url": "https://www.moreno.senate.gov/media/press-releases/",
+      "kind": "html",
+      "discovery_category": "official",
+      "selector": ".e-loop-item a[href]",
+      "card_class": "e-loop-item",
+      "link_pattern": "^/newsroom/press-releases/[^/]+/?$",
+      "verification_status": "browser_archive_and_article_timestamp_verified",
+      "role": "news",
+      "enabled": true,
+      "timeout": 12,
+      "attempts": 1,
+      "rail_scope": {
+        "carrier_pattern": "\\b(?:BNSF|Union Pacific|Norfolk Southern|CSX(?: Transportation)?|Canadian National|(?:Canadian Pacific Kansas City|CPKC)|Canadian Pacific|Kansas City Southern)\\b",
+        "event_pattern": "\\b(?:restore(?:s|d|ing)?\\b.{0,70}\\b(?:rail\\s+|freight\\s+)?(?:service|operations)|rail\\s+(?:service|freight)\\b.{0,45}\\b(?:cut\\w*|delay\\w*|deteriorat\\w*|disrupt\\w*|suspen\\w*|resum\\w*)|(?:freight\\s+)?rail\\s+delays|miss(?:ed|ing)\\s+(?:rail\\s+|freight\\s+)?(?:train\\s+runs|switches|pickups)|(?:train|rail)\\s+(?:traffic|operations)\\b.{0,40}\\b(?:halt\\w*|disrupt\\w*|suspend\\w*))\\b"
+      }
+    },
+    {
+      "id": "fox8-iteam-rail",
+      "company": "FOX 8 Cleveland I-Team",
+      "url": "https://fox8.com/news/i-team/feed/",
+      "kind": "rss",
+      "discovery_category": "reported",
+      "verification_status": "browser_feed_payload_verified",
+      "role": "news",
+      "enabled": true,
+      "timeout": 12,
+      "attempts": 1,
+      "rail_scope": {
+        "carrier_pattern": "\\b(?:BNSF|Union Pacific|Norfolk Southern|CSX(?: Transportation)?|Canadian National|(?:Canadian Pacific Kansas City|CPKC)|Canadian Pacific|Kansas City Southern)\\b",
+        "event_pattern": "\\b(?:restore(?:s|d|ing)?\\b.{0,70}\\b(?:rail\\s+|freight\\s+)?(?:service|operations)|rail\\s+(?:service|freight)\\b.{0,45}\\b(?:cut\\w*|delay\\w*|deteriorat\\w*|disrupt\\w*|suspen\\w*|resum\\w*)|(?:freight\\s+)?rail\\s+delays|miss(?:ed|ing)\\s+(?:rail\\s+|freight\\s+)?(?:train\\s+runs|switches|pickups)|(?:train|rail)\\s+(?:traffic|operations)\\b.{0,40}\\b(?:halt\\w*|disrupt\\w*|suspend\\w*))\\b"
+      }
+    },
+    {
+      "id": "bellevue-gazette-rail",
+      "company": "The Bellevue Gazette",
+      "url": "https://thebellevuegazette.com/feed/",
+      "kind": "rss",
+      "discovery_category": "reported",
+      "verification_status": "browser_feed_payload_verified",
+      "role": "news",
+      "enabled": true,
+      "timeout": 12,
+      "attempts": 1,
+      "rail_scope": {
+        "carrier_pattern": "\\b(?:BNSF|Union Pacific|Norfolk Southern|CSX(?: Transportation)?|Canadian National|(?:Canadian Pacific Kansas City|CPKC)|Canadian Pacific|Kansas City Southern)\\b",
+        "event_pattern": "\\b(?:restore(?:s|d|ing)?\\b.{0,70}\\b(?:rail\\s+|freight\\s+)?(?:service|operations)|rail\\s+(?:service|freight)\\b.{0,45}\\b(?:cut\\w*|delay\\w*|deteriorat\\w*|disrupt\\w*|suspen\\w*|resum\\w*)|(?:freight\\s+)?rail\\s+delays|miss(?:ed|ing)\\s+(?:rail\\s+|freight\\s+)?(?:train\\s+runs|switches|pickups)|(?:train|rail)\\s+(?:traffic|operations)\\b.{0,40}\\b(?:halt\\w*|disrupt\\w*|suspend\\w*))\\b"
+      }
+    },
+    {
+      "id": "adn-ferromex",
+      "company": "ADN | A Diario Network",
+      "url": "https://www.adiario.mx/relacionados/ferromex/feed/",
+      "kind": "rss",
+      "discovery_category": "reported",
+      "verification_status": "browser_feed_payload_verified_sparse_archive",
+      "role": "news",
+      "enabled": true,
+      "timeout": 12,
+      "attempts": 1,
+      "rail_scope": {
+        "carrier_pattern": "\\b(?:Ferromex|GMXT|Grupo M[eé]xico Transportes|Ferrocarril Mexicano|Ferrosur)\\b",
+        "event_pattern": "\\b(?:(?:restablec\\w*|reanud\\w*|suspend\\w*|paraliz\\w*|interrump\\w*|retras\\w*)\\b.{0,55}\\b(?:carga|trenes|servicio ferroviario|operaciones ferroviarias|tr[aá]fico ferroviario)|(?:v[ií]as|tr[aá]fico|operaci[oó]n|servicio)\\s+ferroviari\\w*\\b.{0,45}\\b(?:bloque\\w*|cerrad\\w*|suspend\\w*|paraliz\\w*)|concesi[oó]n\\s+ferroviaria)\\b"
+      }
+    },
+    {
+      "id": "el-imparcial-ferromex",
+      "company": "El Imparcial",
+      "url": "https://www.elimparcial.com/tags/ferromex/",
+      "kind": "html",
+      "discovery_category": "reported",
+      "selector": ".ei-result-item-heading a[href]",
+      "link_pattern": "^/(?:[^/]+/){1,3}20\\d{2}/\\d{2}/\\d{2}/[^/]+/?$",
+      "verification_status": "browser_archive_verified_sparse_archive",
+      "role": "news",
+      "enabled": true,
+      "timeout": 12,
+      "attempts": 1,
+      "rail_scope": {
+        "carrier_pattern": "\\b(?:Ferromex|GMXT|Grupo M[eé]xico Transportes|Ferrocarril Mexicano|Ferrosur)\\b",
+        "event_pattern": "\\b(?:(?:restablec\\w*|reanud\\w*|suspend\\w*|paraliz\\w*|interrump\\w*|retras\\w*)\\b.{0,55}\\b(?:carga|trenes|servicio ferroviario|operaciones ferroviarias|tr[aá]fico ferroviario)|(?:v[ií]as|tr[aá]fico|operaci[oó]n|servicio)\\s+ferroviari\\w*\\b.{0,45}\\b(?:bloque\\w*|cerrad\\w*|suspend\\w*|paraliz\\w*)|concesi[oó]n\\s+ferroviaria)\\b"
+      }
+    },
+    {
       "id": "joc",
       "company": "Journal of Commerce",
       "url": "https://www.joc.com/",
@@ -1423,17 +1518,24 @@
       "verification_status": "candidate_pending_runtime"
     },
     {
-      "id": "port-lb",
+      "id": "port-lb-press-archive",
       "company": "Port of Long Beach",
       "url": "https://polb.com/port-info/news-and-press/",
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
+      "observe_releases": true,
       "enabled": true,
-      "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "browser_markup_verified_pending_watcher",
+      "selector": ".quilt__panel a[href]",
+      "headline_selector": ".quilt__title",
+      "summary_selector": ".quilt__txt",
+      "link_pattern": "^/port-info/news-and-press/[^/]+-\\d{2}-\\d{2}-\\d{4}/?$",
+      "path_date_pattern": "-(\\d{2}-\\d{2}-\\d{4})/?$",
+      "date_format": "%m-%d-%Y",
+      "require_dated_cards": true
     },
     {
       "id": "port-ny-nj",
@@ -1475,17 +1577,23 @@
       "verification_status": "candidate_pending_runtime"
     },
     {
-      "id": "port-houston",
+      "id": "port-houston-press-releases",
       "company": "Port Houston",
-      "url": "https://porthouston.com/news/",
+      "url": "https://porthouston.com/news-media-press/press-releases/",
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
+      "observe_releases": true,
       "enabled": true,
-      "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "official_dated_archive_parser",
+      "selector": "tr.accordion-content td a[href]",
+      "link_pattern": "^/wp-content/uploads/.+\\.pdf$",
+      "card_class": "accordion-content",
+      "card_date_selector": "td.text-right",
+      "date_format": "%B %d, %Y",
+      "require_dated_cards": true
     },
     {
       "id": "port-charleston",
@@ -1709,17 +1817,24 @@
       "verification_status": "candidate_pending_runtime"
     },
     {
-      "id": "msc",
+      "id": "msc-news-advisories",
       "company": "MSC",
-      "url": "https://www.msc.com/en/newsroom",
+      "url": "https://www.msc.com/en/newsroom/news",
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
+      "observe_releases": true,
       "enabled": true,
-      "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "browser_markup_verified_pending_watcher",
+      "selector": "a[href*=\"/newsroom/customer-advisories/\"], a[href*=\"/newsroom/news/\"]",
+      "headline_selector": ".msc-slider__slide-title",
+      "date_selector": ".msc-slider__slide-date",
+      "summary_selector": ".msc-slider__slide-category",
+      "link_pattern": "^/en/newsroom/(?:customer-advisories|news)/20\\d{2}/[^/]+/[^/]+/?$",
+      "date_format": "%d/%m/%Y",
+      "require_dated_cards": true
     },
     {
       "id": "maersk-advisories",

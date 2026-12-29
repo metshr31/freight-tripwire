@@ -107,6 +107,26 @@ def html_items(payload, spec):
                 # Preserve source date precision; the publisher article may
                 # independently expose a timezone-qualified timestamp.
                 published = date.get("datetime") or clean(date.get_text(" ")).split(" | ", 1)[0]
+        if spec.get("summary_selector"):
+            synopsis = anchor.select_one(spec["summary_selector"])
+            summary = clean(synopsis.get_text(" ", strip=True))[:1200] if synopsis else ""
+        if not published and card and spec.get("card_date_selector"):
+            date = card.select_one(spec["card_date_selector"])
+            if date:
+                published = clean(date.get_text(" ", strip=True))
+        if not published and spec.get("path_date_pattern"):
+            date_match = re.search(spec["path_date_pattern"], p.path)
+            if date_match:
+                published = date_match.group(1)
+        if published and spec.get("date_format"):
+            try:
+                # These archives publish only a calendar date. Do not infer
+                # publication time, offset, or eligibility for a fresh alert.
+                published = datetime.strptime(published, spec["date_format"]).date().isoformat()
+            except ValueError:
+                published = ""
+        if spec.get("require_dated_cards") and not published:
+            continue
         item = {"title": title, "summary": summary, "link": canonical(url),
                 "published": published, "source": spec["url"], "community": False}
         key = canonical(url)

@@ -29,6 +29,7 @@ import quarantine
 import port_operations
 import ep724_monitor
 import sec_filings
+from freight_trade import commerce_case_items, is_freight_equipment_trade_action
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
 from research_output import remember_research_item, research_items
@@ -332,6 +333,21 @@ def label_item(item, config):
     if item.get("sec_issuer") and sec_filings.sec_host(item["source"]):
         return ("P2", item["sec_issuer"], "SEC issuer filing — review contents")
     discovery = item.get("discovery_category")
+    # An equipment-specific duty action can matter before a watched issuer
+    # is named. Don't change the generic keyword lists or promote community tips.
+    if (not item.get("community") and discovery != "community"
+            and not item.get("stb_kind")
+            and not sec_filings.sec_host(item.get("source", ""))
+            and "docketyard.org/d/FD-36873/feed" not in item.get("source", "")
+            and is_freight_equipment_trade_action(item.get("title", ""))):
+        source_host = urllib.parse.urlsplit(item.get("source", "")).hostname or ""
+        if source_host in {"www.trade.gov", "trade.gov"}:
+            return ("P2", "Freight equipment trade", "PRIMARY SOURCE — Commerce AD/CVD")
+        if source_host in {"www.federalregister.gov", "federalregister.gov"}:
+            return ("P2", "Freight equipment trade", "Government notice — Federal Register")
+        return ("P2", "Freight equipment trade", "REPORTED NEWS — verify action against Commerce/ITC")
+    if item.get("source") == "https://www.trade.gov/ec-adcvd-case-announcements":
+        return None  # Monitor this broad industry index only for this narrow rule.
     if discovery:
         headline = item.get("title", "")
         evidence = headline + " " + item.get("summary", "")
@@ -339,6 +355,18 @@ def label_item(item, config):
         event = matcher(config["material_event_keywords"]).search(evidence)
         freight = matcher(config.get("freight_context_keywords", [])).search(evidence)
         company = matcher(config["companies"]).search(evidence)
+        rail_scope = item.get("discovery_rail_scope")
+        if rail_scope:
+            # General news sources must name a watched railroad and a
+            # material event; this never bypasses publication-time checks.
+            carrier = re.search(rail_scope["carrier_pattern"], evidence, re.I)
+            rail_event = re.search(rail_scope["event_pattern"], evidence, re.I)
+            headline_urgent = matcher(config["priority_keywords"]).search(headline)
+            headline_event = matcher(config["material_event_keywords"]).search(headline)
+            if not carrier or not (rail_event or headline_urgent or (freight and headline_event)):
+                return None
+            label = "PRIMARY SOURCE" if discovery == "official" else "REPORTED NEWS"
+            return ("P1" if headline_urgent else "P2", carrier.group(0), label + " — " + item["discovery_name"])
         if is_global_maritime_report(item):
             if not has_global_maritime_nexus(item):
                 return None
@@ -507,13 +535,17 @@ def collect_source(source):
                         data=body,
                         request_headers={"Content-Type": "application/json"} if body else None)
             parsers = {"rss": lambda raw, spec: rss_items(raw, spec["url"]), "html": primary_html_items,
-                       "inline": inline_items, "documents": document_items, "central": central_items, "notices": notice_items, "lazaro": lazaro_items}
+                       "inline": inline_items, "documents": document_items, "central": central_items, "notices": notice_items, "lazaro": lazaro_items, "commerce_cases": commerce_case_items}
             items = parsers[spec["kind"]](raw, spec)
+            if spec.get("rail_scope") and not items:
+                raise ValueError("No articles parsed from configured regional rail discovery source")
             if spec.get("discovery_category"):
                 entries = items
                 for item in entries:
                     item.update(discovery_category=spec["discovery_category"], discovery_name=spec["company"],
                                 community=spec["discovery_category"] == "community")
+                    if spec.get("rail_scope"):
+                        item["discovery_rail_scope"] = spec["rail_scope"]
             else:
                 entries = decorate_primary(items, spec)
                 if spec.get("observe_releases"):
@@ -651,6 +683,8 @@ def run(cfg, dry_run=False):
                     # A date-only release is not considered fresh by the push gate.
                     observed = {item["link"]: item for item in health.get("observed_releases", [])}
                     for item in entries:
+                        if is_html["kind"] == "commerce_cases" and not is_freight_equipment_trade_action(item["title"]):
+                            continue
                         if not excluded_entry(item):
                             previous = observed.get(item["link"], {})
                             observed[item["link"]] = {
