@@ -11,6 +11,7 @@
     {"cik": "0000940942", "company": "Hub Group"}
   ],
   "fmc_public_inspection": true,
+  "federal_register_reconciliation": true,
   "rss_feeds": [
     "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=8-K&company=&dateb=&owner=include&start=0&count=100&output=atom",
     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=surface-transportation-board",
