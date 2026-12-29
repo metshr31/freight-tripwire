@@ -173,6 +173,8 @@ def canonical_url(url: str):
 
 def item_key(entry):
     link = entry.get("link", "")
+    if entry.get("fmc_document_number"):
+        return "fmc:" + entry["fmc_document_number"]
     # The Board's actual IDs allow the same filing/decision discovered from
     # both Docket Yard and the official STB pages to collapse to one alert.
     m = re.search(r"/(filing|decision)/(\d{4,})", link, re.I)
@@ -230,6 +232,57 @@ def rss_items(payload, source):
     if not entries:
         raise ValueError("No RSS/Atom entries found (check feed validity and endpoint)")
     return entries
+
+
+FMC_PI_URL = "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json"
+FMC_RSS_URL = "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-maritime-commission"
+
+
+def fmc_inspection_items(payload, source=FMC_PI_URL):
+    """Use official filing time, not the future scheduled publication date."""
+    data = json.loads(payload)
+    count = data.get("count")
+    rows = data.get("results", [] if count == 0 else None)
+    if not isinstance(count, int) or not isinstance(rows, list) or count != len(rows):
+        raise ValueError("Incomplete or malformed Federal Register public inspection response")
+    entries = []
+    for row in rows:
+        if not any(a.get("slug") == "federal-maritime-commission" for a in row.get("agencies", [])):
+            continue
+        number = row.get("document_number", "")
+        title = normal(row.get("title", ""))
+        filed = row.get("filed_at", "")
+        pdf = row.get("pdf_url", "")
+        raw = row.get("raw_text_url", "")
+        if (not re.fullmatch(r"\d{4}-\d{5}", number) or not title or not publication_timestamp(filed)
+                or pdf != "https://public-inspection.federalregister.gov/" + number + ".pdf"):
+            raise ValueError("Invalid FMC public inspection document metadata")
+        summary = ""
+        # Fetch only this agency's official narrative; reject unrelated URL paths.
+        parsed = urllib.parse.urlsplit(raw)
+        if (parsed.scheme == "https" and parsed.netloc == "www.federalregister.gov"
+                and re.fullmatch(r"/public-inspection/raw_text/(?:\d+/)+\d+\.txt", parsed.path)
+                and not parsed.query and not parsed.fragment):
+            summary = normal(fetch(raw, timeout=12, attempts=1))[:1400]
+        entries.append({"title": title, "summary": summary, "link": pdf, "source": source,
+                        "published": filed, "publication_time_basis": "Federal Register public inspection filed_at",
+                        "fmc_document_number": number, "fmc_regulatory": True})
+    return entries
+
+
+def fmc_rss_items(payload, source=FMC_RSS_URL):
+    items = rss_items(payload, source)
+    for item in items:
+        match = re.search(r"/documents/\d{4}/\d{2}/\d{2}/(\d{4}-\d{5})(?:/|$)", item["link"])
+        if match:
+            item["fmc_document_number"] = match.group(1)
+        item["fmc_regulatory"] = True
+        # The published-document RSS issue timestamp is midnight Eastern, not
+        # a measured public availability time. Keep it date-only for freshness.
+        stamp = publication_timestamp(item["published"])
+        if stamp and stamp.minute == 0 and stamp.hour in (4, 5):
+            item["published"] = stamp.date().isoformat()
+    return items
 
 
 def businesswire_items(payload, source):
@@ -328,6 +381,14 @@ def label_item(item, config):
     searchable = " ".join((item.get("title", ""), item.get("summary", ""), item.get("link", "")))
     text_exclusions = [term for term in config["exclude_terms"] if not DENIED_SOURCE.fullmatch(term)]
     if text_exclusions and matcher(text_exclusions).search(searchable):
+        return None
+    if item.get("fmc_regulatory"):
+        text = searchable.casefold()
+        if re.search(r"performance review board|agency information collection|paperwork reduction act|privacy act|sunshine act", text):
+            return None
+        if re.search(r"investigat|enforcement|final rule|proposed rule|terminal operator|demurrage|detention|shipping act|ocean common carrier|notice of agreements filed|complaint and assignment|charge complaint|cease and desist|traffic mitigation", text):
+            return ("P2", "Federal Maritime Commission", "PRIMARY SOURCE — " +
+                    ("Federal Register public inspection" if item.get("publication_time_basis") else "Federal Register"))
         return None
     if item.get("sec_issuer") and sec_filings.sec_host(item["source"]):
         return ("P2", item["sec_issuer"], "SEC issuer filing — review contents")
@@ -448,6 +509,8 @@ def log_delivery(entry, label):
 def expanded_sources(cfg):
     sources = [("docket:" + cfg["stb_docket_feed"], cfg["stb_docket_feed"], False)]
     sources.extend(sec_filings.issuer_sources(cfg.get("sec_issuers", [])))
+    if cfg.get("fmc_public_inspection"):
+        sources.append(("official:fmc-public-inspection", FMC_PI_URL, False))
     for url in cfg["rss_feeds"]:
         if "sec.gov" in url:
             # Three overlapping pages reduce but cannot eliminate EDGAR coverage gaps.
@@ -498,6 +561,10 @@ def collect_source(source):
     try:
         if source_id.startswith("sec:issuer:"):
             entries = sec_filings.parse(fetch(url, sec=True), is_html, url)
+        elif source_id == "official:fmc-public-inspection":
+            entries = fmc_inspection_items(fetch(url, timeout=15, attempts=2), url)
+        elif url == FMC_RSS_URL:
+            entries = fmc_rss_items(fetch(url, timeout=15, attempts=2), url)
         elif isinstance(is_html, dict):
             spec = is_html
             body = json.dumps(spec["post_json"]).encode() if spec.get("post_json") is not None else None
