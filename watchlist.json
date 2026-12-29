@@ -10,11 +10,13 @@
   "sec_issuers": [
     {"cik": "0000940942", "company": "Hub Group"}
   ],
+  "fmc_public_inspection": true,
   "rss_feeds": [
     "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&CIK=&type=8-K&company=&dateb=&owner=include&start=0&count=100&output=atom",
     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=surface-transportation-board",
     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-motor-carrier-safety-administration",
     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-railroad-administration",
+    "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-maritime-commission",
     "https://www.eia.gov/rss/todayinenergy.xml",
     "https://www.prnewswire.com/rss/transportation-trucking-railroad-latest-news/transportation-trucking-railroad-latest-news-list.rss",
     "https://www.prnewswire.com/rss/supply-chain-logistics-latest-news/supply-chain-logistics-latest-news-list.rss",
@@ -1020,10 +1022,11 @@
       "verification_status": "candidate_pending_runtime"
     },
     {
-      "id": "fmc",
+      "id": "fmc-newsroom",
       "company": "Federal Maritime Commission",
-      "url": "https://www.fmc.gov/feed/",
-      "kind": "rss",
+      "url": "https://www.fmc.gov/news-and-advisories/",
+      "kind": "html",
+      "selector": "h2 a[href], h3 a[href], a[href]:has(h2), a[href]:has(h3)",
       "role": "news",
       "discovery_category": "official",
       "enabled": true,
