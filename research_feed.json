@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-29",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 10,
+    "expected_slots_so_far": 11,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 10,
+    "successful_slots": 11,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-29T16:01:03.713503+00:00",
+  "generated_at": "2026-12-29T16:21:03.561900+00:00",
   "items": [
     {
       "captured_at": "2026-12-28T20:40:44+00:00",
@@ -83,15 +83,15 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-29T16:01:03+00:00",
+    "checked_at": "2026-12-29T16:21:03+00:00",
     "counts": {
-      "backoff_sources": 143,
-      "checked_sources": 287,
+      "backoff_sources": 153,
+      "checked_sources": 277,
       "manual_repair_sources": 31,
       "quarantined_sources": 118,
       "queued_alerts": 1,
       "source_count": 430,
-      "source_errors": 11,
+      "source_errors": 1,
       "successful_sources": 276,
       "unresolved_destinations": 1
     },
@@ -103,7 +103,9 @@
       "sources_not_verified_this_run": [],
       "successful": 4
     },
-    "freshness_holds": {},
+    "freshness_holds": {
+      "unverified_publication_time": 3
+    },
     "policy_exclusions": 0,
     "state": "incomplete"
   }
