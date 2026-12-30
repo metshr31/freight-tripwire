@@ -30,6 +30,7 @@ import port_operations
 import ep724_monitor
 import sec_filings
 import federal_register as fr
+import doj_freight as doj
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
 from research_output import remember_research_item, research_items
@@ -387,6 +388,8 @@ def label_item(item, config):
         return None
     if item.get("fr_pass"):
         return fr.label(item)
+    if item.get("source") == doj.API:
+        return doj.label(item)
     if item.get("fmc_regulatory"):
         text = searchable.casefold()
         if re.search(r"performance review board|agency information collection|paperwork reduction act|privacy act|sunshine act", text):
@@ -519,6 +522,8 @@ def expanded_sources(cfg):
                         ("official:fr-daily-issue", fr.ISSUE, False)])
     if cfg.get("fmc_public_inspection"):
         sources.append(("official:fmc-public-inspection", FMC_PI_URL, False))
+    if cfg.get("doj_freight_enforcement"):
+        sources.append((doj.SOURCE_ID, doj.API, False))
     for url in cfg["rss_feeds"]:
         if "sec.gov" in url:
             # Three overlapping pages reduce but cannot eliminate EDGAR coverage gaps.
@@ -579,6 +584,8 @@ def collect_source(source):
                 for item in entries: item["fr_delayed_checked_day"] = fr.day_now()
         elif source_id == "official:fmc-public-inspection":
             entries = fmc_inspection_items(fetch(url, timeout=15, attempts=2), url)
+        elif source_id == doj.SOURCE_ID:
+            entries = doj.collect(fetch)
         elif url == FMC_RSS_URL:
             entries = fmc_rss_items(fetch(url, timeout=15, attempts=2), url)
         elif isinstance(is_html, dict):
@@ -677,6 +684,9 @@ def alert_freshness(item, max_age, at=None):
     special = fr.issue_freshness(item, at)
     if special is not None:
         return special
+    special = doj.first_observation_freshness(item, max_age, at)
+    if special is not None:
+        return special
     if at is None:
         return freshness_verdict(item, max_age)
     return freshness_verdict(item, max_age, at)
@@ -760,7 +770,11 @@ def run(cfg, dry_run=False):
         try:
             if error:
                 raise error
-            if not quarantine.recovered(health, entries, publication_timestamp, time.time()):
+            previous_success = health.get("last_success")
+            # DOJ publishes calendar dates. Its two-probe recovery requires a valid
+            # official dated release in a schema-validated complete API window.
+            probe = doj.date_probe if source_id == doj.SOURCE_ID else publication_timestamp
+            if not quarantine.recovered(health, entries, probe, time.time()):
                 health["last_recovery_probe"] = now()
                 continue
             source_count += 1
@@ -780,6 +794,9 @@ def run(cfg, dry_run=False):
                 state["fr_pending_issue_dates"] = sorted(pending)[-7:]
             if source_id.startswith("official:fr-"):
                 health["targeted_body_gaps"] = sum(x.get("fr_body_status") in {"unavailable","limit"} for x in entries)
+            if source_id == doj.SOURCE_ID:
+                health["doj_material_candidates"] = sum(bool(x.get("doj_material")) for x in entries)
+                health["doj_time_precision"] = "calendar date; bounded first observation for alerts"
             if source_id in edgar_ids:
                 edgar_succeeded.add(source_id)
             if isinstance(is_html, dict):
@@ -804,6 +821,11 @@ def run(cfg, dry_run=False):
             for item in entries:
                 if excluded_entry(item):
                     continue
+                if source_id == doj.SOURCE_ID:
+                    if not item.get("doj_material"):
+                        continue
+                    item["doj_observed_after"] = previous_success
+                    item["doj_observed_at"] = health["last_success"]
                 key = item_key(item)
                 number = fr.document_number(item)
                 if number in fr_alerted:

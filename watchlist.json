@@ -2203,5 +2203,6 @@
   "ep724_enabled": true,
   "rss_source_id_overrides": {
     "https://www.federalreserve.gov/feeds/press_all.xml": "rss:fed-press-v2"
-  }
+  },
+  "doj_freight_enforcement": true
 }
