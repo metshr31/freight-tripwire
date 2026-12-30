@@ -954,11 +954,11 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "retired_replaced_endpoint"
     },
     {
       "id": "tcu",
@@ -1189,11 +1189,11 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "retired_replaced_endpoint"
     },
     {
       "id": "aar-press-releases",
@@ -1488,11 +1488,11 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "retired_replaced_endpoint"
     },
     {
       "id": "port-houston",
@@ -2103,6 +2103,100 @@
       "timeout": 12,
       "attempts": 1,
       "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "id": "bmwed-official-rss-v2",
+      "company": "BMWED",
+      "url": "https://www.bmwe.org/rss.xml",
+      "kind": "rss",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "id": "port-virginia-news-rss-v2",
+      "company": "Port of Virginia",
+      "url": "https://www.portofvirginia.com/news/feed/",
+      "kind": "rss",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "id": "gct-press-rss-v2",
+      "company": "Global Container Terminals",
+      "url": "https://globalterminals.com/category/press-releases/feed/",
+      "kind": "rss",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "id": "iana-press-room-v2",
+      "company": "IANA",
+      "url": "https://intermodal.org/iana-press-releases?page=1",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": ".pressrm-list a[href^=\"/article/\"]",
+      "link_pattern": "/article/[^/]+",
+      "date_selector": ".pressrm-date",
+      "require_card_date": true
+    },
+    {
+      "id": "msc-newsroom-v2",
+      "company": "MSC",
+      "url": "https://www.msc.com/en/newsroom/news",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": "a[href^=\"/en/newsroom/\"]:has(.msc-slider__slide-title)",
+      "link_pattern": "/en/newsroom/(?:news|customer-advisories|press-releases)/",
+      "headline_selector": ".msc-slider__slide-title",
+      "date_selector": ".msc-slider__slide-date",
+      "require_card_date": true
+    },
+    {
+      "id": "yang-ming-customer-notices-v2",
+      "company": "Yang Ming",
+      "url": "https://e-solution.yangming.com/News/press_release/PressRelease.aspx?BulletinType=Notice",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": "div.subject a[href*=\"PressContent.aspx?\"]",
+      "link_pattern": "/PressContent\\.aspx$",
+      "card_attrs": {
+        "style": "margin-top: 10px; border-bottom: 1px;"
+      },
+      "card_date_selector": ".date",
+      "require_card_date": true
     }
   ],
   "port_operations_enabled": true,

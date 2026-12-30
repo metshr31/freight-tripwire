@@ -4890,13 +4890,13 @@
       "url": "https://porttr.com/communiques-de-presse/",
       "kind": "html",
       "id": "na-489f08e2ece8",
-      "enabled": true,
+      "enabled": false,
       "aliases": [
         "Port of Trois-Rivieres"
       ],
       "track_updates": false,
       "language": "en/fr",
-      "verification_status": "runtime_verified",
+      "verification_status": "retired_replaced_endpoint",
       "source_label": "Official port authority",
       "entity_type": "port",
       "exclude_headline_regex": "cruise|crucero|croisi[eè]re|yacht|plaisance|charity|golf|scholarship",
@@ -5362,13 +5362,13 @@
       "url": "https://cantruck.ca/news/",
       "kind": "html",
       "id": "na-ff224a8d6557",
-      "enabled": true,
+      "enabled": false,
       "aliases": [
         "Canadian Trucking Alliance"
       ],
       "track_updates": false,
       "language": "en/fr",
-      "verification_status": "runtime_verified",
+      "verification_status": "retired_replaced_endpoint",
       "source_label": "Industry association statement",
       "entity_type": "association",
       "verified_at_utc": "2026-11-22T21:22:48.446729+00:00",
@@ -5932,6 +5932,54 @@
       "selector": "article h2.entry-title a",
       "link_pattern": "/[^/]+/?$",
       "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "company": "Canadian Trucking Alliance",
+      "country": "CA",
+      "modes": [
+        "truckload",
+        "LTL"
+      ],
+      "role": "news",
+      "allow_headline_links": true,
+      "url": "https://cantruck.ca/feed/",
+      "kind": "rss",
+      "id": "na-cta-official-rss-v2",
+      "enabled": true,
+      "aliases": [
+        "Canadian Trucking Alliance"
+      ],
+      "track_updates": false,
+      "language": "en/fr",
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "source_label": "Industry association statement",
+      "entity_type": "association",
+      "attempts": 1,
+      "timeout": 12
+    },
+    {
+      "company": "Port of Trois-Rivieres",
+      "country": "CA",
+      "modes": [
+        "ports"
+      ],
+      "role": "news",
+      "allow_headline_links": true,
+      "url": "https://porttr.com/feed/",
+      "kind": "rss",
+      "id": "na-trois-rivieres-fr-rss-v2",
+      "enabled": true,
+      "aliases": [
+        "Port of Trois-Rivieres"
+      ],
+      "track_updates": false,
+      "language": "en/fr",
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "source_label": "Official port authority",
+      "entity_type": "port",
+      "exclude_headline_regex": "cruise|crucero|croisi[eè]re|yacht|plaisance|charity|golf|scholarship",
+      "attempts": 1,
+      "timeout": 12
     }
   ],
   "coverage": [
@@ -7907,7 +7955,8 @@
       "official_homepage": "https://porttr.com/en/press-releases/",
       "source_ids": [
         "na-85fd775cb3ac",
-        "na-489f08e2ece8"
+        "na-489f08e2ece8",
+        "na-trois-rivieres-fr-rss-v2"
       ],
       "status": "direct_sources_verified",
       "note": ""
@@ -8167,7 +8216,8 @@
       "company": "Canadian Trucking Alliance",
       "official_homepage": "https://cantruck.ca/",
       "source_ids": [
-        "na-ff224a8d6557"
+        "na-ff224a8d6557",
+        "na-cta-official-rss-v2"
       ],
       "status": "direct_sources_verified",
       "note": ""
