@@ -1193,10 +1193,23 @@
       "verification_status": "candidate_pending_runtime"
     },
     {
-      "id": "aar",
+      "id": "aar-press-releases",
       "company": "AAR",
-      "url": "https://www.aar.org/news/",
-      "kind": "html",
+      "url": "https://www.aar.org/aar_news/press-releases/feed/",
+      "kind": "rss",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_runtime"
+    },
+    {
+      "id": "aar-weekly-traffic",
+      "company": "AAR",
+      "url": "https://www.aar.org/aar_news/weekly-rail-traffic-data/feed/",
+      "kind": "rss",
       "role": "news",
       "discovery_category": "official",
       "enabled": true,

@@ -583,11 +583,15 @@ def collect_source(source):
         elif isinstance(is_html, dict):
             spec = is_html
             body = json.dumps(spec["post_json"]).encode() if spec.get("post_json") is not None else None
+            request_headers = {"Content-Type": "application/json"} if body else None
+            if source_id in {"discovery:aar-press-releases", "discovery:aar-weekly-traffic"}:
+                # Use an identified RSS client and request the official XML directly.
+                request_headers = {"User-Agent": USER_AGENT,
+                                   "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.1"}
             raw = fetch(spec.get("request_url", url),
                         timeout=spec.get("timeout", 20),
                         attempts=spec.get("attempts", 2),
-                        data=body,
-                        request_headers={"Content-Type": "application/json"} if body else None)
+                        data=body, request_headers=request_headers)
             parsers = {"rss": lambda raw, spec: rss_items(raw, spec["url"]), "html": primary_html_items,
                        "inline": inline_items, "documents": document_items, "central": central_items, "notices": notice_items, "lazaro": lazaro_items}
             items = parsers[spec["kind"]](raw, spec)
