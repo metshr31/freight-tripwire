@@ -2,15 +2,70 @@
   "cadence": {
     "date_et": "2026-12-30",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 3,
+    "expected_slots_so_far": 4,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 3,
+    "successful_slots": 4,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-30T13:41:20.162893+00:00",
+  "generated_at": "2026-12-30T14:00:55.632380+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-30T14:00:44+00:00",
+      "id": "dfbf45b58fa2844af9c1f6ea",
+      "original_url": "https://public-inspection.federalregister.gov/2026-26651.pdf",
+      "priority": "P2",
+      "published_at": "2026-12-30T13:45:00+00:00",
+      "source": "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json",
+      "title": "Exemption Application: Qualification of Drivers; Implantable Cardioverter Defibrillator",
+      "url": "https://public-inspection.federalregister.gov/2026-26651.pdf",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-30T14:00:44+00:00",
+      "id": "8c9034cc5492ababb6c5e202",
+      "original_url": "https://public-inspection.federalregister.gov/2026-26599.pdf",
+      "priority": "P2",
+      "published_at": "2026-12-30T13:45:00+00:00",
+      "source": "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json",
+      "title": "Roster of Arbitrators; Annual Update",
+      "url": "https://public-inspection.federalregister.gov/2026-26599.pdf",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-30T14:00:44+00:00",
+      "id": "5f3f791889884ae3eec2ad73",
+      "original_url": "https://public-inspection.federalregister.gov/2026-26601.pdf",
+      "priority": "P2",
+      "published_at": "2026-12-30T13:45:00+00:00",
+      "source": "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json",
+      "title": "Roster of Arbitrators; Annual Update",
+      "url": "https://public-inspection.federalregister.gov/2026-26601.pdf",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-30T14:00:44+00:00",
+      "id": "597e2b0296c7e36678d46c49",
+      "original_url": "https://public-inspection.federalregister.gov/2026-26598.pdf",
+      "priority": "P2",
+      "published_at": "2026-12-30T13:45:00+00:00",
+      "source": "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json",
+      "title": "Exemption: Trackage Rights; BNSF Railway Co.; Union Pacific Railroad Co.",
+      "url": "https://public-inspection.federalregister.gov/2026-26598.pdf",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
+    {
+      "captured_at": "2026-12-30T14:00:43+00:00",
+      "id": "6479a314caa3b3a3f2af2960",
+      "original_url": "https://www.sec.gov/Archives/edgar/data/885568/000119312526514086/0001193125-26-514086-index.htm",
+      "priority": "P2",
+      "published_at": "2026-12-30T13:55:00+00:00",
+      "source": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&owner=include&start=0&count=100&output=atom",
+      "title": "8-K - OLD DOMINION ELECTRIC COOPERATIVE (0000885568) (Filer)",
+      "url": "https://www.sec.gov/Archives/edgar/data/885568/000119312526514086/0001193125-26-514086-index.htm",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-28T20:40:44+00:00",
       "id": "a24a03015f48dd95d8af721d",
@@ -72,16 +127,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-30T13:41:19+00:00",
+    "checked_at": "2026-12-30T14:00:55+00:00",
     "counts": {
-      "backoff_sources": 46,
-      "checked_sources": 388,
+      "backoff_sources": 120,
+      "checked_sources": 314,
       "manual_repair_sources": 21,
       "quarantined_sources": 109,
       "queued_alerts": 0,
       "source_count": 434,
-      "source_errors": 49,
-      "successful_sources": 314,
+      "source_errors": 2,
+      "successful_sources": 312,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
