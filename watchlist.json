@@ -1891,11 +1891,11 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "id": "cargolux",
@@ -2067,8 +2067,47 @@
       "card_date_selector": "td:first-child",
       "require_card_date": true,
       "link_pattern": "/wp-content/uploads/.*[.]pdf"
+    },
+    {
+      "id": "atsg-newsroom-v2",
+      "company": "Air Transport Services Group",
+      "url": "https://www.atsginc.com/news-and-media/newsroom/year",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_runtime",
+      "selector": "td .title a",
+      "card_tag": "tr",
+      "card_date_selector": "time",
+      "require_card_date": true,
+      "link_pattern": "/news-and-media/newsroom/year/20[0-9]{2}/[^/]+"
+    },
+    {
+      "id": "port-baltimore-mdot-press",
+      "company": "Port of Baltimore (MDOT)",
+      "url": "https://mdot.maryland.gov/tso/Pages/NewsRelease_Archive.aspx",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "selector": "tr a[title*=\"Port of Baltimore\" i],tr a[title*=\"Maryland Port Administration\" i]",
+      "card_tag": "tr",
+      "card_date_selector": "td:first-child",
+      "title_from_card": true,
+      "require_card_date": true,
+      "link_pattern": "/tso/pages/newsroomdetails.aspx",
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime"
     }
   ],
   "port_operations_enabled": true,
-  "ep724_enabled": true
+  "ep724_enabled": true,
+  "rss_source_id_overrides": {
+    "https://www.federalreserve.gov/feeds/press_all.xml": "rss:fed-press-v2"
+  }
 }

@@ -529,7 +529,8 @@ def expanded_sources(cfg):
                 sources.append((f"sec:{start}", urllib.parse.urlunsplit((parsed.scheme, parsed.netloc,
                                 parsed.path, urllib.parse.urlencode(query), parsed.fragment)), False))
         else:
-            sources.append((url, url, False))
+            # A verified repaired feed may need a fresh ID after an obsolete manual hold.
+            sources.append((cfg.get("rss_source_id_overrides", {}).get(url, url), url, False))
     for url in cfg.get("html_feeds", []):
         sources.append((url, url, False))
     for url in cfg["stb_official_pages"]:
