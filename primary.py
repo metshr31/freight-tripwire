@@ -75,6 +75,10 @@ def html_items(payload, spec):
         card = anchor.find_parent(["article", "li"]) or anchor.parent
         if spec.get("card_class"):
             card = anchor.find_parent(class_=spec["card_class"])
+        if spec.get("card_tag"):
+            card = anchor.find_parent(spec["card_tag"])
+        if spec.get("card_attrs"):
+            card = anchor.find_parent(attrs=spec["card_attrs"])
         if spec.get("title_from_card") and card:
             # Some official IR indexes label every PDF only 'Leer más' or 'Download'.
             title = clean(card.get_text(" ", strip=True).replace(anchor.get_text(" ", strip=True), ""))
@@ -101,12 +105,22 @@ def html_items(payload, spec):
             date = card.find("time")
             if date:
                 published = date.get("datetime") or clean(date.get_text(" "))
+        if spec.get("card_summary_selector") and card:
+            summary_node = card.select_one(spec["card_summary_selector"])
+            if summary_node:
+                summary = clean(summary_node.get_text(" "))[:1200]
+        if spec.get("card_date_selector") and card:
+            date = card.select_one(spec["card_date_selector"])
+            if date:
+                published = date.get("datetime") or clean(date.get_text(" "))
         if not published and spec.get("date_selector"):
             date = anchor.select_one(spec["date_selector"])
             if date:
                 # Preserve source date precision; the publisher article may
                 # independently expose a timezone-qualified timestamp.
                 published = date.get("datetime") or clean(date.get_text(" ")).split(" | ", 1)[0]
+        if spec.get("require_card_date") and not published:
+            continue
         item = {"title": title, "summary": summary, "link": canonical(url),
                 "published": published, "source": spec["url"], "community": False}
         key = canonical(url)

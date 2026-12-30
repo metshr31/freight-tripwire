@@ -97,12 +97,13 @@
       "aliases": [
         "CSX"
       ],
-      "enabled": true,
+      "enabled": false,
       "track_updates": false,
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
       "verification_entry_count": 10,
-      "verification_sample_title": "CSX Executive Vice President and Chief Financial Officer to Address Baird Global Industrial Conference"
+      "verification_sample_title": "CSX Executive Vice President and Chief Financial Officer to Address Baird Global Industrial Conference",
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "url": "https://www.csx.com/index.cfm/customers/news/service-bulletins1/",
@@ -114,12 +115,13 @@
       "aliases": [
         "CSX"
       ],
-      "enabled": true,
+      "enabled": false,
       "track_updates": true,
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
       "verification_entry_count": 10,
-      "verification_sample_title": "CSX Customer Advisory: Update on Microsoft Global Outage"
+      "verification_sample_title": "CSX Customer Advisory: Update on Microsoft Global Outage",
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "url": "https://www.csx.com/index.cfm/customers/news/customer-news/",
@@ -131,12 +133,13 @@
       "aliases": [
         "CSX"
       ],
-      "enabled": true,
+      "enabled": false,
       "track_updates": true,
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
       "verification_entry_count": 10,
-      "verification_sample_title": "CSXT HDF Fuel Index Rate Adjustment Update for December 1, 2026"
+      "verification_sample_title": "CSXT HDF Fuel Index Rate Adjustment Update for December 1, 2026",
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "url": "https://www.csx.com/",
@@ -4256,13 +4259,13 @@
       "url": "https://investors.csx.com/rss/pressrelease.aspx",
       "kind": "rss",
       "role": "news",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "allowed_hosts": [
         "csx.com"
       ],
       "track_updates": false,
-      "verification_status": "runtime_verified",
+      "verification_status": "retired_dead_endpoint",
       "verified_at_utc": "2026-11-22T20:55:59Z",
       "verification_entry_count": 10
     },
@@ -5694,14 +5697,14 @@
       "url": "https://investors.csx.com/news-and-events/news/",
       "kind": "html",
       "role": "news",
-      "enabled": true,
+      "enabled": false,
       "aliases": [
         "CSX"
       ],
       "track_updates": false,
       "allow_headline_links": true,
       "require_freight_context": false,
-      "verification_status": "candidate_pending_GitHub_runtime"
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "id": "nolan-parent-news",
@@ -5756,6 +5759,94 @@
       "card_class": "text-holder",
       "link_pattern": "^/about-us/press-releases/[^/]+/?$",
       "observe_releases": true
+    },
+    {
+      "id": "csx-press-releases-v3",
+      "company": "CSX",
+      "aliases": [
+        "CSX"
+      ],
+      "url": "https://csx.com/media/press-releases",
+      "kind": "html",
+      "role": "news",
+      "enabled": true,
+      "allow_headline_links": true,
+      "track_updates": false,
+      "require_freight_context": false,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "link_pattern": "/media/press-releases/[^/]+",
+      "title_dedupe_group": "csx-release",
+      "selector": ".PagePromo-title a",
+      "card_class": "PagePromo-content",
+      "card_date_selector": ".PagePromo-date",
+      "card_summary_selector": ".PagePromo-description",
+      "require_card_date": true
+    },
+    {
+      "id": "csx-customer-advisories-v3",
+      "company": "CSX",
+      "aliases": [
+        "CSX"
+      ],
+      "url": "https://csx.com/customer-advisories",
+      "kind": "html",
+      "role": "service",
+      "enabled": true,
+      "allow_headline_links": true,
+      "track_updates": true,
+      "require_freight_context": false,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "link_pattern": "/media/(?:customers|company-news)/[^/]+",
+      "selector": ".PagePromo-title a",
+      "card_class": "PagePromo-content",
+      "card_date_selector": ".PagePromo-date",
+      "card_summary_selector": ".PagePromo-description",
+      "require_card_date": true
+    },
+    {
+      "id": "csx-customer-updates-v3",
+      "company": "CSX",
+      "aliases": [
+        "CSX"
+      ],
+      "url": "https://csx.com/media/customers",
+      "kind": "html",
+      "role": "service",
+      "enabled": true,
+      "allow_headline_links": true,
+      "track_updates": true,
+      "require_freight_context": false,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "link_pattern": "/media/customers/[^/]+",
+      "selector": ".PagePromo-title a",
+      "card_class": "PagePromo-content",
+      "card_date_selector": ".PagePromo-date",
+      "card_summary_selector": ".PagePromo-description",
+      "require_card_date": true
+    },
+    {
+      "id": "csx-investor-news-v3",
+      "company": "CSX",
+      "aliases": [
+        "CSX"
+      ],
+      "url": "https://investors.csx.com/news-events/news-releases",
+      "kind": "html",
+      "role": "news",
+      "enabled": true,
+      "allow_headline_links": true,
+      "track_updates": false,
+      "require_freight_context": false,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": ".nir-widget--news--headline a",
+      "card_attrs": {
+        "data-label": "Title"
+      },
+      "card_date_selector": ".nir-widget--news--date-time",
+      "card_summary_selector": ".nir-widget--news--teaser",
+      "require_card_date": true,
+      "link_pattern": "/news-releases/news-release-details/[^/]+",
+      "title_dedupe_group": "csx-release"
     }
   ],
   "coverage": [

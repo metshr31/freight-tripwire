@@ -8,7 +8,10 @@
     "https://www.stb.gov/proceedings-actions/filings/?action=stb_hook_table_filings&current-page=1&per-page=50&sort-by=&sort-order="
   ],
   "sec_issuers": [
-    {"cik": "0000940942", "company": "Hub Group"}
+    {
+      "cik": "0000940942",
+      "company": "Hub Group"
+    }
   ],
   "fmc_public_inspection": true,
   "federal_register_reconciliation": true,
@@ -1069,11 +1072,11 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "id": "ustr",
@@ -1225,11 +1228,11 @@
       "kind": "rss",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "id": "smc3",
@@ -1433,11 +1436,11 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "id": "port-lb",
@@ -1498,11 +1501,11 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
-      "verification_status": "candidate_pending_runtime"
+      "verification_status": "retired_dead_endpoint"
     },
     {
       "id": "port-charleston",
@@ -1997,6 +2000,73 @@
       "timeout": 12,
       "attempts": 1,
       "verification_status": "candidate_pending_runtime"
+    },
+    {
+      "id": "nlrb-press-rss-v2",
+      "company": "NLRB",
+      "url": "https://www.nlrb.gov/rss/rssPressReleases.xml",
+      "kind": "rss",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "id": "nmfta-press-v2",
+      "company": "NMFTA",
+      "url": "https://nmfta.org/news/news-type/press-release/",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": ".wp-block-post-title a",
+      "card_class": "wp-block-group",
+      "card_date_selector": "time",
+      "require_card_date": true,
+      "link_pattern": "/news/[^/]+/?$"
+    },
+    {
+      "id": "port-la-archive-v2",
+      "company": "Port of Los Angeles",
+      "url": "https://portoflosangeles.org/news/news-release-archive",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": "tr td a[href*=\"News-Releases/\"]",
+      "card_tag": "tr",
+      "card_date_selector": "td:last-child",
+      "require_card_date": true,
+      "link_pattern": "/references/20[0-9]{2}-News-Releases/[^/]+"
+    },
+    {
+      "id": "port-houston-releases-v2",
+      "company": "Port Houston",
+      "url": "https://porthouston.com/news-media-press/press-releases/",
+      "kind": "html",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": "tr td a[href*=\".pdf\"]",
+      "card_tag": "tr",
+      "card_date_selector": "td:first-child",
+      "require_card_date": true,
+      "link_pattern": "/wp-content/uploads/.*[.]pdf"
     }
   ],
   "port_operations_enabled": true,
