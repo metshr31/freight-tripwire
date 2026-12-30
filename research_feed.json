@@ -2,15 +2,26 @@
   "cadence": {
     "date_et": "2026-12-30",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 13,
+    "expected_slots_so_far": 14,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 13,
+    "successful_slots": 14,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-30T17:00:52.828119+00:00",
+  "generated_at": "2026-12-30T17:21:20.976641+00:00",
   "items": [
+    {
+      "captured_at": "2026-12-30T17:20:46+00:00",
+      "id": "7d996abde3c960ab4d8eac2b",
+      "original_url": "https://www.aar.org/news/aar-reports-weekly-rail-traffic-for-the-week-ending-december-26-2026/",
+      "priority": "P2",
+      "published_at": "2026-12-30T17:00:00+00:00",
+      "source": "https://www.aar.org/aar_news/weekly-rail-traffic-data/feed/",
+      "title": "AAR Reports Weekly Rail Traffic for the Week Ending December 26, 2026",
+      "url": "https://www.aar.org/news/aar-reports-weekly-rail-traffic-for-the-week-ending-december-26-2026/",
+      "verification": "source_attribution_timestamp_and_destination"
+    },
     {
       "captured_at": "2026-12-30T14:00:44+00:00",
       "id": "dfbf45b58fa2844af9c1f6ea",
@@ -116,7 +127,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-30T17:00:52+00:00",
+    "checked_at": "2026-12-30T17:21:20+00:00",
     "counts": {
       "backoff_sources": 113,
       "checked_sources": 321,
@@ -124,8 +135,8 @@
       "quarantined_sources": 103,
       "queued_alerts": 1,
       "source_count": 434,
-      "source_errors": 1,
-      "successful_sources": 320,
+      "source_errors": 2,
+      "successful_sources": 319,
       "unresolved_destinations": 1
     },
     "edgar_coverage": {
