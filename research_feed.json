@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-30",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 22,
+    "expected_slots_so_far": 23,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 22,
+    "successful_slots": 23,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-30T20:00:53.990875+00:00",
+  "generated_at": "2026-12-30T20:20:54.000382+00:00",
   "items": [
     {
       "captured_at": "2026-12-30T17:20:46+00:00",
@@ -109,17 +109,6 @@
       "title": "Bimbo Bakeries Teamsters Launch ULP Strike",
       "url": "https://teamster.org/2026/12/bimbo-bakeries-teamsters-launch-ulp-strike/",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-23T20:01:06+00:00",
-      "id": "c2b6196af82eb32624fea521",
-      "original_url": "https://blet.org/news/fra-final-rule-establishes-english-language-proficiency-standards-for-train-crews/",
-      "priority": "P2",
-      "published_at": "2026-12-23T19:19:54+00:00",
-      "source": "https://ble-t.org/feed/",
-      "title": "FRA final rule establishes English-language proficiency standards for train crews",
-      "url": "https://blet.org/news/fra-final-rule-establishes-english-language-proficiency-standards-for-train-crews/",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -127,7 +116,7 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-30T20:00:53+00:00",
+    "checked_at": "2026-12-30T20:20:53+00:00",
     "counts": {
       "backoff_sources": 125,
       "checked_sources": 309,
@@ -135,8 +124,8 @@
       "quarantined_sources": 104,
       "queued_alerts": 0,
       "source_count": 434,
-      "source_errors": 0,
-      "successful_sources": 309,
+      "source_errors": 1,
+      "successful_sources": 308,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
