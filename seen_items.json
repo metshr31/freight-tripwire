@@ -3080,11 +3080,9 @@
     "last_week": "2026-12-11",
     "retry_after": 0
   },
-  "fr_pending_issue_dates": [
-    "2026-12-30"
-  ],
+  "fr_pending_issue_dates": [],
   "last_health_alert_epoch": 1796419650.033864,
-  "last_run_utc": "2026-12-30T14:20:56+00:00",
+  "last_run_utc": "2026-12-30T14:41:24+00:00",
   "port_operations": {
     "imports": {
       "alerted": {
@@ -41395,6 +41393,13 @@
       "status": "ignored",
       "title": "Stan Named to Inc.'s 2026 Best in Business List for Best AI Implementation"
     },
+    "4f125097fb9b1c29f0661751": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "GDC CEO Tom Prendergast to Retire; Catherine Rinaldi Named Acting CEO"
+    },
     "4f126f2336fc0373e84a13af": {
       "entry": null,
       "first_seen": "2026-12-21T21:20:46+00:00",
@@ -43353,6 +43358,13 @@
       "label": null,
       "status": "ignored",
       "title": "Sidus Space's LizzieSat-4 Completes Testing, Joins LizzieSat-5 Awaiting Launch on SpaceX Bandwagon-6"
+    },
+    "53a4b4f2a826561c48d954c0": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "8-K - Our Bond, Inc. (0001756064) (Filer)"
     },
     "53a58997941bdec3cf331c08": {
       "entry": null,
@@ -49893,6 +49905,13 @@
       "status": "baseline",
       "title": "2025-08-15 Suspicious SMS Alert : KLN Logistics Group Limited (formerly known as Kerry Logistics Network Limited) wishes to alert its customers and members of the public to a suspi"
     },
+    "619e06d2c06d636d00b3bae4": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:51+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "8-K - FOXO TECHNOLOGIES INC. (0001812360) (Filer)"
+    },
     "619f852f3671dd87502a0215": {
       "entry": null,
       "first_seen": "2026-12-23T21:20:44+00:00",
@@ -54606,6 +54625,13 @@
       "label": null,
       "status": "ignored",
       "title": "Rigel Presents New Clinical Data Highlighting the Potential of VEPPANU™ (vepdegestrant) Following Prior SERD Treatment and as Combination Therapy with Palbociclib at SABCS 2026"
+    },
+    "6c58627e9ca96a012c3bd3ae": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:49+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Fresh Express Helps Consumers Make 2027 a Fresh Start, Their Way"
     },
     "6c5afc827ba39cdb864e7fb2": {
       "entry": null,
@@ -99556,6 +99582,13 @@
       "status": "ignored",
       "title": "Dashlane Omnix® AI Advisor Accelerates Shadow AI Discovery and Remediation While Preserving Data Privacy"
     },
+    "cdacf3f0da8819b93a7faf9c": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:49+00:00",
+      "label": null,
+      "status": "ignored",
+      "title": "Mellow Mushroom Signs Franchise Agreement for Carrollton Restaurant in Georgia"
+    },
     "cdadbe85cf516d3516c71a5d": {
       "entry": null,
       "first_seen": "2026-12-30T13:00:50+00:00",
@@ -123555,6 +123588,15 @@
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Common Alloy Aluminum Sheet from Bahrain; Correction"
     },
+    "fr:2026-26496:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26496",
+      "label": null,
+      "status": "ignored",
+      "title": "Common Alloy Aluminum Sheet From Bahrain: Final Results of Countervailing Duty Administrative Review; 2024; Correction"
+    },
     "fr:2026-26497:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123563,6 +123605,15 @@
       "label": null,
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Chlorinated Isocyanurates from the People's Republic of China"
+    },
+    "fr:2026-26497:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26497",
+      "label": null,
+      "status": "ignored",
+      "title": "Chlorinated Isocyanurates From the People's Republic of China: Preliminary Results and Rescission, in Part, of Countervailing Duty Administrative Review; 2024"
     },
     "fr:2026-26498:inspection": {
       "entry": null,
@@ -123573,6 +123624,15 @@
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Frozen Warmwater Shrimp from Indonesia"
     },
+    "fr:2026-26498:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26498",
+      "label": null,
+      "status": "ignored",
+      "title": "Frozen Warmwater Shrimp From Indonesia: Preliminary Results and Rescission, in Part of Antidumping Duty Administrative Review; 2024-2025"
+    },
     "fr:2026-26499:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123581,6 +123641,15 @@
       "label": null,
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Certain New Pneumatic Off-The-Road Tires from India"
+    },
+    "fr:2026-26499:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26499",
+      "label": null,
+      "status": "ignored",
+      "title": "Certain New Pneumatic Off-the-Road Tires From India: Final Results of Countervailing Duty Administrative Review; 2024"
     },
     "fr:2026-26500:inspection": {
       "entry": null,
@@ -123591,6 +123660,15 @@
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Paper File Folders from India"
     },
+    "fr:2026-26500:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26500",
+      "label": null,
+      "status": "ignored",
+      "title": "Paper File Folders from India: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
+    },
     "fr:2026-26501:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123599,6 +123677,15 @@
       "label": null,
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Thermal Paper from Germany"
+    },
+    "fr:2026-26501:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26501",
+      "label": null,
+      "status": "ignored",
+      "title": "Thermal Paper From Germany: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025"
     },
     "fr:2026-26502:inspection": {
       "entry": null,
@@ -123609,6 +123696,15 @@
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Certain Pasta from Italy"
     },
+    "fr:2026-26502:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26502",
+      "label": null,
+      "status": "ignored",
+      "title": "Certain Pasta From Italy: Notice of Court Decision Not in Harmony With the Results of Antidumping Duty Administrative Review; Notice of Amended Final Results"
+    },
     "fr:2026-26503:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123617,6 +123713,15 @@
       "label": null,
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Rescission of Administrative Reviews"
+    },
+    "fr:2026-26503:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26503",
+      "label": null,
+      "status": "ignored",
+      "title": "Rescission of Antidumping and Countervailing Duty Administrative Reviews"
     },
     "fr:2026-26504:inspection": {
       "entry": null,
@@ -123627,6 +123732,15 @@
       "status": "baseline",
       "title": "Indian Gaming: Agua Caliente Band of Cahuilla Indians and State of California Gaming Compact Amendment; Approval by Operation of Law"
     },
+    "fr:2026-26504:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26504",
+      "label": null,
+      "status": "ignored",
+      "title": "Indian Gaming; Approval by Operation of Law of the Agua Caliente Band of Cahuilla Indians and State of California Gaming Compact Amendment"
+    },
     "fr:2026-26505:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123635,6 +123749,15 @@
       "label": null,
       "status": "baseline",
       "title": "Antidumping or Countervailing Duty Investigations, Orders, or Reviews: Welded Line Pipe from the Republic of Korea"
+    },
+    "fr:2026-26505:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26505",
+      "label": null,
+      "status": "ignored",
+      "title": "Welded Line Pipe From the Republic of Korea: Preliminary Results and Rescission, in Part, of Antidumping Duty Administrative Review; 2024-2025"
     },
     "fr:2026-26506:inspection": {
       "entry": null,
@@ -123645,6 +123768,15 @@
       "status": "baseline",
       "title": "Indian Gaming: Approval by Operation of Santa Ynez Band of Chumash Indians and State of California Gaming Compact Amendment; Approval by Operation of Law"
     },
+    "fr:2026-26506:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26506",
+      "label": null,
+      "status": "ignored",
+      "title": "Indian Gaming; Approval by Operation of Law of the Santa Ynez Band of Chumash Indians and State of California Gaming Compact Amendment"
+    },
     "fr:2026-26507:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123653,6 +123785,15 @@
       "label": null,
       "status": "baseline",
       "title": "Self-Regulatory Organizations; Proposed Rule Changes: Cboe EDGX Exchange, Inc."
+    },
+    "fr:2026-26507:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26507",
+      "label": null,
+      "status": "ignored",
+      "title": "Self-Regulatory Organizations; Cboe EDGX Exchange, Inc.; Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Establish Fees for Industry Members Related to Reas"
     },
     "fr:2026-26508:inspection": {
       "entry": null,
@@ -123663,6 +123804,15 @@
       "status": "baseline",
       "title": "Self-Regulatory Organizations; Proposed Rule Changes: The Nasdaq Stock Market LLC"
     },
+    "fr:2026-26508:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26508",
+      "label": null,
+      "status": "ignored",
+      "title": "Self-Regulatory Organizations; The Nasdaq Stock Market LLC; Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Clarify Monthly Administrative Fees"
+    },
     "fr:2026-26509:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123671,6 +123821,15 @@
       "label": null,
       "status": "baseline",
       "title": "Self-Regulatory Organizations; Proposed Rule Changes: Nasdaq PHLX LLC"
+    },
+    "fr:2026-26509:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26509",
+      "label": null,
+      "status": "ignored",
+      "title": "Self-Regulatory Organizations; Nasdaq PHLX LLC; Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Clarify Monthly Administrative Fees"
     },
     "fr:2026-26510:inspection": {
       "entry": null,
@@ -123681,6 +123840,15 @@
       "status": "baseline",
       "title": "Self-Regulatory Organizations; Proposed Rule Changes: New York Stock Exchange LLC"
     },
+    "fr:2026-26510:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26510",
+      "label": null,
+      "status": "ignored",
+      "title": "Self-Regulatory Organizations; New York Stock Exchange LLC; Notice of Filing and Immediate Effectiveness of Proposed Rule Change To Amend its Price List"
+    },
     "fr:2026-26511:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123689,6 +123857,15 @@
       "label": null,
       "status": "baseline",
       "title": "Self-Regulatory Organizations; Proposed Rule Changes: Cboe BZX Exchange, Inc."
+    },
+    "fr:2026-26511:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26511",
+      "label": null,
+      "status": "ignored",
+      "title": "Self-Regulatory Organizations; Cboe BZX Exchange, Inc.; Notice of Filing and Immediate Effectiveness of a Proposed Rule Change To Amend the Annual Listing Fees Applicable to Define"
     },
     "fr:2026-26512:inspection": {
       "entry": null,
@@ -123699,6 +123876,15 @@
       "status": "baseline",
       "title": "Indian Gaming: Approval by Operation of Law of the Pechanga Band of Indians and State of California Gaming Compact Amendment"
     },
+    "fr:2026-26512:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26512",
+      "label": null,
+      "status": "ignored",
+      "title": "Indian Gaming; Approval by Operation of Law of the Pechanga Band of Indians and State of California Gaming Compact Amendment"
+    },
     "fr:2026-26513:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123707,6 +123893,15 @@
       "label": null,
       "status": "baseline",
       "title": "Indian Gaming: Approval by Operation of Law of the Fort Mojave Indian Tribe of Arizona, California and Nevada, and State of California Gaming Compact"
+    },
+    "fr:2026-26513:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26513",
+      "label": null,
+      "status": "ignored",
+      "title": "Indian Gaming; Approval by Operation of Law of the Fort Mojave Indian Tribe of Arizona, California & Nevada, and State of California Gaming Compact"
     },
     "fr:2026-26514:inspection": {
       "entry": null,
@@ -123717,6 +123912,15 @@
       "status": "baseline",
       "title": "Indian Gaming: Approval by Operation of Law of the Yuhaaviatam of San Manuel Nation and State of California Gaming Compact Amendment"
     },
+    "fr:2026-26514:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26514",
+      "label": null,
+      "status": "ignored",
+      "title": "Indian Gaming; Approval by Operation of Law of the Yuhaaviatam of San Manuel Nation and State of California Gaming Compact Amendment"
+    },
     "fr:2026-26515:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123726,6 +123930,15 @@
       "status": "baseline",
       "title": "Indian Gaming: Approval by Operation of Law of the Yurok Tribe of the Yurok Reservation and State of California Gaming Compact"
     },
+    "fr:2026-26515:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26515",
+      "label": null,
+      "status": "ignored",
+      "title": "Indian Gaming; Approval by Operation of Law of the Yurok Tribe of the Yurok Reservation and State of California Gaming Compact"
+    },
     "fr:2026-26516:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123733,6 +123946,15 @@
       "fr_document_number": "2026-26516",
       "label": null,
       "status": "baseline",
+      "title": "Bank Appeals Process"
+    },
+    "fr:2026-26516:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26516",
+      "label": null,
+      "status": "ignored",
       "title": "Bank Appeals Process"
     },
     "fr:2026-26517:inspection": {
@@ -123744,6 +123966,15 @@
       "status": "baseline",
       "title": "Authorization to Manufacture and Distribute Postage Evidencing Systems"
     },
+    "fr:2026-26517:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26517",
+      "label": null,
+      "status": "ignored",
+      "title": "Authorization To Manufacture and Distribute Postage Evidencing Systems"
+    },
     "fr:2026-26518:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123752,6 +123983,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Replacement/Initial Nonimmigrant Arrival-Departure Document"
+    },
+    "fr:2026-26518:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26518",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Replacement/Initial Nonimmigrant Arrival-Departure Document"
     },
     "fr:2026-26520:inspection": {
       "entry": null,
@@ -123762,6 +124002,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Nonimmigrant Petition Based on Blanket L Petition"
     },
+    "fr:2026-26520:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26520",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Nonimmigrant Petition Based on Blanket L Petition"
+    },
     "fr:2026-26521:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123770,6 +124019,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Carrier Documentation"
+    },
+    "fr:2026-26521:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26521",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Carrier Documentation"
     },
     "fr:2026-26522:inspection": {
       "entry": null,
@@ -123780,6 +124038,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Relief Under Former Section 212(c) of the Immigration and Nationality Act"
     },
+    "fr:2026-26522:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26522",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Relief Under Former Section 212(c) of the Immigration and N"
+    },
     "fr:2026-26523:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123788,6 +124055,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Advance Permission to Enter as a Nonimmigrant"
+    },
+    "fr:2026-26523:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26523",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Advance Permission To Enter as a Nonimmigrant"
     },
     "fr:2026-26524:inspection": {
       "entry": null,
@@ -123798,6 +124074,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Permission To Reapply for Admission Into the United States After Deportation or Rem"
     },
+    "fr:2026-26524:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26524",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Permission To Reapply for Admission Into the United States "
+    },
     "fr:2026-26525:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123806,6 +124091,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Notice of Appeal or Motion"
+    },
+    "fr:2026-26525:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26525",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Notice of Appeal or Motion"
     },
     "fr:2026-26526:inspection": {
       "entry": null,
@@ -123816,6 +124110,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Petition for Amerasian, Widow(er), or Special Immigrant"
     },
+    "fr:2026-26526:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26526",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Petition for Amerasian, Widow(er), or Special Immigrant"
+    },
     "fr:2026-26527:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123824,6 +124127,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Immigrant Petition by Standalone Investor; Immigrant Petition by Regional Center Investor."
+    },
+    "fr:2026-26527:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26527",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Immigrant Petition by Standalone Investor; Immigrant Petition by Regional C"
     },
     "fr:2026-26528:inspection": {
       "entry": null,
@@ -123834,6 +124146,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Interagency Record of Request A, G, or NATO Dependent Employment Authorization or Change/Adjustment"
     },
+    "fr:2026-26528:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26528",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Interagency Record of Request A, G, or NATO Dependent Employment Authorizat"
+    },
     "fr:2026-26529:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123842,6 +124163,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Waiver of Grounds of Inadmissibility"
+    },
+    "fr:2026-26529:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26529",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Waiver of Grounds of Inadmissibility"
     },
     "fr:2026-26530:inspection": {
       "entry": null,
@@ -123852,6 +124182,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Provisional Unlawful Presence Waiver"
     },
+    "fr:2026-26530:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26530",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Provisional Unlawful Presence Waiver"
+    },
     "fr:2026-26531:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123860,6 +124199,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application by Refugee for Waiver of Inadmissibility Grounds"
+    },
+    "fr:2026-26531:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26531",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application by Refugee for Waiver of Inadmissibility Grounds"
     },
     "fr:2026-26532:inspection": {
       "entry": null,
@@ -123870,6 +124218,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Waiver of the Foreign Residence Requirement of Section 212(e) of the Immigration an"
     },
+    "fr:2026-26532:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26532",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Waiver of the Foreign Residence Requirement of Section 212("
+    },
     "fr:2026-26533:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123878,6 +124235,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Waiver of Grounds of Inadmissibility Under Sections 245A or 210 of the Immigration "
+    },
+    "fr:2026-26533:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26533",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Waiver of Grounds of Inadmissibility Under Sections 245A or"
     },
     "fr:2026-26534:inspection": {
       "entry": null,
@@ -123888,6 +124254,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application to Adjust Status from Temporary to Permanent Resident"
     },
+    "fr:2026-26534:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26534",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application To Adjust Status From Temporary to Permanent Resident"
+    },
     "fr:2026-26535:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123896,6 +124271,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Employment Authorization for Abused Nonimmigrant Spouse"
+    },
+    "fr:2026-26535:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26535",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Employment Authorization for Abused Nonimmigrant Spouse"
     },
     "fr:2026-26536:inspection": {
       "entry": null,
@@ -123906,6 +124290,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Family Unity Benefits"
     },
+    "fr:2026-26536:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26536",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Family Unity Benefits"
+    },
     "fr:2026-26537:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123914,6 +124307,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Temporary Protected Status"
+    },
+    "fr:2026-26537:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26537",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Temporary Protected Status"
     },
     "fr:2026-26538:inspection": {
       "entry": null,
@@ -123924,6 +124326,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Consideration of Deferred Action for Childhood Arrivals"
     },
+    "fr:2026-26538:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26538",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Consideration of Deferred Action for Childhood Arrivals"
+    },
     "fr:2026-26539:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123932,6 +124343,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Action on an Approved Application or Petition"
+    },
+    "fr:2026-26539:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26539",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Action on an Approved Application or Petition"
     },
     "fr:2026-26540:inspection": {
       "entry": null,
@@ -123942,6 +124362,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Suspension of Deportation or Special Rule Cancellation of Removal"
     },
+    "fr:2026-26540:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26540",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Suspension of Deportation or Special Rule Cancellation of R"
+    },
     "fr:2026-26541:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123950,6 +124379,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Petition for Qualifying Family Member of a U-1 Nonimmigrant"
+    },
+    "fr:2026-26541:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26541",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Petition for Qualifying Family Member of a U-1 Nonimmigrant"
     },
     "fr:2026-26542:inspection": {
       "entry": null,
@@ -123960,6 +124398,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Request for Hearing on a Decision in Naturalization Proceedings under Section 336"
     },
+    "fr:2026-26542:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26542",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Request for Hearing on a Decision in Naturalization Proceedings Under Secti"
+    },
     "fr:2026-26543:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123968,6 +124415,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application for Naturalization"
+    },
+    "fr:2026-26543:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26543",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Naturalization"
     },
     "fr:2026-26544:inspection": {
       "entry": null,
@@ -123978,6 +124434,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Application to Preserve Residence for Naturalization"
     },
+    "fr:2026-26544:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26544",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application To Preserve Residence for Naturalization"
+    },
     "fr:2026-26545:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -123985,6 +124450,15 @@
       "fr_document_number": "2026-26545",
       "label": null,
       "status": "baseline",
+      "title": "Certification of Texas Capital Counsel Mechanism"
+    },
+    "fr:2026-26545:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26545",
+      "label": null,
+      "status": "ignored",
       "title": "Certification of Texas Capital Counsel Mechanism"
     },
     "fr:2026-26546:inspection": {
@@ -123996,6 +124470,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals"
     },
+    "fr:2026-26546:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26546",
+      "label": null,
+      "status": "ignored",
+      "title": "Submission for OMB Review; Comment Request"
+    },
     "fr:2026-26547:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124004,6 +124487,19 @@
       "label": null,
       "status": "baseline",
       "title": "Exemption Application: Qualification of Drivers; Hearing"
+    },
+    "fr:2026-26547:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26547",
+      "label": [
+        "P2",
+        "Federal Register",
+        "PRIMARY SOURCE — published issue reconciliation (date only; time unavailable)"
+      ],
+      "status": "sent",
+      "title": "Qualification of Drivers; Exemption Applications; Hearing"
     },
     "fr:2026-26548:inspection": {
       "entry": null,
@@ -124014,6 +124510,15 @@
       "status": "baseline",
       "title": "Broad-Based Principles for Determining Whether a State-level Regulatory Regime Is Substantially Similar to the Federal Regulatory Framework; Limited Transitional Safe Harbor for Ce"
     },
+    "fr:2026-26548:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26548",
+      "label": null,
+      "status": "ignored",
+      "title": "GENIUS Act Broad-Based Principles for Determining Whether a State-Level Regulatory Regime Is Substantially Similar to the Federal Regulatory Framework; Limited Transitional Safe Ha"
+    },
     "fr:2026-26549:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124021,6 +124526,15 @@
       "fr_document_number": "2026-26549",
       "label": null,
       "status": "baseline",
+      "title": "Uniform Compliance Date for Food Labeling Regulations"
+    },
+    "fr:2026-26549:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26549",
+      "label": null,
+      "status": "ignored",
       "title": "Uniform Compliance Date for Food Labeling Regulations"
     },
     "fr:2026-26550:inspection": {
@@ -124032,6 +124546,15 @@
       "status": "baseline",
       "title": "Security Zone: Lower Mississippi River, Mile Marker 94 to 96 above Head of Passes, New Orleans, LA, New Year's Eve Events"
     },
+    "fr:2026-26550:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26550",
+      "label": null,
+      "status": "ignored",
+      "title": "Security Zone; Lower Mississippi River, Mile Marker 94 to 96 Above Head of Passes, New Orleans, LA-New Years Eve Events"
+    },
     "fr:2026-26551:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124040,6 +124563,19 @@
       "label": null,
       "status": "baseline",
       "title": "Exemption Application: Commercial Driver's License; Virginia Department of Motor Vehicles"
+    },
+    "fr:2026-26551:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26551",
+      "label": [
+        "P2",
+        "Federal Register",
+        "PRIMARY SOURCE — published issue reconciliation (date only; time unavailable)"
+      ],
+      "status": "sent",
+      "title": "Commercial Driver's License: Application for Exemption; Virginia Department of Motor Vehicles"
     },
     "fr:2026-26552:inspection": {
       "entry": null,
@@ -124050,6 +124586,19 @@
       "status": "baseline",
       "title": "Exemption Application: Commercial Driver's License; Experienced Current and Former Military Service Members"
     },
+    "fr:2026-26552:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26552",
+      "label": [
+        "P2",
+        "Federal Register",
+        "PRIMARY SOURCE — published issue reconciliation (date only; time unavailable)"
+      ],
+      "status": "sent",
+      "title": "Commercial Driver's License: Exemption for Experienced Current and Former Military Service Members"
+    },
     "fr:2026-26553:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124058,6 +124607,19 @@
       "label": null,
       "status": "baseline",
       "title": "Exemption Application: Parts and Accessories Necessary for Safe Operation; Aumovio SE"
+    },
+    "fr:2026-26553:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26553",
+      "label": [
+        "P2",
+        "Federal Register",
+        "PRIMARY SOURCE — published issue reconciliation (date only; time unavailable)"
+      ],
+      "status": "sent",
+      "title": "Parts and Accessories Necessary for Safe Operation; Application for Exemption From Aumovio SE"
     },
     "fr:2026-26554:inspection": {
       "entry": null,
@@ -124068,6 +124630,15 @@
       "status": "baseline",
       "title": "Deregistration under the Investment Company Act"
     },
+    "fr:2026-26554:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26554",
+      "label": null,
+      "status": "ignored",
+      "title": "Deregistration Under Section 8(f) of the Investment Company Act of 1940"
+    },
     "fr:2026-26555:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124076,6 +124647,15 @@
       "label": null,
       "status": "baseline",
       "title": "Food Additive Petition: Kemin Industries, Inc., Animal Use"
+    },
+    "fr:2026-26555:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26555",
+      "label": null,
+      "status": "ignored",
+      "title": "Kemin Industries, Inc., Filing of Food Additive Petition (Animal Use)"
     },
     "fr:2026-26556:inspection": {
       "entry": null,
@@ -124086,6 +124666,15 @@
       "status": "baseline",
       "title": "Source of Gross Income from Sales of Certain Inventory Property for Purposes of the Foreign Tax Credit Limitation"
     },
+    "fr:2026-26556:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26556",
+      "label": null,
+      "status": "ignored",
+      "title": "Source of Gross Income From Sales of Certain Inventory Property for Purposes of the Foreign Tax Credit Limitation"
+    },
     "fr:2026-26557:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124094,6 +124683,15 @@
       "label": null,
       "status": "baseline",
       "title": "Investigations; Determinations, Modifications, and Rulings, etc.: Certain Vaporizer Devices, Cartridges Used Therewith, and Components Thereof II"
+    },
+    "fr:2026-26557:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26557",
+      "label": null,
+      "status": "ignored",
+      "title": "Certain Vaporizer Devices, Cartridges Used Therewith, and Components Thereof II; Notice of Request for Submissions on the Public Interest"
     },
     "fr:2026-26558:inspection": {
       "entry": null,
@@ -124104,6 +124702,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Multiple Community Development Financial Institutions Fund Information Collection Requests"
     },
+    "fr:2026-26558:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26558",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request; Multiple Community Development Financial Institutions Fund Information Collection Requests"
+    },
     "fr:2026-26559:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124112,6 +124719,15 @@
       "label": null,
       "status": "baseline",
       "title": "Culturally Significant Objects Imported for Exhibition: Simeon Solomon: Queer and Jewish in Victorian London"
+    },
+    "fr:2026-26559:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26559",
+      "label": null,
+      "status": "ignored",
+      "title": "Notice of Determinations; Culturally Significant Objects Being Imported for Storage, Conservation, Scientific Research, and/or Exhibition-Determinations: “Simeon Solomon: Queer and"
     },
     "fr:2026-26560:inspection": {
       "entry": null,
@@ -124122,6 +124738,15 @@
       "status": "baseline",
       "title": "Proposed Subaward under a Council-Selected Restoration Component Award"
     },
+    "fr:2026-26560:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26560",
+      "label": null,
+      "status": "ignored",
+      "title": "Notice of Proposed Subaward Under a Council-Selected Restoration Component Award"
+    },
     "fr:2026-26561:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124130,6 +124755,15 @@
       "label": null,
       "status": "baseline",
       "title": "Combined Filings"
+    },
+    "fr:2026-26561:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26561",
+      "label": null,
+      "status": "ignored",
+      "title": "Combined Notice of Filings #1"
     },
     "fr:2026-26562:inspection": {
       "entry": null,
@@ -124140,6 +124774,15 @@
       "status": "baseline",
       "title": "Combined Filings"
     },
+    "fr:2026-26562:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26562",
+      "label": null,
+      "status": "ignored",
+      "title": "Combined Notice of Filings"
+    },
     "fr:2026-26563:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124148,6 +124791,15 @@
       "label": null,
       "status": "baseline",
       "title": "Scoping Period: Vector Pipeline L.P.; Environmental Issues for the Proposed Vector 2028 Westbound Expansion Project"
+    },
+    "fr:2026-26563:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26563",
+      "label": null,
+      "status": "ignored",
+      "title": "Vector Pipeline L.P.; Notice of Scoping Period Requesting Comments on Environmental Issues for the Proposed Vector 2028 Westbound Expansion Project, and Notice of Public Scoping Se"
     },
     "fr:2026-26564:inspection": {
       "entry": null,
@@ -124158,6 +124810,15 @@
       "status": "baseline",
       "title": "Request under Blanket Authorization: Equitrans, L.P."
     },
+    "fr:2026-26564:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26564",
+      "label": null,
+      "status": "ignored",
+      "title": "Equitrans, L.P.; Notice of Request Under Blanket Authorization and Establishing Intervention and Protest Deadline"
+    },
     "fr:2026-26565:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124166,6 +124827,15 @@
       "label": null,
       "status": "baseline",
       "title": "Petition for Declaratory Order: Roaring Fork Interstate Gas Transmission, LLC; Roaring Fork Midstream, LLC"
+    },
+    "fr:2026-26565:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26565",
+      "label": null,
+      "status": "ignored",
+      "title": "Roaring Fork Interstate Gas Transmission, LLC; Roaring Fork Midstream, LLC: Notice of Petition for Declaratory Order"
     },
     "fr:2026-26566:inspection": {
       "entry": null,
@@ -124176,6 +124846,15 @@
       "status": "baseline",
       "title": "Application: Dundee Water Power and Land Co.; Surrender of Exemption Accepted for Filing, Soliciting Comments, Motions to Intervene, and Protests"
     },
+    "fr:2026-26566:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26566",
+      "label": null,
+      "status": "ignored",
+      "title": "Dundee Water Power and Land Company; Notice of Application for Surrender of Exemption Accepted for Filing, Soliciting Comments, Motions To Intervene, and Protests"
+    },
     "fr:2026-26567:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124184,6 +124863,15 @@
       "label": null,
       "status": "baseline",
       "title": "Enviromental Issues: Port Arthur LNG North, LLC; Planned Port Arthur LNG North Project, and Notice of Public Scoping Session"
+    },
+    "fr:2026-26567:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26567",
+      "label": null,
+      "status": "ignored",
+      "title": "Port Arthur LNG North, LLC; Notice of Scoping Period Requesting Comments on Environmental Issues for the Planned Port Arthur LNG North Project, and Notice of Public Scoping Session"
     },
     "fr:2026-26568:inspection": {
       "entry": null,
@@ -124194,6 +124882,15 @@
       "status": "baseline",
       "title": "Fiscal Sponsorship Reporting"
     },
+    "fr:2026-26568:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26568",
+      "label": null,
+      "status": "ignored",
+      "title": "Form 990 Fiscal Sponsorship Reporting"
+    },
     "fr:2026-26569:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124202,6 +124899,15 @@
       "label": null,
       "status": "baseline",
       "title": "Proposed Subaward under a Council-Selected Restoration Component Award"
+    },
+    "fr:2026-26569:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26569",
+      "label": null,
+      "status": "ignored",
+      "title": "Notice of Proposed Subaward Under a Council-Selected Restoration Component Award"
     },
     "fr:2026-26570:inspection": {
       "entry": null,
@@ -124212,6 +124918,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: VA Pilot Program on Graduate Medical Education and Residency"
     },
+    "fr:2026-26570:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26570",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activity Under OMB Review: VA Pilot Program on Graduate Medical Education and Residency (PPGMER)"
+    },
     "fr:2026-26571:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124220,6 +124935,15 @@
       "label": null,
       "status": "baseline",
       "title": "Airworthiness Directives: General Electric Co. GE Aerospace Engines"
+    },
+    "fr:2026-26571:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26571",
+      "label": null,
+      "status": "ignored",
+      "title": "Airworthiness Directives; General Electric Company GE Aerospace Engines"
     },
     "fr:2026-26572:inspection": {
       "entry": null,
@@ -124230,6 +124954,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Per Diem to States for Care of Eligible Veterans in State Homes"
     },
+    "fr:2026-26572:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26572",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activity Under OMB Review: Per Diem to States for Care of Eligible Veterans in State Homes"
+    },
     "fr:2026-26574:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124239,6 +124972,15 @@
       "status": "baseline",
       "title": "Environmental Impact Statements; Availability, etc.: San Juan National Forest, CO; Weminuche Landscape Grazing Analysis; Withdrawal"
     },
+    "fr:2026-26574:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26574",
+      "label": null,
+      "status": "ignored",
+      "title": "San Juan National Forest; Colorado; Weminuche Landscape Grazing Analysis; Withdrawal."
+    },
     "fr:2026-26575:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124246,6 +124988,15 @@
       "fr_document_number": "2026-26575",
       "label": null,
       "status": "baseline",
+      "title": "Trump Accounts Contribution Pilot Program"
+    },
+    "fr:2026-26575:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26575",
+      "label": null,
+      "status": "ignored",
       "title": "Trump Accounts Contribution Pilot Program"
     },
     "fr:2026-26576:inspection": {
@@ -124257,6 +125008,15 @@
       "status": "baseline",
       "title": "Charter Amendments, Establishments, Renewals and Terminations: Advisory Committee for Nuclear Security"
     },
+    "fr:2026-26576:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26576",
+      "label": null,
+      "status": "ignored",
+      "title": "Renewal of Advisory Committee for Nuclear Security (ACNS)"
+    },
     "fr:2026-26577:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124265,6 +125025,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Pipeline Safety"
+    },
+    "fr:2026-26577:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26577",
+      "label": null,
+      "status": "ignored",
+      "title": "Pipeline Safety: Information Collection Activities"
     },
     "fr:2026-26578:inspection": {
       "entry": null,
@@ -124275,6 +125044,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Trends in International Mathematics and Science Study (TIMSS 2027) Main Study Amendment 1"
     },
+    "fr:2026-26578:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26578",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Submission to the Office of Management and Budget for Review and Approval; Comment Request; Trends in International Mathematics and Scienc"
+    },
     "fr:2026-26579:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124283,6 +125061,15 @@
       "label": null,
       "status": "baseline",
       "title": "Hearings, Meetings, Proceedings, etc.: Advisory Committee on Private International Law"
+    },
+    "fr:2026-26579:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26579",
+      "label": null,
+      "status": "ignored",
+      "title": "Advisory Committee on Private International Law"
     },
     "fr:2026-26580:inspection": {
       "entry": null,
@@ -124293,6 +125080,15 @@
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Federal Emergency Management Agency Preparedness Grants: Tribal Homeland Security Grant Program"
     },
+    "fr:2026-26580:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26580",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities: Proposed Collection, Comment Request; FEMA Preparedness Grants: Tribal Homeland Security Grant Program (THSGP)"
+    },
     "fr:2026-26581:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124302,6 +125098,15 @@
       "status": "baseline",
       "title": "General Applicability Public Interest Waiver to Indian Tribes: Final Determination Extension of Manufactured Products Waiver"
     },
+    "fr:2026-26581:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26581",
+      "label": null,
+      "status": "ignored",
+      "title": "General Applicability Public Interest Waiver to Indian Tribes Final Determination Extension of Manufactured Products Waiver"
+    },
     "fr:2026-26582:inspection": {
       "entry": null,
       "first_seen": "2026-12-29T23:20:45+00:00",
@@ -124310,6 +125115,15 @@
       "label": null,
       "status": "baseline",
       "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Multiple Internal Revenue Service Information Collection Requests"
+    },
+    "fr:2026-26582:published_issue": {
+      "entry": null,
+      "first_seen": "2026-12-30T14:40:48+00:00",
+      "fr_body_status": "not_needed",
+      "fr_document_number": "2026-26582",
+      "label": null,
+      "status": "ignored",
+      "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request; Multiple Internal Revenue Service Information Collection Requests"
     },
     "fr:2026-26583:inspection": {
       "entry": null,
@@ -129233,7 +130047,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129247,7 +130061,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129314,7 +130128,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129329,7 +130143,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-12-15T13:40:54+00:00",
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -129345,7 +130159,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129375,7 +130189,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:51+00:00",
+      "last_success": "2026-12-30T14:40:55+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129390,7 +130204,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-22T18:40:56+00:00",
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -129443,7 +130257,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-12-24T13:41:14+00:00",
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -129459,7 +130273,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:50+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129566,7 +130380,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 16,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129601,7 +130415,7 @@
       "kind": "html",
       "last_count": 2,
       "last_error": "2026-12-11T18:01:02+00:00",
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -129637,7 +130451,7 @@
       "kind": "html",
       "last_count": 21,
       "last_error": "2026-12-28T17:21:02+00:00",
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -129724,7 +130538,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 48,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129757,7 +130571,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129771,7 +130585,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129787,7 +130601,7 @@
       "last_count": 10,
       "last_error": "2026-12-29T23:20:45+00:00",
       "last_recovery_probe": "2026-12-25T14:00:53+00:00",
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "quarantine_reason": "",
@@ -129837,7 +130651,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129887,7 +130701,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 26,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129937,7 +130751,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 23,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129952,7 +130766,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-25T22:20:41+00:00",
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -129968,7 +130782,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -129984,7 +130798,7 @@
       "last_count": 20,
       "last_error": "2026-12-29T23:20:44+00:00",
       "last_recovery_probe": "2026-12-25T14:00:47+00:00",
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "quarantine_reason": "",
@@ -130002,7 +130816,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130017,7 +130831,7 @@
       "kind": "html",
       "last_count": 13,
       "last_error": "2026-12-23T16:40:54+00:00",
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:49+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -130034,7 +130848,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-12-23T15:20:46+00:00",
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -130050,7 +130864,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-30T14:20:50+00:00",
+      "last_success": "2026-12-30T14:40:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130064,7 +130878,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130078,7 +130892,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-30T14:20:50+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130112,7 +130926,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 52,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130194,7 +131008,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:55+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130224,7 +131038,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:50+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130239,7 +131053,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-12-21T22:40:43+00:00",
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -130255,7 +131069,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:50+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130271,7 +131085,7 @@
       "last_count": 10,
       "last_error": "2026-12-29T23:20:45+00:00",
       "last_recovery_probe": "2026-12-25T14:00:49+00:00",
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "quarantine_reason": "",
@@ -130341,7 +131155,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-30T14:20:52+00:00",
+      "last_success": "2026-12-30T14:40:55+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130355,7 +131169,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130385,7 +131199,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 100,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130486,7 +131300,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130518,7 +131332,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 15,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130566,7 +131380,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130576,14 +131390,14 @@
     "discovery:progressive-rail": {
       "company": "Progressive Railroading",
       "country": null,
-      "error": "The read operation timed out",
-      "failures": 1,
+      "error": "",
+      "failures": 0,
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-12-30T13:21:04+00:00",
-      "last_success": "2026-12-30T13:00:49+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
-      "next_check_epoch": 1798640464.264301,
+      "next_check_epoch": 0,
       "recovery_successes": 0,
       "retry_policy": "normal",
       "role": "news",
@@ -130617,7 +131431,7 @@
       "last_count": 10,
       "last_error": "2026-12-21T13:00:53+00:00",
       "last_recovery_probe": "2026-12-22T13:21:14+00:00",
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "quarantine_initialized_url": "https://www.railwayage.com/feed/",
@@ -130689,7 +131503,7 @@
       "kind": "html",
       "last_count": 100,
       "last_error": "2026-12-28T19:20:55+00:00",
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -130705,7 +131519,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130737,7 +131551,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130751,7 +131565,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 43,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130765,7 +131579,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130779,7 +131593,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130793,7 +131607,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130807,7 +131621,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130821,7 +131635,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 43,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -130853,7 +131667,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130885,7 +131699,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130920,7 +131734,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 20,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130952,7 +131766,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 18,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:52+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130982,7 +131796,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -130996,7 +131810,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 36,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131064,7 +131878,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131079,7 +131893,7 @@
       "kind": "html",
       "last_count": 11,
       "last_error": "2026-12-25T19:40:59+00:00",
-      "last_success": "2026-12-30T14:20:49+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131092,7 +131906,7 @@
       "error": "",
       "failures": 0,
       "last_count": 100,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131106,7 +131920,7 @@
       "error": "",
       "failures": 0,
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131127,15 +131941,15 @@
       "error": "",
       "failures": 0,
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:48+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
     "https://www.federalregister.gov/api/v1/documents.rss?conditions%5Bagencies%5D%5B%5D=federal-motor-carrier-safety-administration": {
       "error": "",
       "failures": 0,
-      "last_count": 32,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_count": 36,
+      "last_success": "2026-12-30T14:40:48+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131143,7 +131957,7 @@
       "error": "",
       "failures": 0,
       "last_count": 23,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:48+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131151,7 +131965,7 @@
       "error": "",
       "failures": 0,
       "last_count": 18,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:49+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131172,7 +131986,7 @@
       "error": "",
       "failures": 0,
       "last_count": 20,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:49+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131180,7 +131994,7 @@
       "error": "",
       "failures": 0,
       "last_count": 20,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:49+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131188,7 +132002,7 @@
       "error": "",
       "failures": 0,
       "last_count": 20,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:49+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131254,7 +132068,7 @@
       "error": "",
       "failures": 0,
       "last_count": 0,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:48+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -131262,10 +132076,10 @@
       "error": "",
       "failures": 0,
       "issue_date": "2026-12-30",
-      "issue_status": "not_yet_available",
-      "last_count": 0,
-      "last_success": "2026-12-30T14:20:45+00:00",
-      "material_candidates": 0,
+      "issue_status": "published",
+      "last_count": 85,
+      "last_success": "2026-12-30T14:40:48+00:00",
+      "material_candidates": 4,
       "next_check_epoch": 0,
       "seeded": true,
       "targeted_body_gaps": 0
@@ -131286,7 +132100,7 @@
       "error": "",
       "failures": 0,
       "last_count": 75,
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "next_check_epoch": 0,
       "seeded": true,
       "targeted_body_gaps": 0
@@ -131310,7 +132124,7 @@
       "failures": 0,
       "last_count": 0,
       "last_error": "2026-12-29T13:00:45+00:00",
-      "last_success": "2026-12-30T14:20:53+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "next_check_epoch": 0,
       "recovery_successes": 0,
       "retry_policy": "normal",
@@ -131335,7 +132149,7 @@
       "failures": 0,
       "last_count": 409,
       "last_error": "2026-12-29T13:00:45+00:00",
-      "last_success": "2026-12-30T14:20:51+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "next_check_epoch": 0,
       "recovery_successes": 0,
       "retry_policy": "normal",
@@ -131348,7 +132162,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131362,7 +132176,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131398,7 +132212,7 @@
       "last_count": 6,
       "last_error": "2026-12-29T23:21:17+00:00",
       "last_recovery_probe": "2026-12-25T14:00:38+00:00",
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "quarantine_reason": "",
@@ -131416,7 +132230,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131431,7 +132245,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T16:20:53+00:00",
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131447,7 +132261,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 13,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131461,7 +132275,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131476,7 +132290,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:37+00:00",
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131492,7 +132306,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131507,7 +132321,7 @@
       "kind": "html",
       "last_count": 4,
       "last_error": "2026-12-24T13:40:59+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131524,7 +132338,7 @@
       "kind": "html",
       "last_count": 12,
       "last_error": "2026-12-24T13:40:59+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131541,7 +132355,7 @@
       "kind": "html",
       "last_count": 21,
       "last_error": "2026-12-14T14:20:56+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131558,7 +132372,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:32+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131575,7 +132389,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-24T13:41:03+00:00",
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131591,7 +132405,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131605,7 +132419,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131619,7 +132433,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131633,7 +132447,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131643,14 +132457,14 @@
     "primary:ascent-global-4750c431": {
       "company": "Ascent Global",
       "country": null,
-      "error": "HTTP Error 403: HTTP 403",
-      "failures": 1,
+      "error": "",
+      "failures": 0,
       "kind": "html",
       "last_count": 12,
       "last_error": "2026-12-29T14:20:46+00:00",
-      "last_success": "2026-12-29T14:00:55+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
-      "next_check_epoch": 1798640446.1249106,
+      "next_check_epoch": 0,
       "recovery_successes": 0,
       "retry_policy": "normal",
       "role": "news",
@@ -131665,7 +132479,7 @@
       "kind": "html",
       "last_count": 18,
       "last_error": "2026-12-24T13:40:59+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131682,7 +132496,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-24T13:40:59+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131698,7 +132512,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131712,7 +132526,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131726,7 +132540,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 100,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131740,7 +132554,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131754,7 +132568,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131768,7 +132582,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131784,7 +132598,7 @@
       "last_count": 12,
       "last_error": "2026-12-29T23:20:35+00:00",
       "last_recovery_probe": "2026-12-25T14:00:37+00:00",
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [
         "truckload"
       ],
@@ -131826,7 +132640,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131840,7 +132654,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -131854,7 +132668,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -131869,7 +132683,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-14T15:01:16+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131906,7 +132720,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:36+00:00",
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -131981,7 +132795,7 @@
       "kind": "rss",
       "last_count": 12,
       "last_error": "2026-12-29T13:21:18+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -132065,7 +132879,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132079,7 +132893,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132165,7 +132979,7 @@
       "kind": "html",
       "last_count": 100,
       "last_error": "2026-12-24T13:41:04+00:00",
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132182,7 +132996,7 @@
       "kind": "html",
       "last_count": 31,
       "last_error": "2026-12-14T21:40:30+00:00",
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132199,7 +133013,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-12-14T21:40:30+00:00",
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132215,7 +133029,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132229,7 +133043,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132244,7 +133058,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:32+00:00",
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [
         "rail",
         "intermodal"
@@ -132263,7 +133077,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 13,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132316,7 +133130,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:48+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132331,7 +133145,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-12-16T15:21:27+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132347,7 +133161,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132400,7 +133214,7 @@
       "kind": "html",
       "last_count": 15,
       "last_error": "2026-11-23T15:14:26+00:00",
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132433,7 +133247,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -132447,7 +133261,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -132496,7 +133310,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:48+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132510,7 +133324,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132525,7 +133339,7 @@
       "kind": "html",
       "last_count": 18,
       "last_error": "2026-12-15T14:21:03+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -132545,7 +133359,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-11-26T04:14:26+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -132562,7 +133376,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132577,7 +133391,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-12-08T17:41:19+00:00",
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132631,7 +133445,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132645,7 +133459,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132659,7 +133473,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132673,7 +133487,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132688,7 +133502,7 @@
       "kind": "html",
       "last_count": 4,
       "last_error": "2026-12-29T14:21:23+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132705,7 +133519,7 @@
       "kind": "html",
       "last_count": 100,
       "last_error": "2026-12-29T14:21:23+00:00",
-      "last_success": "2026-12-30T14:20:56+00:00",
+      "last_success": "2026-12-30T14:40:56+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132722,7 +133536,7 @@
       "kind": "html",
       "last_count": 25,
       "last_error": "2026-12-24T13:41:02+00:00",
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132739,7 +133553,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-24T13:40:57+00:00",
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132755,7 +133569,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -132774,7 +133588,7 @@
       "kind": "html",
       "last_count": 9,
       "last_error": "2026-12-25T21:00:35+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132791,7 +133605,7 @@
       "kind": "rss",
       "last_count": 8,
       "last_error": "2026-12-25T13:20:30+00:00",
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132807,7 +133621,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132821,7 +133635,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132836,7 +133650,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-14T21:41:15+00:00",
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132852,7 +133666,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132866,7 +133680,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 5,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132881,7 +133695,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-28T19:20:46+00:00",
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132898,7 +133712,7 @@
       "kind": "html",
       "last_count": 11,
       "last_error": "2026-12-28T19:20:46+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132914,7 +133728,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -132928,7 +133742,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132942,7 +133756,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132956,7 +133770,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 37,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -132971,7 +133785,7 @@
       "kind": "html",
       "last_count": 11,
       "last_error": "2026-12-28T17:20:56+00:00",
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -132988,7 +133802,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-28T17:20:56+00:00",
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133004,7 +133818,7 @@
       "failures": 0,
       "kind": "documents",
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133019,7 +133833,7 @@
       "kind": "html",
       "last_count": 6,
       "last_error": "2026-12-16T14:01:21+00:00",
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133036,7 +133850,7 @@
       "kind": "html",
       "last_count": 8,
       "last_error": "2026-12-14T21:41:09+00:00",
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133059,7 +133873,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-12-28T17:20:53+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133076,7 +133890,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-28T17:20:53+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133092,7 +133906,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133106,7 +133920,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133120,7 +133934,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133153,7 +133967,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133167,7 +133981,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133182,7 +133996,7 @@
       "kind": "html",
       "last_count": 9,
       "last_error": "2026-12-24T18:21:08+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133199,7 +134013,7 @@
       "kind": "html",
       "last_count": 6,
       "last_error": "2026-12-24T18:21:08+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133215,7 +134029,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133288,7 +134102,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133302,7 +134116,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133317,7 +134131,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:32+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133333,7 +134147,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133347,7 +134161,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133362,7 +134176,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-28T17:20:53+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133379,7 +134193,7 @@
       "kind": "html",
       "last_count": 9,
       "last_error": "2026-12-09T18:20:30+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133395,7 +134209,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 50,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133409,7 +134223,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 51,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133425,7 +134239,7 @@
       "last_count": 10,
       "last_error": "2026-12-29T23:21:17+00:00",
       "last_recovery_probe": "2026-12-25T14:00:38+00:00",
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "quarantine_reason": "",
@@ -133483,7 +134297,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-12-21T23:20:37+00:00",
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133500,7 +134314,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:37+00:00",
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133516,7 +134330,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133531,7 +134345,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-24T13:40:59+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133587,7 +134401,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133602,7 +134416,7 @@
       "kind": "html",
       "last_count": 21,
       "last_error": "2026-12-24T13:41:03+00:00",
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133706,7 +134520,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133720,7 +134534,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133735,7 +134549,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-11-22T21:29:24+00:00",
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133750,7 +134564,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-28T17:20:57+00:00",
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133766,7 +134580,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133781,7 +134595,7 @@
       "kind": "html",
       "last_count": 100,
       "last_error": "2026-12-22T14:01:21+00:00",
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -133856,7 +134670,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 30,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133870,7 +134684,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133884,7 +134698,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133898,7 +134712,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -133913,7 +134727,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-22T14:40:34+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -133932,7 +134746,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "truckload"
       ],
@@ -133950,7 +134764,7 @@
       "last_count": 6,
       "last_error": "2026-12-29T23:21:22+00:00",
       "last_recovery_probe": "2026-12-25T14:00:45+00:00",
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [
         "truckload"
       ],
@@ -133971,7 +134785,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-12-18T17:40:33+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -133990,7 +134804,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -134028,7 +134842,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 85,
-      "last_success": "2026-12-30T14:20:55+00:00",
+      "last_success": "2026-12-30T14:40:50+00:00",
       "modes": [
         "ports"
       ],
@@ -134045,7 +134859,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-11-26T04:15:22+00:00",
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -134065,7 +134879,7 @@
       "last_count": 10,
       "last_error": "2026-12-29T23:20:41+00:00",
       "last_recovery_probe": "2026-12-25T14:00:47+00:00",
-      "last_success": "2026-12-30T14:20:47+00:00",
+      "last_success": "2026-12-30T14:40:54+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -134088,7 +134902,7 @@
       "last_count": 10,
       "last_error": "2026-12-29T23:20:41+00:00",
       "last_recovery_probe": "2026-12-25T14:00:45+00:00",
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -134130,7 +134944,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-18T13:41:05+00:00",
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "ports"
       ],
@@ -134148,7 +134962,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:48+00:00",
       "modes": [
         "rail",
         "intermodal"
@@ -134188,7 +135002,7 @@
       "kind": "html",
       "last_count": 4,
       "last_error": "2026-12-21T21:00:44+00:00",
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "ports"
       ],
@@ -134206,7 +135020,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 29,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -134269,7 +135083,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -134287,7 +135101,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "ports"
       ],
@@ -134304,7 +135118,7 @@
       "kind": "html",
       "last_count": 5,
       "last_error": "2026-12-28T13:00:49+00:00",
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [
         "ports"
       ],
@@ -134322,7 +135136,7 @@
       "failures": 0,
       "kind": "notices",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [
         "LTL",
         "truckload"
@@ -134364,7 +135178,7 @@
       "kind": "notices",
       "last_count": 2,
       "last_error": "2026-12-16T22:41:09+00:00",
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [
         "LTL",
         "truckload"
@@ -134383,7 +135197,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 24,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "LTL"
       ],
@@ -134401,7 +135215,7 @@
       "last_count": 10,
       "last_error": "2026-12-29T23:20:40+00:00",
       "last_recovery_probe": "2026-12-25T14:00:44+00:00",
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "ports"
       ],
@@ -134421,7 +135235,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "ports"
       ],
@@ -134456,7 +135270,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -134473,7 +135287,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -134490,7 +135304,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 16,
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -134529,7 +135343,7 @@
       "kind": "html",
       "last_count": 57,
       "last_error": "2026-12-28T23:41:17+00:00",
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [
         "intermodal",
         "rail"
@@ -134594,7 +135408,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-12-17T14:21:18+00:00",
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "LTL"
       ],
@@ -134612,7 +135426,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 11,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -134631,7 +135445,7 @@
       "kind": "html",
       "last_count": 4,
       "last_error": "2026-12-22T22:01:24+00:00",
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "LTL",
         "truckload"
@@ -134695,7 +135509,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "ports"
       ],
@@ -134711,7 +135525,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "truckload",
         "LTL",
@@ -134731,7 +135545,7 @@
       "last_count": 10,
       "last_error": "2026-12-29T23:20:40+00:00",
       "last_recovery_probe": "2026-12-25T14:00:42+00:00",
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "truckload",
         "intermodal"
@@ -134774,7 +135588,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -134791,7 +135605,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -134808,7 +135622,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 14,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -134845,7 +135659,7 @@
       "kind": "html",
       "last_count": 8,
       "last_error": "2026-12-28T23:41:09+00:00",
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [
         "intermodal",
         "rail"
@@ -134864,7 +135678,7 @@
       "failures": 0,
       "kind": "notices",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [
         "intermodal"
       ],
@@ -134880,7 +135694,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 24,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:46+00:00",
       "modes": [
         "LTL"
       ],
@@ -134941,7 +135755,7 @@
       "failures": 0,
       "kind": "lazaro",
       "last_count": 9,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [
         "ports",
         "intermodal"
@@ -134960,7 +135774,7 @@
       "last_count": 10,
       "last_error": "2026-12-28T13:21:19+00:00",
       "last_recovery_probe": "2026-12-09T21:20:38+00:00",
-      "last_success": "2026-12-30T14:20:44+00:00",
+      "last_success": "2026-12-30T14:40:45+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "quarantine_reason": "",
@@ -135017,7 +135831,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 28,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135067,7 +135881,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135081,7 +135895,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -135095,7 +135909,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135109,7 +135923,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135124,7 +135938,7 @@
       "kind": "rss",
       "last_count": 1,
       "last_error": "2026-12-24T13:41:06+00:00",
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135140,7 +135954,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135154,7 +135968,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 16,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135168,7 +135982,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135182,7 +135996,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135196,7 +136010,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135210,7 +136024,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135224,7 +136038,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135238,7 +136052,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 14,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135252,7 +136066,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:45+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135285,7 +136099,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 30,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135299,7 +136113,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 30,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135334,7 +136148,7 @@
       "kind": "html",
       "last_count": 19,
       "last_error": "2026-12-15T23:00:34+00:00",
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135350,7 +136164,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135364,7 +136178,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 15,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135378,7 +136192,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135392,7 +136206,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135426,7 +136240,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 14,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [
         "LTL"
       ],
@@ -135442,7 +136256,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [
         "LTL"
       ],
@@ -135458,7 +136272,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [
         "LTL"
       ],
@@ -135493,7 +136307,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135507,7 +136321,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 13,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135521,7 +136335,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135535,7 +136349,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 7,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135549,7 +136363,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135564,7 +136378,7 @@
       "kind": "rss",
       "last_count": 5,
       "last_error": "2026-12-09T15:00:47+00:00",
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135581,7 +136395,7 @@
       "kind": "html",
       "last_count": 15,
       "last_error": "2026-12-24T13:41:03+00:00",
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135597,7 +136411,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135652,7 +136466,7 @@
       "kind": "html",
       "last_count": 1,
       "last_error": "2026-11-26T04:14:50+00:00",
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135666,7 +136480,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 27,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135680,7 +136494,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 26,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135694,7 +136508,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135709,7 +136523,7 @@
       "kind": "html",
       "last_count": 3,
       "last_error": "2026-12-24T17:21:19+00:00",
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135743,7 +136557,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:36+00:00",
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135759,7 +136573,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135774,7 +136588,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:32+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135797,7 +136611,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-28T17:20:53+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135814,7 +136628,7 @@
       "kind": "html",
       "last_count": 26,
       "last_error": "2026-12-28T17:20:53+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135830,7 +136644,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135845,7 +136659,7 @@
       "kind": "html",
       "last_count": 7,
       "last_error": "2026-12-16T23:00:37+00:00",
-      "last_success": "2026-12-30T14:20:42+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135862,7 +136676,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:32+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -135879,7 +136693,7 @@
       "kind": "html",
       "last_count": 12,
       "last_error": "2026-11-26T04:14:26+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135912,7 +136726,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135926,7 +136740,7 @@
       "failures": 0,
       "kind": "inline",
       "last_count": 87,
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135940,7 +136754,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 33,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -135954,7 +136768,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135968,7 +136782,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 6,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135982,7 +136796,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -135996,7 +136810,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 3,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136010,7 +136824,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136024,7 +136838,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136038,7 +136852,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 1,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136048,14 +136862,14 @@
     "primary:system-freight-71c2aef5": {
       "company": "System Freight",
       "country": null,
-      "error": "",
-      "failures": 0,
+      "error": "<urlopen error _ssl.c:1018: The handshake operation timed out>",
+      "failures": 1,
       "kind": "html",
       "last_count": 8,
-      "last_error": "2026-12-21T13:41:21+00:00",
+      "last_error": "2026-12-30T14:41:22+00:00",
       "last_success": "2026-12-30T14:20:40+00:00",
       "modes": [],
-      "next_check_epoch": 0,
+      "next_check_epoch": 1798645282.952703,
       "recovery_successes": 0,
       "retry_policy": "normal",
       "role": "news",
@@ -136065,14 +136879,14 @@
     "primary:system-freight-a2bbc4be": {
       "company": "System Freight",
       "country": null,
-      "error": "",
-      "failures": 0,
+      "error": "<urlopen error _ssl.c:1018: The handshake operation timed out>",
+      "failures": 1,
       "kind": "rss",
       "last_count": 9,
-      "last_error": "2026-12-21T13:41:21+00:00",
+      "last_error": "2026-12-30T14:41:22+00:00",
       "last_success": "2026-12-30T14:20:40+00:00",
       "modes": [],
-      "next_check_epoch": 0,
+      "next_check_epoch": 1798645282.9403722,
       "recovery_successes": 0,
       "retry_policy": "normal",
       "role": "news",
@@ -136086,7 +136900,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136100,7 +136914,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136115,7 +136929,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-14T21:40:29+00:00",
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -136132,7 +136946,7 @@
       "kind": "html",
       "last_count": 26,
       "last_error": "2026-12-14T21:40:29+00:00",
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -136148,7 +136962,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 95,
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [
         "truckload",
         "LTL"
@@ -136165,7 +136979,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 5,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:47+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136218,60 +137032,60 @@
       "kind": "html",
       "last_count": 9,
       "last_error": "2026-12-12T00:00:54+00:00",
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:49+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "observed_releases": [
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/tql-joins-st-christopher-truckers-relief-fund-with-a-two-year-partnership-of-$150,000",
           "published": "2026-12-22",
           "title": "TQL joins St. Christopher Truckers Relief Fund with a two-year partnership of $150,000"
         },
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/overview-of-estate-of-tatiana-green-gonzalez-v-jb-hunt-et-al",
           "published": "2026-12-09",
           "title": "Statement Regarding Estate of Tatiana Green Gonzalez V. JB Hunt Et Al."
         },
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/$3-million-plus-investment-to-expand-big-brothers-big-sisters’-gamechangers-program",
           "published": "2026-10-26",
           "title": "$3 Million-Plus Investment to Expand Big Brothers Big Sisters’ GameChangers Program"
         },
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/stevens-trucking-lawsuit",
           "published": "2026-10-01",
           "title": "Statement Regarding Stevens Trucking Lawsuit"
         },
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/tql-employees-help-raise-over-1-5-million-for-nonprofits-during-annual-giving-campaign",
           "published": "2026-09-16",
           "title": "TQL employees help raise over $1.5 million for nonprofits during Annual Giving Campaign"
         },
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/ntdaw-2026",
           "published": "2026-09-11",
           "title": "TQL Supports Drivers and Their Families During National Truck Driver Appreciation Week"
         },
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/tql-named-a-great-place-to-work™-for-12th-consecutive-year",
           "published": "2026-06-01",
           "title": "TQL named a Great Place To Work™ for 12th consecutive year"
         },
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/tql-earns-seventh-responsible-care-partner-of-the-year-honor",
           "published": "2026-04-27",
           "title": "TQL earns seventh Responsible Care Partner of the Year honor"
         },
         {
-          "last_observed_at": "2026-12-30T14:20:46+00:00",
+          "last_observed_at": "2026-12-30T14:40:49+00:00",
           "link": "https://www.tql.com/about-us/press-releases/total-quality-logistics-expands-mexico-cross-border-services",
           "published": "2026-02-19",
           "title": "Total Quality Logistics Expands Mexico Cross-Border Services"
@@ -136296,7 +137110,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136329,7 +137143,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 10,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136344,7 +137158,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T20:01:13+00:00",
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -136360,7 +137174,7 @@
       "failures": 0,
       "kind": "rss",
       "last_count": 100,
-      "last_success": "2026-12-30T14:20:40+00:00",
+      "last_success": "2026-12-30T14:40:42+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136374,7 +137188,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 2,
-      "last_success": "2026-12-30T14:20:41+00:00",
+      "last_success": "2026-12-30T14:40:43+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136388,7 +137202,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-30T14:20:38+00:00",
+      "last_success": "2026-12-30T14:40:40+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136402,7 +137216,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 50,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -136416,7 +137230,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136430,7 +137244,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 20,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "service",
@@ -136444,7 +137258,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 20,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136458,7 +137272,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 4,
-      "last_success": "2026-12-30T14:20:37+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136473,7 +137287,7 @@
       "kind": "html",
       "last_count": 4,
       "last_error": "2026-12-28T19:20:44+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -136490,7 +137304,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-28T19:20:44+00:00",
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -136506,7 +137320,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 8,
-      "last_success": "2026-12-30T14:20:39+00:00",
+      "last_success": "2026-12-30T14:40:41+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136520,7 +137334,7 @@
       "failures": 0,
       "kind": "html",
       "last_count": 12,
-      "last_success": "2026-12-30T14:20:43+00:00",
+      "last_success": "2026-12-30T14:40:44+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136535,7 +137349,7 @@
       "kind": "html",
       "last_count": 12,
       "last_error": "2026-11-26T04:14:25+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "news",
@@ -136550,7 +137364,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-21T23:20:32+00:00",
-      "last_success": "2026-12-30T14:20:36+00:00",
+      "last_success": "2026-12-30T14:40:39+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -136584,7 +137398,7 @@
       "kind": "rss",
       "last_count": 10,
       "last_error": "2026-12-28T17:20:53+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -136607,7 +137421,7 @@
       "kind": "html",
       "last_count": 10,
       "last_error": "2026-12-28T17:20:53+00:00",
-      "last_success": "2026-12-30T14:20:35+00:00",
+      "last_success": "2026-12-30T14:40:38+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "recovery_successes": 0,
@@ -136620,7 +137434,7 @@
       "error": "",
       "failures": 0,
       "last_count": 20,
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:49+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -136629,7 +137443,7 @@
       "failures": 0,
       "last_count": 100,
       "last_error": "2026-11-23T15:14:41+00:00",
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:51+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -136638,7 +137452,7 @@
       "failures": 0,
       "last_count": 100,
       "last_error": "2026-11-23T15:14:41+00:00",
-      "last_success": "2026-12-30T14:20:48+00:00",
+      "last_success": "2026-12-30T14:40:55+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -136647,7 +137461,7 @@
       "failures": 0,
       "last_count": 100,
       "last_error": "2026-11-23T15:14:41+00:00",
-      "last_success": "2026-12-30T14:20:46+00:00",
+      "last_success": "2026-12-30T14:40:53+00:00",
       "next_check_epoch": 0,
       "seeded": true
     },
@@ -136658,7 +137472,7 @@
       "failures": 0,
       "kind": "sec_submissions",
       "last_count": 236,
-      "last_success": "2026-12-30T14:20:34+00:00",
+      "last_success": "2026-12-30T14:40:37+00:00",
       "modes": [],
       "next_check_epoch": 0,
       "role": "filings",
