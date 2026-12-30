@@ -2,14 +2,14 @@
   "cadence": {
     "date_et": "2026-12-30",
     "expected_slots_full_day": 34,
-    "expected_slots_so_far": 4,
+    "expected_slots_so_far": 5,
     "failed_slots": 0,
     "status": "in_progress",
-    "successful_slots": 4,
+    "successful_slots": 5,
     "unclaimed_slots": [],
     "unfinished_slots": 0
   },
-  "generated_at": "2026-12-30T14:00:55.632380+00:00",
+  "generated_at": "2026-12-30T14:20:57.758482+00:00",
   "items": [
     {
       "captured_at": "2026-12-30T14:00:44+00:00",
@@ -109,17 +109,6 @@
       "title": "FRA final rule establishes English-language proficiency standards for train crews",
       "url": "https://blet.org/news/fra-final-rule-establishes-english-language-proficiency-standards-for-train-crews/",
       "verification": "source_attribution_timestamp_and_destination"
-    },
-    {
-      "captured_at": "2026-12-23T14:20:32+00:00",
-      "id": "c95577186e22e48018b3b03e",
-      "original_url": "https://investor.cpkcr.com/news/press-release-details/2026/CPKC-to-report-fourth-quarter-and-full-year-2026-earnings-results-on-January-27/default.aspx",
-      "priority": "P2",
-      "published_at": "2026-12-23T14:00:00+00:00",
-      "source": "https://investor.cpkcr.com/rss/pressrelease.aspx",
-      "title": "CPKC to report fourth-quarter and full-year 2026 earnings results on January 27",
-      "url": "https://investor.cpkcr.com/news/press-release-details/2026/CPKC-to-report-fourth-quarter-and-full-year-2026-earnings-results-on-January-27/default.aspx",
-      "verification": "source_attribution_timestamp_and_destination"
     }
   ],
   "last_scan_status": "success",
@@ -127,16 +116,16 @@
   "schema_version": 1,
   "scope": "Source-attributed Tripwire leads only; verify contents and novelty before publication.",
   "source_coverage": {
-    "checked_at": "2026-12-30T14:00:55+00:00",
+    "checked_at": "2026-12-30T14:20:57+00:00",
     "counts": {
-      "backoff_sources": 120,
-      "checked_sources": 314,
-      "manual_repair_sources": 21,
-      "quarantined_sources": 109,
+      "backoff_sources": 115,
+      "checked_sources": 319,
+      "manual_repair_sources": 14,
+      "quarantined_sources": 102,
       "queued_alerts": 0,
       "source_count": 434,
-      "source_errors": 2,
-      "successful_sources": 312,
+      "source_errors": 1,
+      "successful_sources": 318,
       "unresolved_destinations": 0
     },
     "edgar_coverage": {
