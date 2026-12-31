@@ -2214,6 +2214,38 @@
       "timeout": 12,
       "attempts": 1,
       "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "id": "pma-official-press-rss-v2",
+      "company": "Pacific Maritime Association",
+      "url": "https://www.pmanet.org/press_releases/feed/",
+      "kind": "rss",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "verification_entry_count": 10,
+      "verification_sample_title": "Statement from the Pacific Maritime Association on Ratification of ILWU Local 26 Contract",
+      "verified_at_utc": "2026-12-31T22:03:24.837463+00:00"
+    },
+    {
+      "id": "worldacd-weekly-rss-v2",
+      "company": "WorldACD",
+      "url": "https://worldacd.com/category/weekly/feed/",
+      "kind": "rss",
+      "role": "news",
+      "discovery_category": "market",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "verification_entry_count": 10,
+      "verification_sample_title": "Peak season end sees volume retreat while rates inch higher",
+      "verified_at_utc": "2026-12-31T22:03:24.842359+00:00"
     }
   ],
   "port_operations_enabled": true,

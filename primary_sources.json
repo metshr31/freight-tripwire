@@ -3091,12 +3091,13 @@
       "aliases": [
         "Nolan Transportation"
       ],
-      "enabled": true,
+      "enabled": false,
       "track_updates": false,
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
       "verification_entry_count": 1,
-      "verification_sample_title": "Stay in the Know: Carrier Trends & Market Updates"
+      "verification_sample_title": "Stay in the Know: Carrier Trends & Market Updates",
+      "verification_status": "retired_in_favor_of_nolan-official-resources-rss-v2"
     },
     {
       "url": "https://www.uberfreight.com/en-US/rss.xml",
@@ -6025,6 +6026,71 @@
       "card_class": "newsColumn__content",
       "card_date_selector": ".newsColumn__content__date",
       "require_card_date": true
+    },
+    {
+      "url": "https://www.pgttrucking.com/news/",
+      "kind": "html",
+      "role": "news",
+      "allow_headline_links": true,
+      "id": "pgt-dated-news-v2",
+      "company": "PGT Holdings",
+      "aliases": [
+        "PGT Holdings"
+      ],
+      "enabled": true,
+      "track_updates": false,
+      "require_freight_context": false,
+      "verified_at_utc": "2026-12-31T22:03:24.963799+00:00",
+      "verification_entry_count": 5,
+      "verification_sample_title": "PGT Trucking Celebrates 45 Years and Recognizes 159 Elite Drivers for Safe Driving",
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": "h2.entry-title > a.qodef-e-title-link[href]",
+      "card_class": "qodef-e-content",
+      "card_date_selector": ".entry-date",
+      "require_card_date": true
+    },
+    {
+      "url": "https://neovialogistics.com/feed/",
+      "kind": "rss",
+      "role": "news",
+      "allow_headline_links": true,
+      "id": "neovia-official-rss-v2",
+      "company": "Neovia Logistics",
+      "aliases": [
+        "Neovia Logistics"
+      ],
+      "enabled": true,
+      "track_updates": false,
+      "require_freight_context": false,
+      "verified_at_utc": "2026-12-31T22:03:25.035045+00:00",
+      "verification_entry_count": 10,
+      "verification_sample_title": "CLOSING THE VISIBILITY GAP ON RETURNABLE ASSETS",
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime"
+    },
+    {
+      "url": "https://ntgfreight.com/feed/",
+      "kind": "rss",
+      "role": "news",
+      "allow_headline_links": false,
+      "id": "nolan-official-resources-rss-v2",
+      "company": "Nolan Transportation",
+      "aliases": [
+        "Nolan Transportation"
+      ],
+      "enabled": true,
+      "track_updates": false,
+      "require_freight_context": false,
+      "verified_at_utc": "2026-12-31T22:03:25.054851+00:00",
+      "verification_entry_count": 10,
+      "verification_sample_title": "Weekly Freight Trends: December 21-25, 2026",
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "exclude_headline_regex": "FreightWaves|FreightTech"
     }
   ],
   "coverage": [
