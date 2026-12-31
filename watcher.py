@@ -31,6 +31,7 @@ import ep724_monitor
 import sec_filings
 import federal_register as fr
 import doj_freight as doj
+import court_freight as court
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
 from research_output import remember_research_item, research_items
@@ -390,6 +391,8 @@ def label_item(item, config):
         return fr.label(item)
     if item.get("source") == doj.API:
         return doj.label(item)
+    if item.get("court_time_kind"):
+        return court.label(item)
     if item.get("fmc_regulatory"):
         text = searchable.casefold()
         if re.search(r"performance review board|agency information collection|paperwork reduction act|privacy act|sunshine act", text):
@@ -524,6 +527,8 @@ def expanded_sources(cfg):
         sources.append(("official:fmc-public-inspection", FMC_PI_URL, False))
     if cfg.get("doj_freight_enforcement"):
         sources.append((doj.SOURCE_ID, doj.API, False))
+    if cfg.get("federal_court_pilot"):
+        sources.extend(court.sources())
     for url in cfg["rss_feeds"]:
         if "sec.gov" in url:
             # Three overlapping pages reduce but cannot eliminate EDGAR coverage gaps.
@@ -586,6 +591,8 @@ def collect_source(source):
             entries = fmc_inspection_items(fetch(url, timeout=15, attempts=2), url)
         elif source_id == doj.SOURCE_ID:
             entries = doj.collect(fetch)
+        elif source_id.startswith(court.PREFIX):
+            entries = court.collect(source_id, url, fetch, load_json(WATCHLIST_FILE, None))
         elif url == FMC_RSS_URL:
             entries = fmc_rss_items(fetch(url, timeout=15, attempts=2), url)
         elif isinstance(is_html, dict):
@@ -687,6 +694,9 @@ def alert_freshness(item, max_age, at=None):
     special = doj.first_observation_freshness(item, max_age, at)
     if special is not None:
         return special
+    special = court.freshness(item, max_age, at)
+    if special is not None:
+        return special
     if at is None:
         return freshness_verdict(item, max_age)
     return freshness_verdict(item, max_age, at)
@@ -773,7 +783,7 @@ def run(cfg, dry_run=False):
             previous_success = health.get("last_success")
             # DOJ publishes calendar dates. Its two-probe recovery requires a valid
             # official dated release in a schema-validated complete API window.
-            probe = doj.date_probe if source_id == doj.SOURCE_ID else publication_timestamp
+            probe = doj.date_probe if source_id == doj.SOURCE_ID else (court.date_probe if source_id.startswith(court.PREFIX) else publication_timestamp)
             if not quarantine.recovered(health, entries, probe, time.time()):
                 health["last_recovery_probe"] = now()
                 continue
@@ -797,6 +807,9 @@ def run(cfg, dry_run=False):
             if source_id == doj.SOURCE_ID:
                 health["doj_material_candidates"] = sum(bool(x.get("doj_material")) for x in entries)
                 health["doj_time_precision"] = "calendar date; bounded first observation for alerts"
+            if source_id.startswith(court.PREFIX):
+                health["court_material_candidates"] = sum(bool(x.get("court_material")) for x in entries)
+                health["court_time_precision"] = "filing date or explicitly labeled GovInfo package timestamp"
             if source_id in edgar_ids:
                 edgar_succeeded.add(source_id)
             if isinstance(is_html, dict):
@@ -826,6 +839,11 @@ def run(cfg, dry_run=False):
                         continue
                     item["doj_observed_after"] = previous_success
                     item["doj_observed_at"] = health["last_success"]
+                if source_id.startswith(court.PREFIX):
+                    if not item.get("court_material"):
+                        continue
+                    item["court_observed_after"] = previous_success
+                    item["court_observed_at"] = health["last_success"]
                 key = item_key(item)
                 number = fr.document_number(item)
                 if number in fr_alerted:
