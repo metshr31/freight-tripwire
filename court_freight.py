@@ -5,8 +5,9 @@ not case filing. Only targeted party/agency captions get document-level review.
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from io import BytesIO
-from urllib.parse import urljoin, urlsplit
-from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.parse import urljoin, urlsplit, urlencode
+from urllib.request import Request, build_opener, HTTPRedirectHandler, HTTPCookieProcessor
+from http.cookiejar import CookieJar
 from zoneinfo import ZoneInfo
 import re
 import xml.etree.ElementTree as ET
@@ -17,6 +18,9 @@ ET_ZONE=ZoneInfo("America/New_York")
 UTC=timezone.utc
 DC="https://media.cadc.uscourts.gov"
 GPO="https://www.govinfo.gov"
+OHIO="https://www.supremecourt.ohio.gov/rod/docs/?source=12"
+OHIO_HOST="www.supremecourt.ohio.gov"
+OHIO_PDF=re.compile(r"^/rod/docs/pdf/12/(\d{4})/(\d{4}-Ohio-\d+)\.pdf$")
 PREFIX="official:court:"
 CIRCUITS=("cadc","ca5","ca6","ca7","ca9")
 MAX_DOCS=8
@@ -29,6 +33,9 @@ DISPOSITION=re.compile(r"\b(?:affirm\w*|revers\w*|vacat\w*|remand\w*|dismiss\w*|
 DC_DOC=re.compile(r"^/(opinions|judgments)/docs/(\d{4})/(\d{1,2})/(\d{2}-\d+)-(\d+)\.pdf$")
 GPO_PACKAGE=re.compile(r"^USCOURTS-(ca(?:DC|[1-9]|1[013]))-[0-9]{2}-[0-9]+$",re.I)
 MODS={"m":"http://www.loc.gov/mods/v3"}
+
+def ohio_source():
+    return (PREFIX+"ohio-12",OHIO,False)
 
 def sources():
     return [(PREFIX+"dc-"+kind,DC+"/"+kind+"/bydate/thisweek",False) for kind in ("opinions","judgments")]+[(PREFIX+"govinfo-"+code,GPO+"/rss/uscourts-"+code+".xml",False) for code in CIRCUITS]
@@ -59,8 +66,10 @@ class PublicCourtRedirect(HTTPRedirectHandler):
 
 def verify_pdf(url):
     u=urlsplit(url)
-    if u.scheme!="https" or u.netloc not in {"media.cadc.uscourts.gov","www.govinfo.gov"} or not u.path.endswith(".pdf") or u.query or u.fragment:
+    if u.scheme!="https" or u.netloc not in {"media.cadc.uscourts.gov","www.govinfo.gov",OHIO_HOST} or not u.path.endswith(".pdf") or u.query or u.fragment:
         raise ValueError("Not an approved public court PDF")
+    if u.netloc==OHIO_HOST and not OHIO_PDF.fullmatch(u.path):
+        raise ValueError("Not an Ohio Twelfth District opinion PDF")
     require_allowed(url)
 
 def pdf_text(url):
@@ -190,7 +199,105 @@ def collect_gpo(fetch,code,source,cfg,at=None,read_pdf=pdf_text):
             out.append(make_entry(caption,url,source,day,docid,company,body,published))
     return out
 
+class OhioRedirect(HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if urlsplit(newurl).scheme!="https" or urlsplit(newurl).netloc!=OHIO_HOST or urlsplit(newurl).path!="/rod/docs/":
+            raise ValueError("Unexpected Ohio opinions redirect")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+def ohio_list(today):
+    """One public GET and one read-only search submission; retain session cookies.
+    Default list is five rows, so cannot be treated as complete."""
+    opener=build_opener(HTTPCookieProcessor(CookieJar()),OhioRedirect())
+    headers={"User-Agent":"Freight Tripwire public appellate opinions reader","Accept":"text/html"}
+    def request(data=None):
+        hdr={**headers,"Content-Type":"application/x-www-form-urlencoded","Referer":OHIO} if data else headers
+        with opener.open(Request(OHIO,data=data,headers=hdr),timeout=15) as response:
+            u=urlsplit(response.geturl())
+            if u.scheme!="https" or u.netloc!=OHIO_HOST or u.path!="/rod/docs/":
+                raise ValueError("Unexpected Ohio opinions response")
+            raw=response.read(1_500_001)
+            if len(raw)>1_500_000:raise ValueError("Ohio opinions response too large")
+            return raw
+    initial=BeautifulSoup(request(),"html.parser")
+    form=initial.find("form")
+    if not form or urljoin(OHIO,form.get("action",""))!=OHIO:
+        raise ValueError("Ohio opinion search form changed")
+    fields={x["name"]:x.get("value","") for x in form.find_all("input")
+            if x.get("name") and x.get("type") in ("hidden","text")}
+    for select in form.find_all("select"):
+        if not select.get("name"):continue
+        option=select.select_one("option[selected]") or select.select_one("option")
+        if option is None:raise ValueError("Ohio search option missing")
+        fields[select["name"]]=option["value"]
+    prefix="ctl00$MainContent$"
+    if fields.get(prefix+"ddlCourt")!="12" or not fields.get("__VIEWSTATE"):
+        raise ValueError("Ohio search did not select Twelfth District")
+    cutoff=today-timedelta(days=1)
+    fields.update({prefix+"ddlDecidedYearMin":str(cutoff.year),
+                   prefix+"ddlDecidedYearMax":str(today.year),
+                   prefix+"ddlRowsPerPage":"50",prefix+"btnSubmit":"Submit",
+                   "__EVENTTARGET":"","__EVENTARGUMENT":""})
+    return request(urlencode(fields).encode())
+
+def parse_ohio(raw,cfg,at=None,read_pdf=pdf_text):
+    today=(at or datetime.now(ET_ZONE)).astimezone(ET_ZONE).date()
+    cutoff=today-timedelta(days=1)
+    soup=BeautifulSoup(raw,"html.parser")
+    def selected(id):
+        option=soup.select_one("#"+id+" option[selected]")
+        return option.get("value") if option else None
+    if selected("MainContent_ddlCourt")!="12" or selected("MainContent_ddlRowsPerPage")!="50" or selected("MainContent_ddlDecidedYearMin")!=str(cutoff.year) or selected("MainContent_ddlDecidedYearMax")!=str(today.year):
+        raise ValueError("Ohio search scope/row count not verified")
+    total=re.search(r"This search returned ([\d,]+) rows",soup.get_text(" ",strip=True))
+    if not total:raise ValueError("Ohio search row count missing")
+    n=int(total[1].replace(",",""))
+    table=soup.find("table",id="MainContent_gvResults")
+    if n==0 and not table:return []
+    if not table:raise ValueError("Ohio search result table missing")
+    result=[]; count=0; posted_days=[]; ids=set()
+    for row in table.find_all("tr"):
+        cells=row.find_all("td",recursive=False)
+        if len(cells)!=8:continue
+        caption=cells[0].get_text(" ",strip=True)
+        a=cells[0].find("a",href=True)
+        summary=cells[2].get_text(" ",strip=True)
+        filed=datetime.strptime(cells[5].get_text(strip=True),"%m/%d/%Y").date()
+        posted=datetime.strptime(cells[6].get_text(strip=True),"%m/%d/%Y").date()
+        code=cells[7].get_text(strip=True)
+        url=urljoin(OHIO,a["href"]) if a else ""
+        u=urlsplit(url); match=OHIO_PDF.fullmatch(u.path)
+        if not caption or not match or u.netloc!=OHIO_HOST or u.scheme!="https" or match[2]!=code or match[1]!=str(filed.year) or posted<filed:
+            raise ValueError("Ohio opinion identity or date mismatch")
+        if code in ids:raise ValueError("Duplicate Ohio opinion WebCite")
+        ids.add(code); posted_days.append(posted)
+        company=caption_matches(caption,cfg) if cutoff<=posted<=today else None
+        body=""
+        if company:
+            count+=1
+            if count>MAX_DOCS:raise ValueError("Ohio targeted document bound exceeded")
+            body=read_pdf(url)
+        entry=make_entry(caption,url,OHIO,filed.isoformat(),"ohio:"+code,company,body)
+        entry.update(published=posted.isoformat(),court_posted_date=posted.isoformat(),
+                     publication_time_basis="Ohio opinion index posted date; exact time unknown; decision date separate")
+        if entry["court_material"]:
+            entry["summary"]="Decided "+filed.isoformat()+"; posted "+posted.isoformat()+". "+summary[:850]
+        result.append(entry)
+    if len(result)!=min(n,50):
+        raise ValueError("Ohio listing row count mismatch")
+    if any(a<b for a,b in zip(posted_days,posted_days[1:])):
+        raise ValueError("Ohio listing no longer ordered by posting date")
+    if n>len(result) and (not posted_days or posted_days[-1]>=cutoff):
+        raise ValueError("Ohio 50-row bound does not cover recent posting window")
+    return result
+
+def collect_ohio(cfg,at=None,read_pdf=pdf_text):
+    at=at or datetime.now(UTC)
+    return parse_ohio(ohio_list(at.astimezone(ET_ZONE).date()),cfg,at,read_pdf)
+
 def collect(source_id,source,fetch,cfg):
+    if source_id==PREFIX+"ohio-12":
+        return collect_ohio(cfg)
     if source_id.startswith(PREFIX+"dc-"):
         return collect_dc(fetch,source_id.removeprefix(PREFIX+"dc-"),source,cfg)
     code=source_id.removeprefix(PREFIX+"govinfo-")
@@ -200,7 +307,7 @@ def collect(source_id,source,fetch,cfg):
 def label(item):
     if item.get("court_material") and item.get("court_company"):
         when="GovInfo posting; filing date separate" if item.get("court_time_kind")=="govinfo_package" else "newly observed; filing date only"
-        return ("P2",item["court_company"],"PRIMARY SOURCE — federal court decision; "+when)
+        return ("P2",item["court_company"],"PRIMARY SOURCE — "+("Ohio appellate court decision; " if item.get("court_posted_date") else "federal court decision; ")+("newly observed; posted date only" if item.get("court_posted_date") else when))
     return None
 
 def freshness(item,max_age,at=None):
@@ -209,7 +316,7 @@ def freshness(item,max_age,at=None):
     try:
         previous=datetime.fromisoformat(item["court_observed_after"])
         observed=datetime.fromisoformat(item["court_observed_at"])
-        filed=datetime.strptime(item["court_file_date"],"%Y-%m-%d").date()
+        filed=datetime.strptime(item.get("court_posted_date") or item["court_file_date"],"%Y-%m-%d").date()
         if not previous.tzinfo or not observed.tzinfo:return "unverified_publication_time"
     except (KeyError,ValueError,TypeError):return "unverified_publication_time"
     if filed!=observed.astimezone(ET_ZONE).date():return "stale"

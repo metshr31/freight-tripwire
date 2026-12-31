@@ -529,6 +529,8 @@ def expanded_sources(cfg):
         sources.append((doj.SOURCE_ID, doj.API, False))
     if cfg.get("federal_court_pilot"):
         sources.extend(court.sources())
+    if cfg.get("ohio_court_pilot"):
+        sources.append(court.ohio_source())
     for url in cfg["rss_feeds"]:
         if "sec.gov" in url:
             # Three overlapping pages reduce but cannot eliminate EDGAR coverage gaps.
@@ -809,7 +811,7 @@ def run(cfg, dry_run=False):
                 health["doj_time_precision"] = "calendar date; bounded first observation for alerts"
             if source_id.startswith(court.PREFIX):
                 health["court_material_candidates"] = sum(bool(x.get("court_material")) for x in entries)
-                health["court_time_precision"] = "filing date or explicitly labeled GovInfo package timestamp"
+                health["court_time_precision"] = "filing or posted date; explicitly labeled GovInfo package timestamp"
             if source_id in edgar_ids:
                 edgar_succeeded.add(source_id)
             if isinstance(is_html, dict):
