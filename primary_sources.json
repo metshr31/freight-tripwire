@@ -985,7 +985,7 @@
       "aliases": [
         "PS Logistics"
       ],
-      "enabled": true,
+      "enabled": false,
       "track_updates": false,
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
@@ -1895,7 +1895,7 @@
       "aliases": [
         "RoadOne"
       ],
-      "enabled": true,
+      "enabled": false,
       "track_updates": false,
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
@@ -5980,6 +5980,51 @@
       "exclude_headline_regex": "cruise|crucero|croisi[eè]re|yacht|plaisance|charity|golf|scholarship",
       "attempts": 1,
       "timeout": 12
+    },
+    {
+      "url": "https://www.roadone.com/news",
+      "kind": "html",
+      "role": "news",
+      "allow_headline_links": true,
+      "id": "roadone-news-v2",
+      "company": "RoadOne",
+      "aliases": [
+        "RoadOne"
+      ],
+      "enabled": true,
+      "track_updates": false,
+      "require_freight_context": false,
+      "verified_at_utc": "2026-11-22T19:46:03Z",
+      "verification_entry_count": 18,
+      "verification_sample_title": "RoadOne Appoints Executive Industry Veterans Ed Aldridge, Jim Newsome, and Cliff Pyron to Executive Advisory Board",
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "container": "#newsList",
+      "selector": ".listItem > a[href]",
+      "card_class": "listItem",
+      "card_date_selector": "h6",
+      "require_card_date": true
+    },
+    {
+      "url": "https://www.pslogistics.com/media/",
+      "kind": "html",
+      "role": "news",
+      "allow_headline_links": true,
+      "id": "ps-logistics-news-v2",
+      "company": "PS Logistics",
+      "aliases": [
+        "PS Logistics"
+      ],
+      "enabled": true,
+      "track_updates": false,
+      "require_freight_context": false,
+      "verified_at_utc": "2026-11-22T19:46:03Z",
+      "verification_entry_count": 3,
+      "verification_sample_title": "PS Logistics Acquires Roane Transportation",
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "selector": "article.newsColumn__content h3 a[href]",
+      "card_class": "newsColumn__content",
+      "card_date_selector": ".newsColumn__content__date",
+      "require_card_date": true
     }
   ],
   "coverage": [

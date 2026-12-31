@@ -1111,7 +1111,7 @@
       "kind": "html",
       "role": "news",
       "discovery_category": "official",
-      "enabled": true,
+      "enabled": false,
       "allow_headline_links": true,
       "timeout": 12,
       "attempts": 1,
@@ -2197,6 +2197,19 @@
       },
       "card_date_selector": ".date",
       "require_card_date": true
+    },
+    {
+      "id": "transport-canada-official-atom-v2",
+      "company": "Transport Canada",
+      "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Transport+Canada&dept=departmentoftransport&format=atom&orderBy=desc&pick=50&publishedDate%3E=2021-07-23&sort=publishedDate",
+      "kind": "rss",
+      "role": "news",
+      "discovery_category": "official",
+      "enabled": true,
+      "allow_headline_links": true,
+      "timeout": 12,
+      "attempts": 1,
+      "verification_status": "candidate_pending_GitHub_runtime"
     }
   ],
   "port_operations_enabled": true,

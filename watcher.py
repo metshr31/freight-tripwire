@@ -97,7 +97,12 @@ def _fetch_curl_cffi(url: str, timeout=23, data=None, headers=None):
     require_allowed(resp.url)
     if resp.status_code >= 400:
         raise urllib.error.HTTPError(url, resp.status_code, f"HTTP {resp.status_code}", resp.headers, None)
-    return resp.text[:7_000_000]
+    raw = resp.text[:7_000_000]
+    if url.startswith(doj.API + "?") and not raw.lstrip().startswith("{"):
+        LOG.warning("DOJ API unexpected response: status=%s host=%s content_type=%s decoded_chars=%d",
+                    resp.status_code, urllib.parse.urlsplit(resp.url).hostname,
+                    resp.headers.get("Content-Type", "").split(";")[0][:80], len(raw))
+    return raw
 
 
 def fetch(url: str, sec=False, timeout=23, data=None, attempts=3, request_headers=None):
@@ -121,7 +126,12 @@ def fetch(url: str, sec=False, timeout=23, data=None, attempts=3, request_header
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 require_allowed(response.geturl())
-                return response.read(7_000_000).decode("utf-8", errors="replace")
+                raw = response.read(7_000_000)
+                if url.startswith(doj.API + "?") and not raw.lstrip().startswith(b"{"):
+                    LOG.warning("DOJ API unexpected response: status=%s host=%s content_type=%s bytes=%d",
+                                response.status, urllib.parse.urlsplit(response.geturl()).hostname,
+                                response.headers.get_content_type(), len(raw))
+                return raw.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as exc:
             require_allowed(exc.geturl())
             if not sec and exc.code in (403, 429, 520):
@@ -206,6 +216,9 @@ def issuer_title_key(entry):
     return hashlib.sha256((group + "|" + title).encode("utf-8")).hexdigest()[:24]
 
 
+TRANSPORT_CANADA_ATOM = "https://api.io.canada.ca/io-server/gc/news/en/v2?atomtitle=Transport+Canada&dept=departmentoftransport&format=atom&orderBy=desc&pick=50&publishedDate%3E=2021-07-23&sort=publishedDate"
+
+
 def rss_items(payload, source):
     """Parse RSS 2 / RDF RSS / Atom without assuming one feed vendor's layout."""
     root = ET.fromstring(payload)
@@ -229,7 +242,10 @@ def rss_items(payload, source):
             "link": (fields.get("link", "") or fields.get("guid", "") or fields.get("id", "")).strip(),
             "summary": normal(fields.get("description", "") or fields.get("summary", "") or fields.get("content", ""))[:1200],
             "published": fields.get("pubDate", "") or fields.get("published", "")
-                         or (fields.get("updated", "") if local == "entry" and sec_filings.sec_host(source) else ""),
+                         or (fields.get("updated", "") if local == "entry" and (
+                             sec_filings.sec_host(source) or
+                             (source == TRANSPORT_CANADA_ATOM and normal(fields.get("author", "")) == "Transport Canada")
+                         ) else ""),
             "source": source,
             "community": any(p in source.lower() for p in ("reddit.com", "truckingboards.com")),
         }

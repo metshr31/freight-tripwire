@@ -18,8 +18,8 @@ ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
 PAGE_SIZE = 50
 MAX_PAGES = 8
-SECTOR = re.compile(r"\b(?:trucking (?:company|companies|business|firm|carrier|industry|operator|owner)|motor carriers?|freight (?:broker|brokerage|carrier|forwarder|company|transportation|shipping|fraud|theft|invoice|services?)s?|cargo (?:theft|fraud|shipments?|carrier|shipping|terminal)|shipping (?:company|companies|invoice|fraud|services?|containers?|carrier)|bills? of lading|commercial freight|intermodal (?:rail|freight|transportation|shipments?)|railroad(?:s| company| carrier)?|freight trains?|ocean (?:carrier|shipping)|container shipping|trucking (?:invoice|freight)|logistics (?:company|companies|provider|firm|business)|drayage|warehouse(?:s| operator) (?:theft|fraud)|air cargo)\b",re.I)
-EVENT = re.compile(r"\b(?:fraud(?:ulent)?|theft|stolen cargo|embezzl\w*|antitrust|price.fix\w*|bid.rigg\w*|brib\w*|kickback\w*|bankrupt\w*|false (?:statements?|declarations?|invoices?|claims?)|money laundering|racketeer\w*|conspir\w* to (?:defraud|steal)|sanctions evasion|export control violations?|criminal (?:charges?|prosecution)|consent decree)\b",re.I)
+SECTOR = re.compile(r"\b(?:trucking (?:company|companies|business|firm|carrier|industry|operator|owner)|motor carriers?|freight (?:broker|brokerage|carrier|forwarder|company|transportation|shipping|fraud|theft|invoice|services?)s?|cargo (?:theft|fraud|shipments?|carrier|shipping|terminal)|(?:interstate|commercial|freight) shipments?|shipment theft|shipping (?:company|companies|invoice|fraud|services?|containers?|carrier)|bills? of lading|commercial freight|intermodal (?:rail|freight|transportation|shipments?)|railroad(?:s| company| carrier)?|freight trains?|ocean (?:carrier|shipping)|container shipping|trucking (?:invoice|freight)|logistics (?:company|companies|provider|firm|business)|drayage|warehouse(?:s| operator) (?:theft|fraud)|air cargo)\b",re.I)
+EVENT = re.compile(r"\b(?:fraud(?:ulent)?|theft|steal(?:ing|s)?|stolen (?:cargo|shipments?)|embezzl\w*|antitrust|price.fix\w*|bid.rigg\w*|brib\w*|kickback\w*|bankrupt\w*|false (?:statements?|declarations?|invoices?|claims?)|money laundering|racketeer\w*|conspir\w* to (?:defraud|steal)|sanctions evasion|export control violations?|criminal (?:charges?|prosecution)|consent decree)\b",re.I)
 ACTION = re.compile(r"\b(?:pleads?|pleaded|guilty|convict\w*|sentenc\w*|indict\w*|charg\w*|arrest\w*|settle\w*|agrees?|agreement|judg\w*|sues?|lawsuit|complaint|enforcement|restitution|forfeiture|prosecut\w*|ordered|investigation|violations?)\b",re.I)
 # Body-only nexus needs a commercial relationship, not a truck mentioned in an unrelated prosecution.
 COMMERCIAL = re.compile(r"\b(?:owner|operator|employee|carrier|broker|shipper|customer|company|companies|business|invoice|bill of lading|shipping services|cargo theft|freight fraud|freight train)\b",re.I)
@@ -62,7 +62,13 @@ def collect(fetch, at=None):
             time.sleep(0.35)  # DOJ documents a four-request-per-second limit.
         params=urlencode({"sort":"date","direction":"DESC","pagesize":PAGE_SIZE,"page":page,
                           "fields":"title,url,date,uuid,body"})
-        payload=json.loads(fetch(API+"?"+params,timeout=14,attempts=1))
+        raw=fetch(API+"?"+params,timeout=14,attempts=1,
+                  request_headers={"Accept":"application/json","User-Agent":"FreightTripwire/1.1 (public DOJ release monitoring)"})
+        try:
+            payload=json.loads(raw)
+        except json.JSONDecodeError as exc:
+            kind="empty" if not raw.strip() else ("HTML/XML" if raw.lstrip().startswith("<") else "non-JSON")
+            raise ValueError(f"DOJ API {kind} response ({len(raw)} decoded characters); JSON required") from exc
         rows=payload.get("results")
         if not isinstance(rows,list) or payload.get("metadata",{}).get("responseInfo",{}).get("status")!=200:
             raise ValueError("DOJ API response structure changed")
