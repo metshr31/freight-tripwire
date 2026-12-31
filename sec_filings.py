@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 
 from freshness import timestamp
 
-FORMS = {"8-K", "8-K/A", "10-K", "10-K/A", "10-Q", "10-Q/A", "NT 10-K", "NT 10-Q"}
+FORMS = {"8-K", "8-K/A", "10-K", "10-K/A", "10-Q", "10-Q/A", "NT 10-K", "NT 10-Q", "6-K", "6-K/A", "40-F", "40-F/A", "20-F", "20-F/A"}
 CIK = re.compile(r"[0-9]{10}")
 ACCESSION = re.compile(r"[0-9]{10}-[0-9]{2}-[0-9]{6}")
 
@@ -13,6 +13,15 @@ ACCESSION = re.compile(r"[0-9]{10}-[0-9]{2}-[0-9]{6}")
 def sec_host(url):
     hostname = urlsplit(url).hostname or ""
     return hostname == "sec.gov" or hostname.endswith(".sec.gov")
+
+
+def filing_cik(url):
+    """Use the registrant CIK in an official filing-index path, not accession prefix."""
+    u = urlsplit(url)
+    if u.scheme != "https" or not sec_host(url):
+        return None
+    found = re.fullmatch(r"/Archives/edgar/data/([0-9]{1,10})/[0-9]{18}/[0-9]{10}-[0-9]{2}-[0-9]{6}-index\.html?", u.path, re.I)
+    return found.group(1).zfill(10) if found else None
 
 
 def issuer_sources(issuers):

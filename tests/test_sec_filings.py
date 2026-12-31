@@ -68,3 +68,33 @@ class SecIssuerTests(unittest.TestCase):
                         "source_count": 6, "edgar_coverage": sec}, {"started_at": t})
         self.assertEqual(out["state"], "incomplete")
         self.assertEqual(out["edgar_coverage"], sec)
+
+class CanadianNationalIssuerTests(unittest.TestCase):
+    def test_cn_food_false_positives_and_verified_cn(self):
+        cfg = watcher.load_json(watcher.WATCHLIST_FILE, {})
+        source = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom"
+        for accession in ["0001213900-26-133017","0001213900-26-134505"]:
+            link = f"https://www.sec.gov/Archives/edgar/data/1901203/{accession.replace('-', '')}/{accession}-index.htm"
+            entry = {"title":"8-K - CN Healthy Food Tech Group Corp. (0001901203) (Filer)","summary":"Filed; Item 5.08 Shareholder Nominations","link":link,"source":source}
+            self.assertIsNone(watcher.label_item(entry,cfg))
+            entry["title"]="8-K - Canadian National Railway name mentioned, unverified issuer"
+            self.assertIsNone(watcher.label_item(entry,cfg))
+        legit = {"title":"6-K - CN (0000016868) (Filer)","source":source,"link":"https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/0000016868-26-000041-index.htm","summary":""}
+        self.assertEqual(watcher.label_item(legit,cfg)[:2],("P2","Canadian National"))
+        self.assertEqual(sec_filings.filing_cik(legit["link"]),"0000016868")
+        self.assertIsNone(sec_filings.filing_cik(legit["link"].replace("www.sec.gov","www.sec.gov.example")))
+        # Unrelated direct/market-wide Hub Group coverage preserved.
+        self.assertEqual(watcher.label_item(dict(legit,title="8-K - Hub Group",link=INDEX),cfg)[:2],("P2","Hub Group"))
+    def test_foreign_issuer_forms_and_canonical_duplicate(self):
+        cfg=watcher.load_json(watcher.WATCHLIST_FILE,{})
+        cn=next(x for x in watcher.expanded_sources(cfg) if x[0]=="sec:issuer:0000016868")
+        acc=["0000016868-26-000041","0001104659-26-010352","0000016868-26-000042"]
+        raw=json.dumps({"cik":16868,"filings":{"recent":{"form":["6-K","40-F","4"],"accessionNumber":acc,"acceptanceDateTime":[ACCEPTED]*3}}})
+        with patch.object(watcher,"fetch",return_value=raw) as fetch:
+            rows,err=watcher.collect_source(cn)
+        self.assertIsNone(err)
+        self.assertEqual(len(rows),2)
+        fetch.assert_called_once_with("https://data.sec.gov/submissions/CIK0000016868.json",sec=True)
+        self.assertTrue(all(watcher.label_item(r,cfg)[1]=="Canadian National" for r in rows))
+        general={"title":"6-K - CANADIAN NATIONAL RAILWAY CO","source":"https://www.sec.gov/cgi-bin/browse-edgar","link":rows[0]["link"]}
+        self.assertEqual(watcher.item_key(rows[0]),watcher.item_key(general))

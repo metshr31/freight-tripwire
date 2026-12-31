@@ -474,7 +474,18 @@ def label_item(item, config):
         if service or item.get("source_material_headline") or matcher(config["material_event_keywords"]).search(headline):
             return ("P2", name, source_label)
         return None
-    is_sec = "sec.gov" in item.get("source", "")
+    is_sec = sec_filings.sec_host(item.get("source", ""))
+    if is_sec:
+        # A verified issuer CIK is stronger than a company-name keyword. In
+        # particular CN Healthy Food (1901203) is unrelated to CN Railway (16868).
+        cik = sec_filings.filing_cik(item.get("link", ""))
+        for issuer in config.get("sec_issuers", []):
+            if cik and cik == issuer["cik"]:
+                return ("P2", issuer["company"], "SEC filing — verified issuer CIK")
+        # Never resolve either Canadian National alias by substring alone on
+        # market-wide EDGAR. Retain other existing discovery coverage.
+        cn_aliases = {"cn", "canadian national"}
+        company = matcher([name for name in config["companies"] if name.casefold() not in cn_aliases]).search(item.get("title", ""))
     community = item.get("community", False)
     # Short/ambiguous names should not fire on, e.g., Amazon entertainment news.
     if company and company.group(0).casefold() in {x.casefold() for x in config.get("ambiguous_company_names", [])}:
