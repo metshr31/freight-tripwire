@@ -32,6 +32,7 @@ import sec_filings
 import federal_register as fr
 import doj_freight as doj
 import court_freight as court
+import freightfiles as ff
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
 from research_output import remember_research_item, research_items
@@ -393,6 +394,8 @@ def label_item(item, config):
         return doj.label(item)
     if item.get("court_time_kind"):
         return court.label(item)
+    if item.get("source") == ff.URL:
+        return ff.label(item)
     if item.get("fmc_regulatory"):
         text = searchable.casefold()
         if re.search(r"performance review board|agency information collection|paperwork reduction act|privacy act|sunshine act", text):
@@ -531,6 +534,8 @@ def expanded_sources(cfg):
         sources.extend(court.sources())
     if cfg.get("ohio_court_pilot"):
         sources.append(court.ohio_source())
+    if cfg.get("freightfiles_discovery"):
+        sources.append((ff.SOURCE_ID,ff.URL,False))
     for url in cfg["rss_feeds"]:
         if "sec.gov" in url:
             # Three overlapping pages reduce but cannot eliminate EDGAR coverage gaps.
@@ -595,6 +600,8 @@ def collect_source(source):
             entries = doj.collect(fetch)
         elif source_id.startswith(court.PREFIX):
             entries = court.collect(source_id, url, fetch, load_json(WATCHLIST_FILE, None))
+        elif source_id == ff.SOURCE_ID:
+            entries = ff.collect(fetch)
         elif url == FMC_RSS_URL:
             entries = fmc_rss_items(fetch(url, timeout=15, attempts=2), url)
         elif isinstance(is_html, dict):
@@ -699,6 +706,9 @@ def alert_freshness(item, max_age, at=None):
     special = court.freshness(item, max_age, at)
     if special is not None:
         return special
+    special = ff.freshness(item,max_age,at)
+    if special is not None:
+        return special
     if at is None:
         return freshness_verdict(item, max_age)
     return freshness_verdict(item, max_age, at)
@@ -748,6 +758,9 @@ def run(cfg, dry_run=False):
     timestamp_lookups = 0
     max_age = cfg.get("max_alert_age_minutes", 120)
     fr_alerted = federal_register_alerted(seen, max_age)
+    # Exact primary-document aliases from previously delivered or still-fresh
+    # FreightFiles items only; quiet baselines must never suppress primary news.
+    ff_reported={r["ff_primary_key"] for r in seen.values() if r.get("ff_primary_key") and (r.get("status")=="sent" or (r.get("status")=="pending" and alert_freshness(r.get("entry") or {},max_age)=="fresh"))}
     source_specs = expanded_sources(cfg)
     # Recheck the preceding business day's edition only if it was unavailable.
     if cfg.get("federal_register_reconciliation"):
@@ -785,7 +798,7 @@ def run(cfg, dry_run=False):
             previous_success = health.get("last_success")
             # DOJ publishes calendar dates. Its two-probe recovery requires a valid
             # official dated release in a schema-validated complete API window.
-            probe = doj.date_probe if source_id == doj.SOURCE_ID else (court.date_probe if source_id.startswith(court.PREFIX) else publication_timestamp)
+            probe = doj.date_probe if source_id == doj.SOURCE_ID else (court.date_probe if source_id.startswith(court.PREFIX) else (ff.probe if source_id==ff.SOURCE_ID else publication_timestamp))
             if not quarantine.recovered(health, entries, probe, time.time()):
                 health["last_recovery_probe"] = now()
                 continue
@@ -812,6 +825,9 @@ def run(cfg, dry_run=False):
             if source_id.startswith(court.PREFIX):
                 health["court_material_candidates"] = sum(bool(x.get("court_material")) for x in entries)
                 health["court_time_precision"] = "filing or posted date; explicitly labeled GovInfo package timestamp"
+            if source_id==ff.SOURCE_ID:
+                health["freightfiles_material_candidates"]=sum(bool(x.get("ff_material")) for x in entries)
+                health["freightfiles_time_precision"]="calendar date; bounded first observation"
             if source_id in edgar_ids:
                 edgar_succeeded.add(source_id)
             if isinstance(is_html, dict):
@@ -846,8 +862,18 @@ def run(cfg, dry_run=False):
                         continue
                     item["court_observed_after"] = previous_success
                     item["court_observed_at"] = health["last_success"]
+                ffkey=None
+                if source_id==ff.SOURCE_ID:
+                    if not item.get("ff_material"):continue
+                    item["ff_observed_after"]=previous_success
+                    item["ff_observed_at"]=health["last_success"]
+                    if item.get("ff_primary_identity"):
+                        ffkey=item_key({"primary_item_id":item["ff_primary_identity"]})
+                        old_primary=seen.get(ffkey,{})
+                        if ffkey in ff_reported or old_primary.get("status")=="sent" or (old_primary.get("status")=="pending" and alert_freshness(old_primary.get("entry") or {},max_age)=="fresh"):continue
                 key = item_key(item)
-                number = fr.document_number(item)
+                if key in ff_reported:continue
+                number = fr.document_number(item) or item.get("ff_fr_number")
                 if number in fr_alerted:
                     continue
                 title_key = issuer_title_key(item)
@@ -888,12 +914,15 @@ def run(cfg, dry_run=False):
                           "label": label}
                 if number:
                     record["fr_document_number"] = number
+                if ffkey:
+                    record["ff_primary_key"]=ffkey
                 if item.get("fr_body_status"):
                     record["fr_body_status"] = item["fr_body_status"]
                 if hold_reason:
                     record["freshness_hold"] = hold_reason
                 seen[key] = record
                 if deliver_eligible and label:
+                    if ffkey:ff_reported.add(ffkey)
                     if number:
                         fr_alerted.add(number)
                     if title_key:
