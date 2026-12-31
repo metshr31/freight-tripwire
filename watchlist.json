@@ -2220,5 +2220,6 @@
   "doj_freight_enforcement": true,
   "federal_court_pilot": true,
   "ohio_court_pilot": true,
-  "freightfiles_discovery": true
+  "freightfiles_discovery": true,
+  "usdot_freight_newsroom": true
 }

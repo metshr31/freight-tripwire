@@ -33,6 +33,7 @@ import federal_register as fr
 import doj_freight as doj
 import court_freight as court
 import freightfiles as ff
+import usdot_freight as usdot
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
 from research_output import remember_research_item, research_items
@@ -412,6 +413,8 @@ def label_item(item, config):
         return court.label(item)
     if item.get("source") == ff.URL:
         return ff.label(item)
+    if item.get("source") == usdot.URL:
+        return usdot.label(item)
     if item.get("fmc_regulatory"):
         text = searchable.casefold()
         if re.search(r"performance review board|agency information collection|paperwork reduction act|privacy act|sunshine act", text):
@@ -552,6 +555,8 @@ def expanded_sources(cfg):
         sources.append(court.ohio_source())
     if cfg.get("freightfiles_discovery"):
         sources.append((ff.SOURCE_ID,ff.URL,False))
+    if cfg.get("usdot_freight_newsroom"):
+        sources.append((usdot.SOURCE_ID, usdot.URL, False))
     for url in cfg["rss_feeds"]:
         if "sec.gov" in url:
             # Three overlapping pages reduce but cannot eliminate EDGAR coverage gaps.
@@ -618,6 +623,8 @@ def collect_source(source):
             entries = court.collect(source_id, url, fetch, load_json(WATCHLIST_FILE, None))
         elif source_id == ff.SOURCE_ID:
             entries = ff.collect(fetch)
+        elif source_id == usdot.SOURCE_ID:
+            entries = usdot.collect(fetch)
         elif url == FMC_RSS_URL:
             entries = fmc_rss_items(fetch(url, timeout=15, attempts=2), url)
         elif isinstance(is_html, dict):
@@ -725,6 +732,9 @@ def alert_freshness(item, max_age, at=None):
     special = ff.freshness(item,max_age,at)
     if special is not None:
         return special
+    special = usdot.freshness(item,max_age,at)
+    if special is not None:
+        return special
     if at is None:
         return freshness_verdict(item, max_age)
     return freshness_verdict(item, max_age, at)
@@ -814,7 +824,7 @@ def run(cfg, dry_run=False):
             previous_success = health.get("last_success")
             # DOJ publishes calendar dates. Its two-probe recovery requires a valid
             # official dated release in a schema-validated complete API window.
-            probe = doj.date_probe if source_id == doj.SOURCE_ID else (court.date_probe if source_id.startswith(court.PREFIX) else (ff.probe if source_id==ff.SOURCE_ID else publication_timestamp))
+            probe = doj.date_probe if source_id == doj.SOURCE_ID else (court.date_probe if source_id.startswith(court.PREFIX) else (ff.probe if source_id==ff.SOURCE_ID else (usdot.probe if source_id==usdot.SOURCE_ID else publication_timestamp)))
             if not quarantine.recovered(health, entries, probe, time.time()):
                 health["last_recovery_probe"] = now()
                 continue
@@ -844,6 +854,9 @@ def run(cfg, dry_run=False):
             if source_id==ff.SOURCE_ID:
                 health["freightfiles_material_candidates"]=sum(bool(x.get("ff_material")) for x in entries)
                 health["freightfiles_time_precision"]="calendar date; bounded first observation"
+            if source_id == usdot.SOURCE_ID:
+                health["usdot_material_candidates"] = sum(bool(x.get("usdot_material")) for x in entries)
+                health["usdot_time_precision"] = "calendar date; bounded first observation"
             if source_id in edgar_ids:
                 edgar_succeeded.add(source_id)
             if isinstance(is_html, dict):
@@ -878,6 +891,11 @@ def run(cfg, dry_run=False):
                         continue
                     item["court_observed_after"] = previous_success
                     item["court_observed_at"] = health["last_success"]
+                if source_id == usdot.SOURCE_ID:
+                    if not item.get("usdot_material"):
+                        continue
+                    item["usdot_observed_after"] = previous_success
+                    item["usdot_observed_at"] = health["last_success"]
                 ffkey=None
                 if source_id==ff.SOURCE_ID:
                     if not item.get("ff_material"):continue
