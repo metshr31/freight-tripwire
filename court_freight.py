@@ -296,6 +296,9 @@ def collect_ohio(cfg,at=None,read_pdf=pdf_text):
     return parse_ohio(ohio_list(at.astimezone(ET_ZONE).date()),cfg,at,read_pdf)
 
 def collect(source_id,source,fetch,cfg):
+    import court_filings
+    if source_id.startswith(court_filings.PREFIX):
+        return court_filings.collect(source_id,source,fetch,cfg)
     if source_id==PREFIX+"ohio-12":
         return collect_ohio(cfg)
     if source_id.startswith(PREFIX+"dc-"):
@@ -305,6 +308,8 @@ def collect(source_id,source,fetch,cfg):
     return collect_gpo(fetch,code,source,cfg)
 
 def label(item):
+    if item.get("court_filing_kind") and item.get("court_material") and item.get("court_company"):
+        return ("TIP",item["court_company"], "New civil complaint lead — "+("official court RSS" if item["court_filing_kind"]=="native" else "CourtListener/RECAP document-date search")+"; claim details unverified")
     if item.get("court_material") and item.get("court_company"):
         when="GovInfo posting; filing date separate" if item.get("court_time_kind")=="govinfo_package" else "newly observed; filing date only"
         return ("P2",item["court_company"],"PRIMARY SOURCE — "+("Ohio appellate court decision; " if item.get("court_posted_date") else "federal court decision; ")+("newly observed; posted date only" if item.get("court_posted_date") else when))

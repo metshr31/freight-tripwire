@@ -32,6 +32,7 @@ import sec_filings
 import federal_register as fr
 import doj_freight as doj
 import court_freight as court
+import court_filings
 import freightfiles as ff
 import usdot_freight as usdot
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
@@ -562,6 +563,8 @@ def expanded_sources(cfg):
         sources.append((doj.SOURCE_ID, doj.API, False))
     if cfg.get("federal_court_pilot"):
         sources.extend(court.sources())
+    if cfg.get("new_court_filings_pilot"):
+        sources.extend(court_filings.sources())
     if cfg.get("ohio_court_pilot"):
         sources.append(court.ohio_source())
     if cfg.get("freightfiles_discovery"):
@@ -694,6 +697,14 @@ def prepare_record(record):
     if not public_url(entry.get("link")):
         record.update(status="invalid_link", entry=None)
         return False
+    if entry.get("court_filing_kind"):
+        if not court_filings.safe_link(entry):
+            record.update(status="invalid_link", entry=None)
+            return False
+        # The public feed itself supplies this docket link. Do not visit paid
+        # PACER document or docket-report URLs or redirect to a login page.
+        entry["resolved_url"] = entry["link"]
+        return True
     try:
         agent = BROWSER_USER_AGENT
         if sec_filings.sec_host(entry["link"]):
@@ -862,6 +873,9 @@ def run(cfg, dry_run=False):
             if source_id.startswith(court.PREFIX):
                 health["court_material_candidates"] = sum(bool(x.get("court_material")) for x in entries)
                 health["court_time_precision"] = "filing or posted date; explicitly labeled GovInfo package timestamp"
+                if source_id.startswith(court_filings.PREFIX):
+                    health["court_time_precision"] = "official docket-event clock" if not source_id.startswith(court_filings.PREFIX+"recap-") else "RECAP document date only; 20-result search cap"
+                    health["court_search_cap_reached"] = source_id.startswith(court_filings.PREFIX+"recap-") and len(entries)>=20
             if source_id==ff.SOURCE_ID:
                 health["freightfiles_material_candidates"]=sum(bool(x.get("ff_material")) for x in entries)
                 health["freightfiles_time_precision"]="calendar date; bounded first observation"
