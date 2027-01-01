@@ -74,6 +74,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          REGULATIONS_GOV_API_KEY: ${{ secrets.REGULATIONS_GOV_API_KEY }}
           TEST_PUSH: ${{ inputs.test_push }}
           PIPELINE_TEST: ${{ inputs.pipeline_test }}
         run: |
