@@ -34,7 +34,7 @@ class PolicyWatchTests(TestCase):
         result=p.parse_calendar(json.dumps({"count":len(rows),"results":rows}),AT)
         self.assertEqual(len(result),2)
         self.assertEqual(result[-1]["policy_documents"],["2026-26468","2026-26469"])
-        self.assertTrue(result[-1]["policy_shipper_relevant"])
+        self.assertFalse(result[-1]["policy_shipper_relevant"])
         self.assertFalse(result[-1]["policy_material"])
         with self.assertRaises(ValueError):p.parse_calendar(json.dumps({"count":10,"results":rows}),AT)
 

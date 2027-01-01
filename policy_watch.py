@@ -38,6 +38,7 @@ SHIPPER_EXCLUDE=re.compile(r"\b(?:qualification of drivers|implantable cardiover
 SHIPPER_DIRECT=re.compile(r"\b(?:freight|truckload|less.than.truckload|intermodal|railroad|cargo|truck(?:s|ing| drivers?| trailers?| parking| length| weight| access| transportation)?|motor carriers?|commercial motor vehicles?|commercial driver(?:s|['’]s)? licen[cs]es?|CDL|joint employer|connected vehicle security|heavy.duty|hazardous materials|tolls?|road (?:weight|restrictions?)|drayage|container shipping|broker(?:age)?|rail crews?|rail line|demurrage|detention|Dalilah.s Law|REVOKE Act)\b",re.I)
 
 def shipper_material(title,detail=""):
+    if re.search(r"\bjoint.employer\b",title,re.I):return False  # conditional contract issue; retain in calendar without general-priority alert
     return bool(SHIPPER_DIRECT.search(title+" "+detail) and not SHIPPER_EXCLUDE.search(title) and not LOW.search(title))
 
 

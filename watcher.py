@@ -747,7 +747,7 @@ def deliver_record(record):
         message += "\nSource excerpt: " + entry["summary"][:500]
     if entry.get("ff_review_status") in {"read","partial"}:
         message += "\nPrimary document review: " + entry["ff_review_status"] + " (extractive; not a full legal analysis)"
-        message += "\nPotential shipper impact: " + entry.get("ff_impact","UNCLEAR") + "\n" + entry.get("ff_shipper_action","")
+        message += "\nPreliminary shipper relevance: " + entry.get("ff_impact","UNCLEAR") + "\n" + entry.get("ff_shipper_action","")
     publish(f"{label[0]} | {label[1]}", message, entry.get("link", ""),
             priority=4 if label[0] == "P1" else 3)
     log_delivery(entry, label)

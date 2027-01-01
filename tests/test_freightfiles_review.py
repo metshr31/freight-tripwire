@@ -78,3 +78,18 @@ class FreightFilesReviewTests(TestCase):
             saved=watcher.load_json(Path(tmp,"seen.json"),{})["sources"][ff.SOURCE_ID]
             self.assertEqual(saved["freightfiles_review_counts"]["read"],2)
             self.assertEqual(len(saved["freightfiles_reviews"]),2)
+
+    def test_joint_employer_not_high_impact_even_if_broad_rule(self):
+        for title in ("DOL Restores Joint-Employer Test for Wage and Hour Claims",
+                      "DOL Finalizes New Joint Employer Test for Wage Claims"):
+            item={"title":title,"summary":"Final rule; nationwide. Retailer carrier workforce control.", "link":"https://freightfiles.com/news/dol-rule/","source":ff.URL,"published":"2027-01-01"}
+            scope=rev.impact(item)[1]
+            self.assertTrue(scope.startswith("LOW"))
+            self.assertIn("MODERATE only",scope)
+            cached=dict(item,ff_impact="HIGH",ff_material=True,ff_review_version="2",
+                        ff_review_status="partial",ff_primary_resolved="https://www.govinfo.gov/content/pkg/FR-2026-12-29/pdf/2026-26468.pdf",ff_primary_excerpt="Original evidence")
+            revised=rev.refresh_cached(item,cached)
+            self.assertFalse(revised["ff_material"])
+            self.assertIn("LOW",revised["ff_impact"])
+            self.assertNotIn("HIGH",revised["summary"])
+        self.assertFalse(rev.impact({"title":"New federal broker transparency rule","summary":"Nationwide final rule"})[1].startswith("HIGH"))

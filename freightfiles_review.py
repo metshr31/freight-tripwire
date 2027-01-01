@@ -150,17 +150,25 @@ BROAD_SCOPE=re.compile(r"\b(?:final rule|becomes law|signed|now liable|nationwid
 
 def impact(item):
     text=item["title"]+" "+item.get("summary","")
+    # A regulatory change is not inherently high impact for an asset-light
+    # shipper purchasing ordinary freight carriage. The Dec. 29, 2026 DOL
+    # joint-employer rule is a conditional contract/control issue.
+    if (re.search(r"\bjoint.employer\b",item["title"],re.I) and
+        re.search(r"\b(?:DOL|Labor Department|Department of Labor|wage.and.hour|wage claims)\b",item["title"],re.I)):
+        return ("Labor/contract compliance",
+                "LOW for ordinary freight purchases; MODERATE only for dedicated fleets or direct control over driver employment",
+                "Review arrangements involving actual hiring, firing, pay or work-schedule control. Ordinary pickup/delivery requirements alone do not establish joint employment; no immediate rate or capacity effect established.")
     scope="LOW — routine/local/individual matter; no broad shipper effect established"
     advice="Log for completeness; avoid generalizing from a single case or enforcement action."
     category="Other"
     for pattern,name,action in TOPICS:
         if re.search(pattern,text,re.I):
             category,advice=name,action
-            scope="MODERATE — conditional exposure; assess affected operations"
+            scope="REVIEW — conditional shipper exposure; editorial impact not yet established"
             if BROAD_SCOPE.search(text):
-                scope="HIGH — priority potential shipper exposure; actual effect unquantified"
+                scope="REVIEW — broad policy/precedent; verify practical shipper exposure before assigning an impact rating"
             if re.search(r"\b(?:Maryland|Iowa|VDOT|Virginia|West Virginia|New Jersey|Route \d+|court denies negligent.hiring|exemption comments)\b",item["title"],re.I):
-                scope="MODERATE — geographically or operationally limited; assess affected loads"
+                scope="REVIEW — geographically or operationally limited; assess affected loads"
             if ROUTINE.search(text):
                 scope="LOW — routine/local/individual matter; no broad shipper effect established"
             break
@@ -182,7 +190,7 @@ def one(item,fetch,reader=download):
     item=dict(item)
     shipper_eligible=(ff.material(item["title"],item.get("summary","")) or bool(SHIPPER_ADDITIONS.search(item["title"]))) and not SHIPPER_EXCLUDE.search(item["title"])
     item["ff_review_at"]=datetime.now(UTC).isoformat()
-    item["ff_review_version"]="2"
+    item["ff_review_version"]="3"
     category,scope,advice=impact(item)
     item.update(ff_impact_category=category,ff_impact=scope,ff_shipper_action=advice,
                 ff_review_status="unavailable",ff_material=False)
@@ -200,11 +208,20 @@ def one(item,fetch,reader=download):
         # retains every verified original Desk story regardless of push eligibility.
         item["ff_material"]=shipper_eligible and not scope.startswith("LOW") and bool(SIGNALS.search(body))
         if item["ff_material"]:
-            item["summary"]="Primary document: "+resolved+"\nEvidence: "+item["ff_primary_excerpt"]+"\nPotential shipper impact: "+scope+"; "+advice
+            item["summary"]="Primary document: "+resolved+"\nEvidence: "+item["ff_primary_excerpt"]
         return item
     except Exception as exc:
         item.update(ff_review_status="unavailable",ff_review_error=type(exc).__name__,ff_material=False)
         return item
+
+def refresh_cached(item, old):
+    result=dict(old)
+    category,scope,advice=impact(item)
+    result.update(ff_review_version="3",ff_impact_category=category,ff_impact=scope,ff_shipper_action=advice)
+    result["ff_material"]=bool(old.get("ff_material")) and not scope.startswith("LOW")
+    if old.get("ff_review_status") in {"read","partial"}:
+        result["summary"]="Primary document: "+str(old.get("ff_primary_resolved") or old.get("ff_primary_url") or "")+"\nEvidence: "+str(old.get("ff_primary_excerpt") or "")
+    return result
 
 def collect(fetch, cached=None, at=None, reader=download):
     at=at or datetime.now(UTC)
@@ -218,11 +235,11 @@ def collect(fetch, cached=None, at=None, reader=download):
     out=[]; pending=[]
     for item in recent:
         old=cached.get(item["link"],{})
-        if old.get("title")==item["title"] and old.get("published")==item["published"] and (old.get("ff_review_version")=="2" or old.get("ff_review_status") in {"read","partial"}):
+        if old.get("title")==item["title"] and old.get("published")==item["published"] and (old.get("ff_review_version") in {"2","3"} or old.get("ff_review_status") in {"read","partial"}):
             try:
                 delay=timedelta(hours=24 if old.get("ff_review_status") in {"read","partial","no_public_primary"} else 3)
                 if at-datetime.fromisoformat(old["ff_review_at"]) < delay:
-                    out.append(dict(old)); continue
+                    out.append(refresh_cached(item,old)); continue
             except (KeyError,TypeError,ValueError): pass
         pending.append(item)
     # Review a bounded queue, newest first; completed reviews are cached so older deferred items progress.
