@@ -2243,12 +2243,13 @@
       "aliases": [
         "Melton Truck Lines"
       ],
-      "enabled": true,
+      "enabled": false,
       "track_updates": false,
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
       "verification_entry_count": 34,
-      "verification_sample_title": "Melton Truck Lines Honors Veterans at Tulsa Veterans Day Parade"
+      "verification_sample_title": "Melton Truck Lines Honors Veterans at Tulsa Veterans Day Parade",
+      "verification_status": "retired_in_favor_of_melton-press-v2"
     },
     {
       "url": "https://meltontruck.com/blog/",
@@ -2260,12 +2261,13 @@
       "aliases": [
         "Melton Truck Lines"
       ],
-      "enabled": true,
+      "enabled": false,
       "track_updates": false,
       "require_freight_context": false,
       "verified_at_utc": "2026-11-22T19:46:03Z",
       "verification_entry_count": 18,
-      "verification_sample_title": "Insights on Flatbed Trucking, Freight, and the Road Ahead"
+      "verification_sample_title": "Insights on Flatbed Trucking, Freight, and the Road Ahead",
+      "verification_status": "retired_in_favor_of_melton-blog-v2"
     },
     {
       "url": "https://www.dylt.com/feed/",
@@ -6091,6 +6093,58 @@
       "attempts": 1,
       "verification_status": "candidate_pending_GitHub_runtime",
       "exclude_headline_regex": "FreightWaves|FreightTech"
+    },
+    {
+      "id": "melton-press-v2",
+      "company": "Melton Truck Lines",
+      "url": "https://meltontruck.com/press/",
+      "kind": "html",
+      "selector": "article h3.entry-title a[href]",
+      "link_pattern": "/press/[^/]+",
+      "card_tag": "article",
+      "card_date_selector": ".published",
+      "card_summary_selector": ".post-content-inner",
+      "require_card_date": true,
+      "role": "news",
+      "enabled": true,
+      "timeout": 15,
+      "attempts": 1,
+      "allow_headline_links": false,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "verification_entry_count": 10,
+      "verification_sample_title": "Melton Truck Lines Named a 2026 Oklahoma Top Workplace",
+      "verified_at_utc": "2027-01-01T14:29:51.134711+00:00",
+      "aliases": [
+        "Melton Truck Lines"
+      ],
+      "track_updates": false,
+      "require_freight_context": false
+    },
+    {
+      "id": "melton-blog-v2",
+      "company": "Melton Truck Lines",
+      "url": "https://meltontruck.com/blog/",
+      "kind": "html",
+      "selector": "article h3.entry-title a[href]",
+      "link_pattern": "/blog/[^/]+",
+      "card_tag": "article",
+      "card_date_selector": ".published",
+      "card_summary_selector": ".post-content-inner",
+      "require_card_date": true,
+      "role": "news",
+      "enabled": true,
+      "timeout": 15,
+      "attempts": 1,
+      "allow_headline_links": false,
+      "verification_status": "candidate_pending_GitHub_runtime",
+      "verification_entry_count": 8,
+      "verification_sample_title": "Is OTR Trucking Worth It? Pay, Lifestyle & Career Fit",
+      "verified_at_utc": "2027-01-01T14:29:51.134737+00:00",
+      "aliases": [
+        "Melton Truck Lines"
+      ],
+      "track_updates": false,
+      "require_freight_context": false
     }
   ],
   "coverage": [
