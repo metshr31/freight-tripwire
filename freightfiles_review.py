@@ -9,6 +9,7 @@ from urllib.parse import urlsplit, urljoin
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from concurrent.futures import ThreadPoolExecutor
 import re
+import json
 from bs4 import BeautifulSoup
 from publisher_policy import checked_network_url, require_allowed
 import socket
@@ -85,10 +86,32 @@ def document_text(raw, url):
         raise ValueError("Primary body unavailable")
     return body[:MAX_TEXT], ("partial" if len(body)>MAX_TEXT else "read")
 
-def primary_document(url, reader=download):
+def primary_document(url, reader=download, fetch=None):
     # GovInfo court detail page is metadata, not the opinion. Use official PDF
     # only when both package and exact granule were supplied by the source link.
     u=urlsplit(url)
+    if fetch and u.hostname in {"www.federalregister.gov","federalregister.gov","public-inspection.federalregister.gov"}:
+        m=re.search(r"(?:^|/)(\d{4}-\d{5})(?:/|\.pdf$|$)",u.path)
+        if m:
+            number=m[1]
+            try:
+                metadata=json.loads(fetch("https://www.federalregister.gov/api/v1/documents/"+number+".json",timeout=10,attempts=1))
+                if metadata.get("document_number")!=number:raise ValueError("FR document identity mismatch")
+                day=metadata["publication_date"];raw_url=metadata.get("raw_text_url","")
+                expected="https://www.federalregister.gov/documents/full_text/text/"+day.replace("-","/")+"/"+number+".txt"
+                if raw_url==expected:
+                    body=" ".join(fetch(raw_url,timeout=12,attempts=1).split())
+                    if len(body)>180 and not body.startswith("<"):
+                        return body[:MAX_TEXT],("partial" if len(body)>MAX_TEXT else "read"),raw_url
+                pdf=metadata.get("pdf_url")
+                if pdf=="https://www.govinfo.gov/content/pkg/FR-"+day+"/pdf/"+number+".pdf":
+                    url=pdf
+            except Exception:
+                # If the issue has not published, the public-inspection PDF
+                # remains the official available document, not a final rule.
+                if "/public-inspection/" in u.path:
+                    url="https://public-inspection.federalregister.gov/"+number+".pdf"
+            u=urlsplit(url)
     if u.hostname=="www.govinfo.gov":
         m=re.fullmatch(r"/app/details/(USCOURTS-[A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)",u.path)
         if m and m[2].startswith(m[1]+"-"):
@@ -121,6 +144,8 @@ TOPICS = [
 ]
 SIGNALS=re.compile(r"\b(?:effective|shall|must|required|prohibit|liability|granted|denied|affirmed|reversed|dismissed|conclude|holding|deadline|applies|exempt|requirement|amended|toll|trailers?|motor carriers?|truck|freight|broker|joint employer|connected vehicle|commercial driver)\b",re.I)
 ROUTINE=re.compile(r"\b(?:checkpoint|individual driver|storm power crews|registration appeal|contact email|technical correction|rejects? carrier tied|closes another carrier.s case|orders ice to release|mirror.camera exemption|military cdl test waiver|emergency.*lifted|paperwork review)\b",re.I)
+SHIPPER_EXCLUDE=re.compile(r"\b(?:exemption comments due|military cdl|mirror.camera exemption|carrier.s case|rejects? carrier tied|individual driver|qualification of drivers|checkpoint|orders ice to release|paperwork review|training grant)\b",re.I)
+SHIPPER_ADDITIONS=re.compile(r"\b(?:trailer owners? now liable|video tolls?|connected vehicle security|truck length limit|truck restriction|cdl fraud crackdown|joint.employer|hazmat harmonization)\b",re.I)
 BROAD_SCOPE=re.compile(r"\b(?:final rule|becomes law|signed|now liable|nationwide|joint.employer|broker transparency|carmack|double.brokering|freight fraud|major|merger|bankrupt|toll rates|regulation|rulemaking)\b",re.I)
 
 def impact(item):
@@ -155,7 +180,9 @@ def excerpt(body, item):
 
 def one(item,fetch,reader=download):
     item=dict(item)
+    shipper_eligible=(ff.material(item["title"],item.get("summary","")) or bool(SHIPPER_ADDITIONS.search(item["title"]))) and not SHIPPER_EXCLUDE.search(item["title"])
     item["ff_review_at"]=datetime.now(UTC).isoformat()
+    item["ff_review_version"]="2"
     category,scope,advice=impact(item)
     item.update(ff_impact_category=category,ff_impact=scope,ff_shipper_action=advice,
                 ff_review_status="unavailable",ff_material=False)
@@ -165,13 +192,13 @@ def one(item,fetch,reader=download):
         if not primary:
             item.update(ff_review_status="no_public_primary",ff_material=False)
             return item
-        body,status,resolved=primary_document(primary,reader)
+        body,status,resolved=primary_document(primary,reader,fetch)
         if re.search(r"(?i)\bH\.\s*R\.\s*8730\b",item.get("ff_primary_number") or "") and re.search(r"(?i)\b(?:H\.\s*R\.\s*)?8730\b",body) and (urlsplit(primary).hostname=="www.whitehouse.gov" or "BILLS-119hr8730enr" in primary):
             item["ff_primary_identity"]="law:119:hr8730"
         item.update(ff_review_status=status,ff_primary_resolved=resolved,ff_primary_excerpt=excerpt(body,item))
         # Keep the alert narrowly focused on material issues; the review ledger
         # retains every verified original Desk story regardless of push eligibility.
-        item["ff_material"]=not scope.startswith("LOW") and bool(SIGNALS.search(body))
+        item["ff_material"]=shipper_eligible and not scope.startswith("LOW") and bool(SIGNALS.search(body))
         if item["ff_material"]:
             item["summary"]="Primary document: "+resolved+"\nEvidence: "+item["ff_primary_excerpt"]+"\nPotential shipper impact: "+scope+"; "+advice
         return item
@@ -191,7 +218,7 @@ def collect(fetch, cached=None, at=None, reader=download):
     out=[]; pending=[]
     for item in recent:
         old=cached.get(item["link"],{})
-        if old.get("title")==item["title"] and old.get("published")==item["published"]:
+        if old.get("title")==item["title"] and old.get("published")==item["published"] and (old.get("ff_review_version")=="2" or old.get("ff_review_status") in {"read","partial"}):
             try:
                 delay=timedelta(hours=24 if old.get("ff_review_status") in {"read","partial","no_public_primary"} else 3)
                 if at-datetime.fromisoformat(old["ff_review_at"]) < delay:

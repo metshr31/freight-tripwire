@@ -22,7 +22,8 @@ OHIO="https://www.supremecourt.ohio.gov/rod/docs/?source=12"
 OHIO_HOST="www.supremecourt.ohio.gov"
 OHIO_PDF=re.compile(r"^/rod/docs/pdf/12/(\d{4})/(\d{4}-Ohio-\d+)\.pdf$")
 PREFIX="official:court:"
-CIRCUITS=("cadc","ca5","ca6","ca7","ca9")
+CIRCUITS=("cadc","ca1","ca2","ca3","ca4","ca5","ca6","ca7","ca8","ca9","ca10","ca11","ca13")
+DISTRICTS=("caed","nmd")
 MAX_DOCS=8
 MAX_PDF=3_000_000
 AGENCY=re.compile(r"\b(?:FMCSA|Federal Motor Carrier Safety Administration|STB|Surface Transportation Board|FMC|Federal Maritime Commission|Federal Railroad Administration|National Transportation Safety Board)\b",re.I)
@@ -31,14 +32,14 @@ ISSUE=re.compile(r"\b(?:broker transparency|transaction records|broker(?:age)? c
 ROUTINE=re.compile(r"\b(?:personal injury|motor vehicle accident|auto accident|slip.and.fall|negligence action|individual employment discrimination)\b",re.I)
 DISPOSITION=re.compile(r"\b(?:affirm\w*|revers\w*|vacat\w*|remand\w*|dismiss\w*|denied|granted|judgment|opinion|ordered|hold\w*)\b",re.I)
 DC_DOC=re.compile(r"^/(opinions|judgments)/docs/(\d{4})/(\d{1,2})/(\d{2}-\d+)-(\d+)\.pdf$")
-GPO_PACKAGE=re.compile(r"^USCOURTS-(ca(?:DC|[1-9]|1[013]))-[0-9]{2}-[0-9]+$",re.I)
+GPO_PACKAGE=re.compile(r"^USCOURTS-(?:ca(?:DC|[1-9]|1[013])-[0-9]{2}-[0-9]+|(?:caed|nmd)-[0-9]+_[0-9]{2}-(?:cv|cr|mc|mj|po)-[0-9]+)$",re.I)
 MODS={"m":"http://www.loc.gov/mods/v3"}
 
 def ohio_source():
     return (PREFIX+"ohio-12",OHIO,False)
 
 def sources():
-    return [(PREFIX+"dc-"+kind,DC+"/"+kind+"/bydate/thisweek",False) for kind in ("opinions","judgments")]+[(PREFIX+"govinfo-"+code,GPO+"/rss/uscourts-"+code+".xml",False) for code in CIRCUITS]
+    return [(PREFIX+"dc-"+kind,DC+"/"+kind+"/bydate/thisweek",False) for kind in ("opinions","judgments")]+[(PREFIX+"govinfo-"+code,GPO+"/rss/uscourts-"+code+".xml",False) for code in CIRCUITS+DISTRICTS]
 
 def normalize(v):
     v=re.sub(r"[^\w]+"," ",v.casefold()).strip()
@@ -168,6 +169,12 @@ def collect_gpo(fetch,code,source,cfg,at=None,read_pdf=pdf_text):
     for package,title,pub,stamp,package_link in packages:
         caption=re.sub(r"^\d{2}-\d+\s+-\s+","",title)
         company=caption_matches(caption,cfg)
+        if not company and code in DISTRICTS:
+            # Exact corporate caption context, not arbitrary substrings in names
+            # or all personal injury dockets; document-level materiality still applies.
+            for party in re.split(r"\s+v\.?\s+",caption,flags=re.I):
+                if re.search(r"\b(?:trucking|freight|logistics|transportation)\b",party,re.I) and re.search(r"\b(?:Inc\.?|LLC|Corp\.?|Ltd\.?)\b",party,re.I):
+                    company=party.strip()[:120]; break
         if not company or not cutoff<=stamp.astimezone(ET_ZONE).date()<=today:
             # This is a package posting, not an opinion; count only as coverage evidence.
             out.append(make_entry(caption,package_link,source,stamp.date().isoformat(),"package:"+package))
@@ -307,7 +314,7 @@ def collect(source_id,source,fetch,cfg):
     if source_id.startswith(PREFIX+"dc-"):
         return collect_dc(fetch,source_id.removeprefix(PREFIX+"dc-"),source,cfg)
     code=source_id.removeprefix(PREFIX+"govinfo-")
-    if code not in CIRCUITS:raise ValueError("Unknown court feed")
+    if code not in CIRCUITS+DISTRICTS:raise ValueError("Unknown court feed")
     return collect_gpo(fetch,code,source,cfg)
 
 def label(item):

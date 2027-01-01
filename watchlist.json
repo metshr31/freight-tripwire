@@ -2332,6 +2332,8 @@
   "new_court_filings_pilot": true,
   "ohio_court_pilot": true,
   "texas_highway_case_watch": true,
+  "policy_watch_enabled": true,
+  "regulations_gov_watch": true,
   "freightfiles_discovery": true,
   "usdot_freight_newsroom": true
 }

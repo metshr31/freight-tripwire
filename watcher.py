@@ -34,6 +34,7 @@ import doj_freight as doj
 import court_freight as court
 import court_filings
 import texas_case
+import policy_watch as policy
 import freightfiles as ff
 import freightfiles_review as ff_review
 import usdot_freight as usdot
@@ -412,6 +413,8 @@ def label_item(item, config):
         return fr.label(item)
     if item.get("source") == doj.API:
         return doj.label(item)
+    if item.get("policy_kind"):
+        return policy.label(item)
     if item.get("court_time_kind"):
         return court.label(item)
     if item.get("source") == ff.URL:
@@ -567,6 +570,8 @@ def expanded_sources(cfg):
         sources.extend(court.sources())
     if cfg.get("new_court_filings_pilot"):
         sources.extend(court_filings.sources())
+    if cfg.get("policy_watch_enabled"):
+        sources.extend(policy.sources(cfg))
     if cfg.get("texas_highway_case_watch"):
         sources.append(texas_case.source())
     if cfg.get("ohio_court_pilot"):
@@ -637,6 +642,9 @@ def collect_source(source):
             entries = fmc_inspection_items(fetch(url, timeout=15, attempts=2), url)
         elif source_id == doj.SOURCE_ID:
             entries = doj.collect(fetch)
+        elif source_id.startswith(policy.PREFIX):
+            previous = load_json(STATE_FILE,{}).get("sources",{}).get(source_id,{}).get("policy_tracked_bills",[])
+            entries = policy.collect(source_id, url, fetch, previous)
         elif source_id.startswith(court.PREFIX):
             entries = court.collect(source_id, url, fetch, load_json(WATCHLIST_FILE, None))
         elif source_id == ff.SOURCE_ID:
@@ -753,6 +761,9 @@ def alert_freshness(item, max_age, at=None):
     if special is not None:
         return special
     special = doj.first_observation_freshness(item, max_age, at)
+    if special is not None:
+        return special
+    special = policy.freshness(item, max_age, at)
     if special is not None:
         return special
     special = court.freshness(item, max_age, at)
@@ -877,6 +888,11 @@ def run(cfg, dry_run=False):
             if source_id == doj.SOURCE_ID:
                 health["doj_material_candidates"] = sum(bool(x.get("doj_material")) for x in entries)
                 health["doj_time_precision"] = "calendar date; bounded first observation for alerts"
+            if source_id.startswith(policy.PREFIX):
+                health["policy_records"]=[{k:v for k,v in x.items() if k.startswith("policy_") or k in {"title","link","published","summary","primary_item_id"}} for x in entries if x.get("policy_kind") not in {"bill_package","law_package"}]
+                health["policy_material_candidates"]=sum(bool(x.get("policy_material")) for x in entries)
+                if source_id == policy.PREFIX+"federal-bills":
+                    health["policy_tracked_bills"]=sorted({x["policy_entity"] for x in entries if x.get("policy_kind")=="bill_status"})
             if source_id.startswith(court.PREFIX):
                 health["court_material_candidates"] = sum(bool(x.get("court_material")) for x in entries)
                 health["court_time_precision"] = "filing or posted date; explicitly labeled GovInfo package timestamp"
@@ -924,6 +940,11 @@ def run(cfg, dry_run=False):
                         continue
                     item["doj_observed_after"] = previous_success
                     item["doj_observed_at"] = health["last_success"]
+                if source_id.startswith(policy.PREFIX):
+                    if not item.get("policy_material"):continue
+                    item["policy_observed_after"]=previous_success
+                    item["policy_observed_at"]=health["last_success"]
+                    if item.get("policy_fr_number") and item["policy_fr_number"] in fr_alerted:continue
                 if source_id.startswith(court.PREFIX):
                     if not item.get("court_material"):
                         continue
@@ -986,6 +1007,8 @@ def run(cfg, dry_run=False):
                 record = {"first_seen": now(), "title": item["title"][:180],
                           "status": "pending" if label else "ignored", "entry": item if label else None,
                           "label": label}
+                if item.get("policy_kind"):
+                    record["policy_entity"]=item.get("policy_entity")
                 if item.get("court_case_watch"):
                     record["court_case_watch"] = item["court_case_watch"]
                 if number:
@@ -1148,6 +1171,7 @@ def run(cfg, dry_run=False):
                       "skipped_missing_contact": 0 if edgar_configured else len(edgar_ids),
                       "sources_not_verified_this_run": sorted(edgar_ids - edgar_succeeded)}
     health_doc = {"last_run_utc": now(), "regional_coverage": regional,
+                  "policy_activation": {"regulations_gov": ("configured" if os.environ.get("REGULATIONS_GOV_API_KEY","").strip() and os.environ.get("REGULATIONS_GOV_API_KEY","").strip()!="DEMO_KEY" else "registered key required") if cfg.get("regulations_gov_watch") else "disabled"},
                   "edgar_coverage": edgar_coverage,
                   "ep724": ep724_health,
                   "port_operations": port_health,
