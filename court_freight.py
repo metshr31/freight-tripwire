@@ -297,6 +297,9 @@ def collect_ohio(cfg,at=None,read_pdf=pdf_text):
 
 def collect(source_id,source,fetch,cfg):
     import court_filings
+    import texas_case
+    if source_id==texas_case.SOURCE_ID and source==texas_case.URL:
+        return texas_case.collect(fetch)
     if source_id.startswith(court_filings.PREFIX):
         return court_filings.collect(source_id,source,fetch,cfg)
     if source_id==PREFIX+"ohio-12":
@@ -308,6 +311,8 @@ def collect(source_id,source,fetch,cfg):
     return collect_gpo(fetch,code,source,cfg)
 
 def label(item):
+    if item.get("court_case_watch") == "26-0803" and item.get("court_material"):
+        return ("P2", "Highway App", "PRIMARY SOURCE — Texas Supreme Court docket 26-0803; newly observed event, docket date only; not a finding on the merits")
     if item.get("court_filing_kind") and item.get("court_material") and item.get("court_company"):
         return ("TIP",item["court_company"], "New civil complaint lead — "+("official court RSS" if item["court_filing_kind"]=="native" else "CourtListener/RECAP document-date search")+"; claim details unverified")
     if item.get("court_material") and item.get("court_company"):
@@ -316,6 +321,9 @@ def label(item):
     return None
 
 def freshness(item,max_age,at=None):
+    if item.get("court_time_kind")=="texas_case":
+        import texas_case
+        return texas_case.freshness(item,max_age,at)
     if item.get("court_time_kind")!="date_only":return None
     at=at or datetime.now(UTC)
     try:

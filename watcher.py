@@ -33,6 +33,7 @@ import federal_register as fr
 import doj_freight as doj
 import court_freight as court
 import court_filings
+import texas_case
 import freightfiles as ff
 import usdot_freight as usdot
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
@@ -565,6 +566,8 @@ def expanded_sources(cfg):
         sources.extend(court.sources())
     if cfg.get("new_court_filings_pilot"):
         sources.extend(court_filings.sources())
+    if cfg.get("texas_highway_case_watch"):
+        sources.append(texas_case.source())
     if cfg.get("ohio_court_pilot"):
         sources.append(court.ohio_source())
     if cfg.get("freightfiles_discovery"):
@@ -873,6 +876,8 @@ def run(cfg, dry_run=False):
             if source_id.startswith(court.PREFIX):
                 health["court_material_candidates"] = sum(bool(x.get("court_material")) for x in entries)
                 health["court_time_precision"] = "filing or posted date; explicitly labeled GovInfo package timestamp"
+                if source_id == texas_case.SOURCE_ID:
+                    health["court_time_precision"] = "Texas exact docket event date; newly observed, posting time unknown"
                 if source_id.startswith(court_filings.PREFIX):
                     health["court_time_precision"] = "official docket-event clock" if not source_id.startswith(court_filings.PREFIX+"recap-") else "RECAP document date only; 20-result search cap"
                     health["court_search_cap_reached"] = source_id.startswith(court_filings.PREFIX+"recap-") and len(entries)>=20
@@ -971,6 +976,8 @@ def run(cfg, dry_run=False):
                 record = {"first_seen": now(), "title": item["title"][:180],
                           "status": "pending" if label else "ignored", "entry": item if label else None,
                           "label": label}
+                if item.get("court_case_watch"):
+                    record["court_case_watch"] = item["court_case_watch"]
                 if number:
                     record["fr_document_number"] = number
                 if ffkey:
@@ -1096,7 +1103,7 @@ def run(cfg, dry_run=False):
 
     if len(seen) > MAX_SEEN:
         # Preserve every undelivered alert; prune only old processed records.
-        eligible = sorted((k for k, r in seen.items() if r.get("status") != "pending"),
+        eligible = sorted((k for k, r in seen.items() if r.get("status") != "pending" and not r.get("court_case_watch")),
                           key=lambda k: seen[k]["first_seen"])
         for k in eligible[:max(0, len(seen) - MAX_SEEN)]:
             del seen[k]
