@@ -100,10 +100,11 @@ def parse_details(raw,item,fetch=None):
     identity,frnumber=primary_identity(primary,fields.get("Number",""),fetch)
     item.update(ff_primary_url=primary,ff_primary_identity=identity,ff_fr_number=frnumber,
                 ff_primary_number=fields.get("Number"),ff_primary_date=fields.get("Date"),
+                ff_primary_type=fields.get("Document"),ff_primary_issuer=fields.get("Issued by"),
                 ff_material=True,summary=item["summary"][:350]+"\nUnderlying document: "+primary)
     return item
 
-def collect(fetch,at=None):
+def collect(fetch,at=None,listing_only=False):
     today=(at or datetime.now(ET)).astimezone(ET).date()
     cutoff=today-timedelta(days=1)
     soup=BeautifulSoup(fetch(URL,timeout=15,attempts=1),"html.parser")
@@ -124,7 +125,7 @@ def collect(fetch,at=None):
         title=text(h);dek=text(row.select_one("p.dek"))
         item=dict(title=title,link=url,source=URL,published=d.isoformat(),ff_material=False,
                   summary=dek,publication_time_basis="FreightFiles calendar publication date; exact time unavailable")
-        if cutoff<=d<=today and material(title,dek):
+        if not listing_only and cutoff<=d<=today and material(title,dek):
             n+=1
             if n>MAX_DETAILS:raise ValueError("FreightFiles targeted article bound exceeded")
             item=parse_details(fetch(url,timeout=12,attempts=1),item,fetch)
@@ -140,7 +141,7 @@ def collect(fetch,at=None):
 
 def label(item):
     if item.get("source")==URL and item.get("ff_material"):
-        return "P2","FreightFiles","REPORTED NEWS — FreightFiles; newly observed, calendar date only; primary link supplied"
+        return "P2","FreightFiles",("PRIMARY DOCUMENT EXCERPT — FreightFiles discovery; potential shipper exposure, exact posting time unknown" if item.get("ff_review_status") in {"read","partial"} else "REPORTED NEWS — FreightFiles; newly observed, calendar date only; primary link supplied")
     return None
 
 def probe(value):
@@ -156,6 +157,13 @@ def freshness(item,max_age,at=None):
         published=probe(item["published"])
         if not previous.tzinfo or not observed.tzinfo or not published:return "unverified_publication_time"
     except (KeyError,ValueError,TypeError):return "unverified_publication_time"
+    if item.get("ff_review_status") in {"read","partial"}:
+        # This is a first-observed reviewed lead, not a precise publication
+        # time. Catch holiday/weekend posts without republishing old backlog.
+        age=(observed.astimezone(ET).date()-published).days
+        if published < datetime(2027,1,1).date() or not 0<=age<=6:return "stale"
+        if not previous<=observed<=at or (at-observed).total_seconds()>max_age*60:return "unverified_publication_time"
+        return "fresh"
     if published!=observed.astimezone(ET).date():return "stale"
     if not previous<=observed<=at or (at-previous).total_seconds()>max_age*60:return "unverified_publication_time"
     return "fresh"

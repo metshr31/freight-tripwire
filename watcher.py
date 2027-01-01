@@ -35,6 +35,7 @@ import court_freight as court
 import court_filings
 import texas_case
 import freightfiles as ff
+import freightfiles_review as ff_review
 import usdot_freight as usdot
 from maritime_relevance import has_global_maritime_nexus, is_global_maritime_report
 from publisher_policy import DENIED_SOURCE, ExcludedSource, excluded_entry, final_destination, public_url, require_allowed
@@ -639,7 +640,7 @@ def collect_source(source):
         elif source_id.startswith(court.PREFIX):
             entries = court.collect(source_id, url, fetch, load_json(WATCHLIST_FILE, None))
         elif source_id == ff.SOURCE_ID:
-            entries = ff.collect(fetch)
+            entries = ff_review.collect(fetch, cached=load_json(STATE_FILE, {}).get("sources",{}).get(ff.SOURCE_ID,{}).get("freightfiles_reviews",{}))
         elif source_id == usdot.SOURCE_ID:
             entries = usdot.collect(fetch)
         elif url == FMC_RSS_URL:
@@ -736,6 +737,9 @@ def deliver_record(record):
     message = f"{entry['title']}\nPublished: {entry.get('published') or 'Not provided'}\nSource: {label[2]}\nOriginal: {entry.get('link', '')}"
     if entry.get("summary"):
         message += "\nSource excerpt: " + entry["summary"][:500]
+    if entry.get("ff_review_status") in {"read","partial"}:
+        message += "\nPrimary document review: " + entry["ff_review_status"] + " (extractive; not a full legal analysis)"
+        message += "\nPotential shipper impact: " + entry.get("ff_impact","UNCLEAR") + "\n" + entry.get("ff_shipper_action","")
     publish(f"{label[0]} | {label[1]}", message, entry.get("link", ""),
             priority=4 if label[0] == "P1" else 3)
     log_delivery(entry, label)
@@ -881,9 +885,13 @@ def run(cfg, dry_run=False):
                 if source_id.startswith(court_filings.PREFIX):
                     health["court_time_precision"] = "official docket-event clock" if not source_id.startswith(court_filings.PREFIX+"recap-") else "RECAP document date only; 20-result search cap"
                     health["court_search_cap_reached"] = source_id.startswith(court_filings.PREFIX+"recap-") and len(entries)>=20
+            ff_initial_review = source_id == ff.SOURCE_ID and "freightfiles_reviews" not in health
             if source_id==ff.SOURCE_ID:
                 health["freightfiles_material_candidates"]=sum(bool(x.get("ff_material")) for x in entries)
                 health["freightfiles_time_precision"]="calendar date; bounded first observation"
+                reviews={x["link"]: {k:v for k,v in x.items() if k.startswith("ff_") or k in {"title","link","source","summary","published","publication_time_basis"}} for x in entries if x.get("ff_review_status")}
+                health["freightfiles_reviews"]=reviews
+                health["freightfiles_review_counts"]={status:sum(x.get("ff_review_status")==status for x in reviews.values()) for status in ("read","partial","unavailable","no_public_primary","deferred")}
             if source_id == usdot.SOURCE_ID:
                 health["usdot_material_candidates"] = sum(bool(x.get("usdot_material")) for x in entries)
                 health["usdot_time_precision"] = "calendar date; bounded first observation"
@@ -957,6 +965,8 @@ def run(cfg, dry_run=False):
                 hold_reason = None
                 # A newly enabled daily catch-up may report material items from today, not old issues.
                 deliver_eligible = health["seeded"] or item.get("fr_pass") == "published_issue"
+                if ff_initial_review and item.get("ff_review_status"):
+                    deliver_eligible = False
                 if deliver_eligible and label:
                     reason = alert_freshness(item, max_age)
                     if reason == "unverified_publication_time" and (item.get("primary_company") or (item.get("discovery_category") and item["discovery_category"] != "community")) and timestamp_lookups < 10:
